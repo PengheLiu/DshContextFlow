@@ -38,14 +38,20 @@
   <p class="lede">把交付物上的审阅意见变成上下文，回送到当前对话。Markdown、PDF、图片、HTML、Word、PPT、Excel 使用同一套 12 工具标注，发送后 agent 立即开始修改。</p>
 
   <div class="card">
-    <h2>通过插件市场安装</h2>
-    <p>DSH → <b>Plugins</b> → <b>Experimental plugins</b> → 开启 <b>Custom plugin indexes</b>，在 <b>Discover</b> 添加索引地址：</p>
-    <pre>https://pengheliu.github.io/DshContextFlow/index.json</pre>
-    <p>搜索「回流 / Context Flow」→ Install。</p>
+    <h2>npm 直装（推荐）</h2>
+    <pre>dsh plugin --profile desktop add dsh-context-flow</pre>
+    <p>已发布：<a href="https://www.npmjs.com/package/dsh-context-flow">npmjs.com/package/dsh-context-flow</a> · 当前版本 0.4.5</p>
   </div>
 
   <div class="card">
-    <h2>从 GitHub 安装</h2>
+    <h2>通过插件市场安装</h2>
+    <p>DSH → <b>Plugins</b> → <b>Experimental plugins</b> → 开启 <b>Custom plugin indexes</b>，在 <b>Discover</b> 添加索引地址：</p>
+    <pre>https://pengheliu.github.io/DshContextFlow/index.json</pre>
+    <p>搜索「回流 / Context Flow」→ Install（索引来源为 npm）。</p>
+  </div>
+
+  <div class="card">
+    <h2>从 GitHub 安装（备选）</h2>
     <pre>dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1&amp;path:plugin/dsh-context-flow"</pre>
     <p>当前索引版本固定到该 commit，安装后无需 npm 发布。</p>
   </div>

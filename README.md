@@ -4,6 +4,7 @@
 
 > Review deliverables in place — annotations on Markdown, PDF, images, HTML, Word, PPT and Excel become one context message back to the current DSH conversation. The agent starts fixing immediately.
 
+[![npm](https://img.shields.io/npm/v/dsh-context-flow)](https://www.npmjs.com/package/dsh-context-flow)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.5-6C47FF)](https://github.com/deepseek-ai)
 [![Plugin index](https://img.shields.io/badge/plugin--index-format%201-2F6BFF)](market/index.json)
@@ -77,7 +78,7 @@ dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlo
 dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#main&path:plugin/dsh-context-flow"
 ```
 
-### 方式三：GitHub Release 压缩包
+### 方式四：GitHub Release 压缩包
 
 下载 [dsh-context-flow-0.4.5.tgz](https://github.com/PengheLiu/DshContextFlow/releases/download/v0.4.5/dsh-context-flow-0.4.5.tgz)：
 
@@ -85,7 +86,7 @@ dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlo
 dsh plugin --profile desktop add ./dsh-context-flow-0.4.5.tgz
 ```
 
-### 方式四：本地目录 / 压缩包
+### 方式五：本地目录 / 压缩包
 
 ```sh
 dsh plugin --profile desktop add ./plugin/dsh-context-flow

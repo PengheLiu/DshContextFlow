@@ -18,11 +18,19 @@
 
 ## 安装
 
-### 通过插件市场索引（推荐）
+### npm 直装（推荐）
+
+```sh
+dsh plugin --profile desktop add dsh-context-flow
+```
+
+npm 包：[dsh-context-flow](https://www.npmjs.com/package/dsh-context-flow)
+
+### 通过插件市场索引
 
 1. DSH → **Plugins** → **Experimental plugins** → 打开 **Custom plugin indexes**；
 2. **Discover** → **Add index source**，填入 `https://pengheliu.github.io/DshContextFlow/index.json`；
-3. 找到「回流 · Context Flow」→ **Install**（当前索引版本指向 GitHub commit，不依赖 npm）；
+3. 找到「回流 · Context Flow」→ **Install**（索引来源为 npm）；
 4. 刷新页面，在文件预览工具栏点「✎ 回流」。
 
 ### 从本地目录 / 压缩包安装

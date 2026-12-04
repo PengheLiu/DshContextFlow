@@ -51,7 +51,7 @@ ok: format 1, 1 plugin(s), 1 version(s)
 2. **许可证与署名**：当前是 MIT + `DshContextFlow contributors`；如有个人/公司署名或其它许可证，发布前改 `LICENSE`、`package.json` 的 `license/author`。
 3. **索引托管地址**：需要一个 HTTPS 静态地址（GitHub Pages / GitLab Pages / 对象存储均可以）；本仓库目前不是 Git 仓库，需要先初始化并推送到托管平台。
 
-## 3.（可选）发布 npm 包
+## 3. 发布 npm 包（已完成）
 
 ```sh
 cd plugin/dsh-context-flow
@@ -67,23 +67,15 @@ npm view dsh-context-flow version time --json
 
 ## 4. 生成并校验索引
 
-Git 源（当前采用；指向已 push 的 commit）：
+npm 源（当前采用）：
 
 ```sh
-node scripts/gen-market-index.mjs --version 0.4.5 --timestamp "$(date +%s)" \
-  --source git --git-url https://github.com/PengheLiu/DshContextFlow.git \
-  --commit "$(git rev-parse HEAD)" --git-path plugin/dsh-context-flow
-
+node scripts/gen-market-index.mjs --version 0.4.5 --timestamp <npm 发布时间戳>
 ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs market/index.json
 # 期望：ok: format 1, 1 plugin(s), 1 version(s)
 ```
 
-npm 源（发布 npm 之后）则换成：
-
-```sh
-node scripts/gen-market-index.mjs --version 0.4.5 --timestamp <unix-seconds>
-ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs market/index.json
-```
+Git 源备选：`--source git --git-url https://github.com/PengheLiu/DshContextFlow.git --commit <40位sha> --git-path plugin/dsh-context-flow`。
 
 `market/index.json` 的关键字段：
 
