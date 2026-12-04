@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Context Flow plugins",
+    "zh": "回流插件"
+  },
+  "description": {
+    "en": "Review artifacts in DSH and send annotations back to the conversation.",
+    "zh": "在 DSH 里审阅交付物，把批注意见送回当前对话。"
+  },
+  "metadata": {
+    "categories": {
+      "review": {
+        "title": {
+          "en": "Review & annotation",
+          "zh": "审阅与批注"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-context-flow",
+      "title": {
+        "en": "Context Flow",
+        "zh": "回流"
+      },
+      "description": {
+        "en": "Turn review annotations on deliverables into agent context and send it back to the current conversation.",
+        "zh": "在交付物上批注，意见自动变成 agent 上下文，回到当前对话。"
+      },
+      "icon": "icons/context-flow.svg",
+      "author": "DshContextFlow contributors",
+      "metadata": {
+        "category": "review",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "dsh-bundle",
+          "artifact-review",
+          "annotation",
+          "pdf",
+          "office",
+          "markdown"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.4.6",
+          "publishTimestamp": 1796366110,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        },
+        {
+          "version": "0.4.5",
+          "publishTimestamp": 1796365820,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}

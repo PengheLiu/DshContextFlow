@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="cfx-version" content="2026-12-04.4"/>
+<title>能力 — 回流 Context Flow</title>
+<meta name="description" content="回流的能力：12 个统一标注工具、文本/区域锚点、版本绑定、文件与网页能力对齐、Web 回传 bridge。"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6bff'/%3E%3Cpath d='M10 20c0-6 4-10 10-10M20 10l-4-3m4 3-3 4' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/review-sdk.css"/>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="logo" href="/"><span class="logo-mark">回</span>回流<small>Context Flow</small></a>
+  <nav class="nav-links"><a href="/">产品</a><a class="on" href="/features.html">能力</a><a href="/roadmap.html">路线图</a><a href="/#install">安装</a></nav>
+  <div class="nav-actions"></div>
+</div></header>
+
+<main>
+<div class="wrap page-hero">
+  <div class="crumb"><a href="/">产品</a><span>/</span><span>能力</span></div>
+  <span class="eyebrow"><b></b>v0.4.6 · 文件 / PDF / Office / 网页审阅均已发布</span>
+  <h1>一套标注语言，<br/><em>覆盖所有交付物</em>。</h1>
+  <p class="lede">写报告、建官网、做方案时，你都需要反复检查 agent 的产出。同一套工具、同一个气泡、同一条消息格式，让每次检查都直接进入下一轮修改。</p>
+</div>
+
+<section><div class="wrap">
+  <div class="section-head"><p class="kicker">工具集</p><h2>12 个统一工具</h2><p>阅读器的划词标注和截图工具的图形标注，合并成一个状态机。</p></div>
+  <div class="tools">
+    <div class="tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 2l9 9-4 .6 1.8 3.4-1.7.9L6.3 12.5 3 15z"/></svg><div><b>选择</b><span>V</span></div></div>
+    <div class="tool"><svg viewBox="0 0 16 16"><rect x="2.5" y="9" width="9" height="3.4" rx="1" fill="currentColor"/><path d="M12 3.2l1.4 1.4-5.6 5.6-1.6.4.4-1.6z" fill="currentColor"/></svg><div><b>高亮</b><span>H</span></div></div>
+    <div class="tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 2.5v5.2a4 4 0 008 0V2.5M3 13.5h10"/></svg><div><b>下划线</b><span>U</span></div></div>
+    <div class="tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 8h10M5 5.4a3 3 0 015.7 0M11 10.6a3 3 0 01-5.7 0"/></svg><div><b>删除线</b><span>S</span></div></div>
+    <div class="tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2.5 3h11v7.4H7l-3 2.8v-2.8H2.5z"/></svg><div><b>批注</b><span>N</span></div></div>
+    <div class="tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.6" y="3.6" width="10.8" height="8.8" rx="1.2"/></svg><div><b>矩形</b><span>R</span></div></div>
+    <div class="tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="8" rx="5.6" ry="4.6"/></svg><div><b>椭圆</b><span>O</span></div></div>
+    <div class="tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 13.5L13 3M13 3h-4M13 3v4"/></svg><div><b>箭头</b><span>A</span></div></div>
+    <div class="tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 13L13 3"/></svg><div><b>直线</b><span>L</span></div></div>
+    <div class="tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 12.2c2-4.5 3.4-1.6 4.6-3.6C9 6.4 10.2 9 13 3.4"/></svg><div><b>画笔</b><span>P</span></div></div>
+    <div class="tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="5.4"/><text x="8" y="11" text-anchor="middle" font-size="8" fill="currentColor" stroke="none" font-family="sans-serif">1</text></svg><div><b>序号</b><span>1</span></div></div>
+    <div class="tool"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 3.5h10M8 3.5V13"/></svg><div><b>文字</b><span>T</span></div></div>
+  </div>
+  <p class="hintline">按住 <kbd>Shift</kbd> 锁定正方形/圆与 0°/45°/90° · 标注画完可拖动 · <kbd>⌘Z</kbd> 撤销 · <kbd>Delete</kbd> 删除</p>
+</div></section>
+
+<section id="anchors" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="section-head"><p class="kicker">锚点模型</p><h2>位置由插件产生，<br/>不依赖模型复述。</h2><p>每个标注同时携带内容锚、结构锚与视觉锚；发送时按交付物类型降级，模型总能定位到原文。</p></div>
+  <div class="anchor-grid">
+    <div class="anchor">
+      <div class="anchor-visual">
+        <span class="line" style="top:24px"></span><span class="line" style="top:40px;right:64px"></span>
+        <span class="hl" style="top:56px;width:62%"></span><span class="line" style="top:82px"></span>
+      </div>
+      <h3>文本锚点</h3><p>选中文字、前后缀与偏移量一起保存；发送时带「引用原文 + 约第 N 行」，模型可直接定位修改。</p>
+    </div>
+    <div class="anchor">
+      <div class="anchor-visual">
+        <span class="line" style="top:24px"></span><span class="line" style="top:40px;right:88px"></span>
+        <span class="box" style="left:16px;top:58px;width:46%;height:44px"></span>
+      </div>
+      <h3>区域锚点</h3><p>矩形、椭圆、箭头直接记录页面坐标与图形语义；文件端可合成圈选图，网页端映射到 DOM 区域。</p>
+    </div>
+    <div class="anchor">
+      <div class="anchor-visual">
+        <span class="line" style="top:24px;width:66%"></span><span class="line" style="top:40px;width:52%"></span>
+        <span class="hl" style="top:56px;width:40%"></span>
+        <span class="line" style="top:82px;width:58%"></span>
+        <span class="line" style="top:98px;width:30%;background:#cfd6e4"></span>
+      </div>
+      <h3>版本锚点</h3><p>标注绑定产物版本；产物更新后旧标注归档为历史版本，新版本从空白开始，历史版本可只读回看。</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><p class="kicker">对齐</p><h2>文件与网页，能力对齐。</h2><p>同一个内核 + 两个宿主适配器；文本、PDF、图片、HTML、Word / PPT / Excel 共用一套标注与回传。</p></div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>能力</th><th>文件（DSH 内）</th><th>网页（默认浏览器）</th></tr></thead>
+      <tbody>
+        <tr><td>12 工具 / 颜色 / 统一气泡 / 撤销</td><td class="yes">✅ 已实现</td><td class="yes">✅ SDK 演示</td></tr>
+        <tr><td>PDF / HTML / Office 逐页审阅</td><td class="yes">✅ 已实现</td><td class="mid">—</td></tr>
+        <tr><td>图片区域标注</td><td class="yes">✅ 已实现</td><td class="mid">—</td></tr>
+        <tr><td>缩放（50%–250%）</td><td class="yes">✅ 已实现</td><td class="yes">✅ 浏览器原生</td></tr>
+        <tr><td>标注清单</td><td class="yes">✅</td><td class="yes">✅</td></tr>
+        <tr><td>版本绑定 / 历史只读</td><td class="yes">✅</td><td class="yes">✅ 演示</td></tr>
+        <tr><td>回传当前对话</td><td class="yes">✅ 直接发送</td><td class="yes">✅ bridge 演示</td></tr>
+        <tr><td>锚点</td><td>引用 + 行号 + 区域</td><td>route + selector + 引用 + 区域</td></tr>
+        <tr><td>快捷键</td><td>直接生效</td><td>标注模式激活后生效</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section id="bridge" style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="section-head"><p class="kicker">回传</p><h2>从页面，回到对话。</h2><p>网页里的意见不是复制粘贴，而是一条带版本、按页面分组的消息。</p></div>
+  <div class="bridge">
+    <div class="bridge-flow">
+      <div class="bridge-node"><b>网页审阅 SDK</b><span>标注 / 生成消息</span></div>
+      <span class="bridge-arrow">→</span>
+      <div class="bridge-node"><b>Host 路由</b><span>POST /web-feedback</span></div>
+      <span class="bridge-arrow">→</span>
+      <div class="bridge-node"><b>当前 DSH 对话</b><span>agent 立刻开改</span></div>
+    </div>
+    <p>本机 loopback + 来源白名单，无需浏览器扩展；消息经 <code>dsh-context-flow</code> 的 Host 半部转交给当前可见会话。</p>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="cta-band">
+  <div><h2>把这一套装进你的工作流</h2><p>当前版本 <b>v0.4.6</b>，支持文本 / PDF / 图片 / HTML / Word / PPT / Excel；npm 直装或插件市场索引。</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="/#install">安装到 DSH</a><a class="btn btn-ghost" href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand"><a class="logo" href="/"><span class="logo-mark">回</span>回流<small>Context Flow</small></a><p>让审阅意见变成上下文，回送到对话。</p></div>
+    <div class="foot-col"><b>产品</b><a href="/">产品概览</a><a href="/features.html">能力清单</a><a href="/roadmap.html">路线图</a></div>
+    <div class="foot-col"><b>资源</b><a href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.npmjs.com/package/dsh-context-flow" target="_blank" rel="noreferrer">npm</a><a href="https://pengheliu.github.io/DshContextFlow/index.json" target="_blank" rel="noreferrer">插件市场索引</a></div>
+    <div class="foot-col"><b>状态</b><a href="/roadmap.html">文件审阅 · 已发布</a><a href="/roadmap.html">PDF 与图片 · 已发布</a><a href="/roadmap.html">HTML / Office · 已发布</a><a href="/roadmap.html">网页审阅 · 体验中</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 回流 Context Flow · v0.4.6</span><span>本地优先 · 无浏览器扩展 · 数据留在本机</span></div>
+</div></footer>
+<script src="assets/review-sdk.js"></script>
+</body>
+</html>
