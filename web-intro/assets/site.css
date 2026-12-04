@@ -271,3 +271,9 @@ footer{border-top:1px solid var(--line);background:#fff;margin-top:24px}
 .story li{counter-increment:s;display:flex;gap:12px;color:var(--body);font-size:14px;line-height:1.7}
 .story li:before{content:counter(s);width:22px;height:22px;flex:none;border-radius:7px;background:var(--soft);border:1px solid var(--line);color:var(--ink-2);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .story-result{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+
+/* chatbad */
+.chatbad{background:#fff7f7;border:1px solid #f0dada;border-radius:var(--r-lg);padding:30px;box-shadow:var(--sh-sm)}
+.chatbad .story-tag{color:#b03a3a}
+.chatbad p{margin:10px 0 0;color:var(--body);font-size:14px;line-height:1.8}
+.chatbad .chatbad-note{color:var(--muted);font-size:13px;border-top:1px solid #f0dada;padding-top:14px;margin-top:16px}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="cfx-version" content="2026-12-04.2"/>
+<meta name="cfx-version" content="2026-12-04.3"/>
 <title>回流 Context Flow — 让审阅意见直接成为上下文</title>
 <meta name="description" content="回流（dsh-context-flow）面向需要反复检查 agent 交付物的人：写报告、建设官网、做 PPT/Excel。在 PDF、Word、PPT、Excel、HTML、图片与网页上原位批注，一键把意见送回当前对话。"/>
 <meta property="og:title" content="回流 Context Flow — 让审阅意见直接成为上下文"/>
@@ -31,9 +31,9 @@
 <main>
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <span class="eyebrow"><b></b>面向报告 / 官网 / 方案等交付物 · v0.4.6</span>
+    <span class="eyebrow"><b></b>把审阅动作变成 agent 可执行的上下文 · v0.4.6</span>
     <h1>让每一版交付物，<br/>经得起<em>反复检查</em>。</h1>
-    <p class="lede">写报告、建官网、做方案——agent 交付后，你总要逐页、逐段看哪里不对。回流把每一次检查变成结构化意见，直接回到当前对话，让下一版立刻开改。</p>
+    <p class="lede">审阅本该是「指着说」：这里不对、这样改。回流让你在原文/页面上划词、圈选、批注，把审阅动作变成结构化上下文回到当前对话——不用在对话框里费力描述位置，尤其是间距、颜色、图表这类只靠文字很难说清的视觉问题。</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#install">安装到 DSH</a>
       <a class="btn btn-ghost" href="https://pengheliu.github.io/DshContextFlow/index.json" target="_blank" rel="noreferrer">插件市场索引</a>
@@ -54,6 +54,19 @@
     </div>
     <figcaption class="shot-caption"><span class="dot"></span><b>真实插件界面</b> · 全屏审阅 + 统一气泡 + 版本历史</figcaption>
   </figure>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><p class="kicker">它到底做什么</p><h2>审阅，不该靠打字描述。</h2><p>审阅一份报告或一个网站，真正要做的只有三件事：指位置、说问题、一次交代清楚。回流把这三个动作直接变成 agent 能执行的上下文。</p></div>
+  <div class="grid-3">
+    <div class="card"><span class="persona-tag">01 · 指位置</span><h3>圈出 / 划出问题所在</h3><p>这段文字、这个表格、这个按钮——选中或圈选即可。不用在对话框里描述「第 3 页那个图下面右边第二列」。</p></div>
+    <div class="card"><span class="persona-tag">02 · 说问题</span><h3>在原位写怎么改</h3><p>「单位应为万元」「按钮换成品牌绿」「间距 24px」——意见与位置天然绑定，不再和上下文脱节。</p></div>
+    <div class="card"><span class="persona-tag">03 · 一次回传</span><h3>按页聚合，一次交代</h3><p>所有意见按页 / 行 / 区域收好，带版本和引用回到当前对话；agent 逐条改，下一版继续审。</p></div>
+  </div>
+  <div class="grid-2" style="margin-top:18px">
+    <div class="chatbad"><span class="story-tag">在对话框里说</span><p>「第 3 页那个表格右边第二列下面那个数字，好像单位不太对，你检查一下」</p><p class="chatbad-note">描述成本高，还容易理解偏；视觉问题更难说清。</p></div>
+    <div class="story"><span class="story-tag">在交付物上审</span><p>选中数字 + 批注「单位应为万元；与第 6 页合计不一致」</p><p class="story-result">位置、引用、意见一起回到对话，agent 不用猜「指什么」。</p></div>
+  </div>
 </div></section>
 
 <section><div class="wrap">
