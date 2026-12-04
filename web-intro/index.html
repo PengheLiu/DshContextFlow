@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="cfx-version" content="2026-12-03.1"/>
+<meta name="cfx-version" content="2026-12-04.1"/>
 <title>回流 Context Flow — 让审阅意见直接成为上下文</title>
 <meta name="description" content="回流（dsh-context-flow）是 DeepSeek Harness 的交付物审阅插件：在 Markdown、PDF、图片、HTML、Office 与网页上原位批注，一键把意见送回当前对话，让 agent 立刻开改。"/>
 <meta property="og:title" content="回流 Context Flow — 让审阅意见直接成为上下文"/>
@@ -22,24 +22,30 @@
     <a href="/roadmap.html">路线图</a>
     <a href="#install">安装</a>
   </nav>
+  <div class="nav-actions">
+    <a class="nav-gh" href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a>
+    <a class="btn btn-sm btn-blue" href="https://www.npmjs.com/package/dsh-context-flow" target="_blank" rel="noreferrer">npm v0.4.6</a>
+  </div>
 </div></header>
 
 <main>
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <span class="eyebrow"><b></b>DSH 插件 · 文件审阅已发布 · 网页审阅体验中</span>
+    <span class="eyebrow"><b></b>DSH 插件 · v0.4.6 · npm 与插件市场已发布</span>
     <h1>让审阅意见<br/>直接成为<em>上下文</em>。</h1>
-    <p class="lede">在交付物上原位划词、圈选、写批注，一键回到对话——agent 带着位置、版本和引用立刻开改，不再靠“第 3 页那个图下面”来回猜。</p>
+    <p class="lede">在 Markdown、PDF、图片、HTML、Word、PPT、Excel 上原位划词、圈选、写批注，一键回到对话——agent 带着位置、版本和引用立刻开改，不再靠“第 3 页那个图下面”来回猜。</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#install">安装到 DSH</a>
-      <a class="btn btn-ghost" href="/features.html">了解能力</a>
+      <a class="btn btn-ghost" href="https://pengheliu.github.io/DshContextFlow/index.json" target="_blank" rel="noreferrer">插件市场索引</a>
+      <a class="btn btn-ghost" href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a>
     </div>
+    <div class="hero-cmd"><span>$</span> dsh plugin --profile desktop add dsh-context-flow</div>
     <div class="hero-meta">
-      <div><b>7 类</b><span>交付物格式（文本 / PDF / 图片 / HTML / Word / PPT / Excel）</span></div>
-      <div><b>1 条</b><span>消息回到对话</span></div>
-      <div><b>逐版本</b><span>审阅记录</span></div>
+      <div><b>7 类</b><span>交付物格式</span></div>
+      <div><b>12</b><span>统一标注工具</span></div>
+      <div><b>v0.4.6</b><span>npm · 插件市场</span></div>
     </div>
-    <p class="hero-sub">想直接体验？点右上角 <kbd>✎ 回流</kbd>，在这个官网上审阅。</p>
+    <p class="hero-sub">或从 <a href="https://pengheliu.github.io/DshContextFlow/index.json" target="_blank" rel="noreferrer" style="color:var(--blue-ink);text-decoration:underline">插件市场索引</a> 安装 · 想直接体验？点右上角 <kbd>✎ 回流</kbd>，在这个官网上审阅。</p>
   </div>
   <figure class="shot" style="margin:0">
     <div class="shot-frame">
@@ -116,30 +122,53 @@
     <div class="install-grid">
       <div>
         <p class="kicker">开始使用</p>
-        <h2>把它装进你的 DSH</h2>
-        <p>当前为本地插件包。安装后，在 DSH 的文件预览里即可看到「✎ 回流」。</p>
+        <h2>三种方式，30 秒接入。</h2>
+        <p>已发布 npm 包与插件市场索引，也可以从 GitHub Release / git 安装。安装后，在 DSH 文件预览工具栏点「✎ 回流」即可开始审阅。</p>
         <ol>
-          <li>打开 DSH，进入 <b style="color:#fff">Plugins</b> 页</li>
-          <li>添加本地插件目录 <code style="font-family:var(--mono);color:#8fb0ff">plugin/dsh-context-flow</code></li>
-          <li>启用后打开任意 Markdown 文件预览</li>
-          <li>点「✎ 回流」开始审阅</li>
+          <li><b style="color:#fff">npm 直装</b> — 终端执行右侧第一条命令</li>
+          <li><b style="color:#fff">插件市场</b> — Discover 添加右侧索引地址后点 Install</li>
+          <li><b style="color:#fff">GitHub / Release</b> — 固定 commit 或 tarball 安装</li>
         </ol>
-        <p class="note">无需浏览器扩展；标注与历史保存在本机 localStorage。</p>
+        <p class="note">DSH Desktop / Web · 需要 webServer 能力 · 标注与历史默认保存在本机 localStorage</p>
       </div>
-      <div class="code">
-<span class="c"># 插件包结构</span>
-dsh-context-flow/
-├── package.json      <span class="c"># bundle + client 入口</span>
-├── cordis.patch.yml  <span class="c"># Host 行</span>
-├── index.js          <span class="c"># web 回传 bridge</span>
-├── client.js         <span class="c"># 审阅工作台</span>
-├── locale/           <span class="c"># 中文 / English</span>
-└── docs/DETAIL.md
+      <div class="code"><span class="c"># 方式一：npm 直装</span>
+dsh plugin --profile desktop add dsh-context-flow
 
-<span class="c"># 当前版本</span>
-<span class="g">v0.4.0</span>  ·  文件审阅 / HTML / Office 已发布  ·  网页审阅体验中
-      </div>
+<span class="c"># 方式二：插件市场索引</span>
+<span class="b">https://pengheliu.github.io/DshContextFlow/index.json</span>
+
+<span class="c"># 方式三：GitHub Release</span>
+dsh plugin add ./dsh-context-flow-0.4.6.tgz
+
+<span class="c"># 版本 / 资源</span>
+<span class="g">v0.4.6</span>  ·  npm 已发布  ·  MIT
+github.com/PengheLiu/DshContextFlow</div>
     </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><p class="kicker">覆盖范围</p><h2>七类交付物，同一套交互。</h2><p>文字可精确到字符，页面/图片可圈选区域；PDF、Office、HTML 都由本机渲染为逐页预览。</p></div>
+  <div class="table-card"><table>
+    <thead><tr><th>类型</th><th>扩展名</th><th>预览方式</th><th>锚点</th></tr></thead>
+    <tbody>
+      <tr><td>Markdown / 文本</td><td><code>.md</code> <code>.txt</code> <code>.mdx</code></td><td>自研渲染（表格/图片/链接/引用）</td><td>引用 + 约第 N 行</td></tr>
+      <tr><td>PDF</td><td><code>.pdf</code></td><td>pdf.js 逐页栅格化 + token 文字层</td><td>第 N 页 / 第 N–M 页</td></tr>
+      <tr><td>图片</td><td><code>.png</code> <code>.jpg</code> <code>.webp</code></td><td>直接渲染</td><td>图片区域</td></tr>
+      <tr><td>HTML</td><td><code>.html</code> <code>.htm</code></td><td>Chrome 打印为分页 PDF</td><td>第 N 页 / 区域</td></tr>
+      <tr><td>Word / PPT / Excel</td><td><code>.docx</code> <code>.pptx</code> <code>.xlsx</code></td><td>DSH officeKit（LibreOffice）→ PDF</td><td>第 N 页 / 区域</td></tr>
+      <tr><td>网页</td><td>接入 Web 审阅 SDK</td><td>浏览器原生</td><td>route / selector</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="section-head"><p class="kicker">真实界面</p><h2>文件、PDF、Office、网页，一个工作台。</h2><p>左侧是真实审阅工作台截图：同一套 12 工具、同一个气泡、同一条消息格式。</p></div>
+  <div class="gallery">
+    <figure><img src="assets/review-html.png" alt="HTML 文件审阅"/><figcaption><b>HTML 审阅</b><span>逐页渲染 + 划词/圈选</span></figcaption></figure>
+    <figure><img src="assets/review-office.png" alt="Word 文件审阅"/><figcaption><b>Word / Office 审阅</b><span>officeKit 原生排版</span></figcaption></figure>
+    <figure><img src="assets/review-file.png" alt="Markdown 文件审阅"/><figcaption><b>Markdown 审阅</b><span>逐行锚点 + 版本历史</span></figcaption></figure>
+    <figure><img src="assets/review-web.png" alt="网页审阅"/><figcaption><b>网页审阅 SDK</b><span>route / selector 回传</span></figcaption></figure>
   </div>
 </div></section>
 
@@ -164,7 +193,7 @@ dsh-context-flow/
 <section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
   <div class="section-head"><p class="kicker">常见问题</p><h2>你可能会问</h2></div>
   <div class="faq">
-    <details open><summary>需要安装浏览器扩展吗？</summary><p>不需要。网页审阅通过内嵌 SDK（站点自己引入）或书签方式注入，不使用浏览器扩展；文件审阅完全在 DSH 内完成。</p></details>
+    <details open><summary>需要安装浏览器扩展吗？</summary><p>不需要。网页审阅通过站点自己内嵌的 Web 审阅 SDK 实现，不使用浏览器扩展；文件审阅完全在 DSH 内完成。</p></details>
     <details><summary>标注数据存在哪里？</summary><p>当前版本的数据保存在本机 localStorage，按会话与文件（网页按版本）隔离，不会上传到远端；后续版本会迁移到 DSH Host 侧结构化存储。</p></details>
     <details><summary>会不会覆盖我输入框里已经写的内容？</summary><p>不会。发送时如果输入框已有草稿，插件不会覆盖，而是把审阅消息复制到剪贴板并提示；网页 bridge 会在草稿后追加消息。</p></details>
     <details><summary>支持 PDF、Word、PPT、Excel 吗？</summary><p>支持：Markdown / 纯文本、PDF、图片、HTML、Word（.docx）、PPT（.pptx）、Excel（.xlsx）。PDF、HTML 与 Office 都是逐页审阅，交互与文本完全一致；Office 由 DSH 内置渲染引擎（LibreOffice）直接渲染为逐页预览再标注，不改变原始排版。</p></details>
@@ -174,7 +203,7 @@ dsh-context-flow/
 
 <section><div class="wrap">
   <div class="cta-band">
-    <div><h2>让下一次审阅，只剩「提意见」</h2><p>在 DSH 里安装回流，或先在这个官网上试一遍。</p></div>
+    <div><h2>让下一次审阅，只剩「提意见」</h2><p>npm 直装或插件市场安装，30 秒接入 DSH。</p></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#install">安装到 DSH</a><a class="btn btn-ghost" href="/roadmap.html">查看路线图</a></div>
   </div>
 </div></section>
@@ -187,10 +216,10 @@ dsh-context-flow/
       <p>让审阅意见变成上下文，回送到对话。为 DeepSeek Harness 交付物审阅而设计。</p>
     </div>
     <div class="foot-col"><b>产品</b><a href="/">产品概览</a><a href="/features.html">能力清单</a><a href="/roadmap.html">路线图</a></div>
-    <div class="foot-col"><b>资源</b><a href="/#install">插件包结构</a><a href="/features.html#bridge">Web bridge</a><a href="/features.html#anchors">锚点模型</a></div>
+    <div class="foot-col"><b>资源</b><a href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.npmjs.com/package/dsh-context-flow" target="_blank" rel="noreferrer">npm</a><a href="https://pengheliu.github.io/DshContextFlow/index.json" target="_blank" rel="noreferrer">插件市场索引</a></div>
     <div class="foot-col"><b>状态</b><a href="/roadmap.html">文件审阅 · 已发布</a><a href="/roadmap.html">PDF 与图片 · 已发布</a><a href="/roadmap.html">HTML / Office · 已发布</a><a href="/roadmap.html">网页审阅 · 体验中</a></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 回流 Context Flow </span><span>本地优先 · 无浏览器扩展 · 数据留在本机</span></div>
+  <div class="foot-bottom"><span>© 2026 回流 Context Flow · v0.4.6</span><span>本地优先 · 无浏览器扩展 · 数据留在本机</span></div>
 </div></footer>
 
 <script src="assets/review-sdk.js"></script>

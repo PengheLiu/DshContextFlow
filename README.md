@@ -1,122 +1,96 @@
+<div align="center">
+
+<img src="plugin/dsh-context-flow/icon.svg" width="88" alt="回流 · Context Flow" />
+
 # 回流 · Context Flow
 
 **把审阅意见变成上下文，回送到对话。**
 
-> Review deliverables in place — annotations on Markdown, PDF, images, HTML, Word, PPT and Excel become one context message back to the current DSH conversation. The agent starts fixing immediately.
+Review Markdown, PDF, images, HTML, Word, PPT and Excel in place — every annotation returns
+to the current conversation as one structured message, and the agent starts fixing immediately.
 
-[![npm](https://img.shields.io/npm/v/dsh-context-flow)](https://www.npmjs.com/package/dsh-context-flow)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.5-6C47FF)](https://github.com/deepseek-ai)
-[![Plugin index](https://img.shields.io/badge/plugin--index-format%201-2F6BFF)](market/index.json)
+[![npm version](https://img.shields.io/npm/v/dsh-context-flow?color=2f6bff&label=npm)](https://www.npmjs.com/package/dsh-context-flow)
+[![npm downloads](https://img.shields.io/npm/dm/dsh-context-flow?color=2f6bff)](https://www.npmjs.com/package/dsh-context-flow)
+[![GitHub stars](https://img.shields.io/github/stars/PengheLiu/DshContextFlow?style=social)](https://github.com/PengheLiu/DshContextFlow)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2f6bff)](LICENSE)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.5-7c5cff)](https://github.com/deepseek-ai)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-0f9d63)](https://github.com/PengheLiu/DshContextFlow/issues)
 
-![审阅工作台](docs/images/review-html.png)
+[npm](https://www.npmjs.com/package/dsh-context-flow) ·
+[插件市场索引](https://pengheliu.github.io/DshContextFlow/index.json) ·
+[产品官网](https://pengheliu.github.io/DshContextFlow/) ·
+[Release](https://github.com/PengheLiu/DshContextFlow/releases) ·
+[Issues](https://github.com/PengheLiu/DshContextFlow/issues)
+
+</div>
+
+![回流审阅工作台](docs/images/site-v046-hero.png)
+
+> **DeepSeek Harness（DSH）插件**：在交付物上原位批注，点「发送」后意见按页 / 行 / 区域聚合成一条上下文消息回到当前对话，agent 立刻开始修改。文件、PDF、Office、网页共用同一套标注语言。
+
+---
 
 ## 为什么做这个
 
-交付物（方案、报告、页面、表格）发给 agent 审阅时，反馈通常散落在聊天里：一句「第 3 页那个数不对」，agent 要找半天上下文；改完后版本又变了，上一轮意见漂到新内容上。
+把方案、报告、页面交给 agent 审阅时，反馈往往散在聊天里：「第 3 页那个数不对」「表格第二行要改」——agent 需要猜位置，改完版本又变了，上一轮意见漂到新内容上。
 
-回流把「审阅」和「对话」接成一个闭环：
+回流把「审阅 → 对话 → 修改 → 重新交付」接成一个闭环：
 
-1. 在交付物上**原位标注**（划词、圈选、批注、画图）；
-2. 点「发送」→ 意见按页/行/区域聚合为**一条结构化消息**，回到当前会话；
-3. agent 立即开始逐条修改，改完重新交付；
-4. 文件版本一变，旧标注自动归档，新版本从空白开始。
+- **位置由插件产生**：划词锚定原句、画框锚定区域，消息自动带引用、页 / 行号或 selector；
+- **交互完全统一**：Markdown、PDF、图片、HTML、Word、PPT、Excel 与网页共用 12 工具、同一个气泡、同一条消息格式；
+- **版本优先于重锚**：文件一改，旧标注整版归档为历史版本，新版本从空白开始，随时只读回看；
+- **本地优先**：渲染、标注、历史都在本机完成（Host 只做本地渲染与回传），没有浏览器扩展、没有额外服务。
 
-## 界面预览
+## 功能亮点
 
-| 文件审阅（HTML / Office / PDF 同一套交互） | 网页审阅（Web SDK） |
-|---|---|
-| ![HTML 审阅](docs/images/review-html.png) | ![Web 审阅](docs/images/web-intro-review.png) |
-| ![Office 审阅](docs/images/review-office.png) | ![官网首页](docs/images/web-intro-hero.png) |
+- ✍️ **一套标注语言**：选择 / 高亮 / 下划线 / 删除线 / 批注 / 矩形 / 椭圆 / 箭头 / 直线 / 画笔 / 序号 / 文字，12 工具 + 4 色 + 统一批注气泡。
+- 📄 **七类交付物**：Markdown / 文本、PDF、图片、HTML、Word、PPT、Excel；文件与网页使用同一个审阅内核。
+- 🎯 **逐字符文字层**：PDF 与 Office 按 token 建文字层，选中几个字就只高亮几个字，不会整行变黄。
+- 🔁 **版本绑定 + 历史只读**：产物更新自动归档旧标注；历史版本可回看当时提了什么。
+- 📨 **一条消息回到对话**：按页 / 行 / 区域排序，带引用原文与批注正文；发送后自动关闭审阅。
+- 🧹 **空标注自动取消**：空批注框、空图形（矩形 / 椭圆 / 箭头 / 直线 / 画笔）不写内容即取消，不留痕迹。
+- 🔍 **即时缩放**：50%–250%，`⌘+` / `⌘-` / `⌘0`，transform 缩放不重排内容、不漂移标注。
+- 🌐 **Web 审阅 SDK**：站点内嵌 SDK，意见经本机 bridge 直接回到当前 DSH 对话。
+- 🖥️ **原生 Office 渲染**：直接复用 DSH 内置 officeKit（LibreOffice）产出 PDF，保真度与 DSH 预览一致。
+- 🔒 **隐私**：标注与历史默认存本机 `localStorage`，按会话 + 文件隔离；不上传远端。
 
-## 核心能力
-
-- **一套标注语言**：12 个工具（选择 / 高亮 / 下划线 / 删除线 / 批注 / 矩形 / 椭圆 / 箭头 / 直线 / 画笔 / 序号 / 文字）+ 4 色 + 统一批注气泡；
-- **交互完全统一**：文件与网页、PDF 与 Office 使用同一套工具栏、气泡、标注索引、发送消息格式；
-- **文字可精确选中**：PDF / Office 文字层按 **token 逐字符** 建立，选中几个字就只高亮几个字；
-- **版本绑定**：文件版本变化 → 旧标注整版归档到「历史版本」，新版本从空白开始；历史版本只读回看；
-- **发回对话**：消息带文件版本、按页/行/区域排序、引用原文与批注正文；发送后自动关闭审阅；
-- **空标注自动取消**：空批注框、空图形（矩形/椭圆/箭头/直线/画笔）不写内容就关闭，直接取消痕迹；
-- **即时缩放**：50%–250%，`⌘+ / ⌘- / ⌘0`，基于 transform，不重排内容、不漂移标注；
-- **Web 审阅 SDK**：接入自有网页（站内/开发服务器），意见经本机 bridge 直接回到当前 DSH 对话；
-- **本地优先**：PDF / Office / HTML 均在本机渲染；除安装 npm 依赖外不联网。
-
-## 支持的 artifact
-
-| 类型 | 扩展名 | 预览方式 | 文字选择 | 锚点 |
-|---|---|---|---|---|
-| Markdown / 纯文本 | `.md` `.markdown` `.mdx` `.txt` | 自研渲染：标题 / 列表 / 任务列表 / 多行引用 / 代码 / GFM 表格 / 图片 / 链接 | ✅ 原生划词 | 约第 N 行 + 引用 |
-| PDF | `.pdf` | Host 侧 pdf.js 逐页栅格化 | ✅ token 文字层（逐字符） | 第 N 页 / 第 N–M 页 |
-| 图片 | `.png` `.jpg` `.jpeg` `.gif` `.webp` `.bmp` | `<img>` 直接渲染 | ❌（区域标注） | 图片区域 |
-| HTML | `.html` `.htm` | Chrome headless 打印为分页 PDF | ✅ token 文字层 | 第 N 页 / 区域 |
-| Word | `.docx` | DSH 内置 officeKit（LibreOffice）→ PDF | ✅ token 文字层 | 第 N 页 / 区域 |
-| PowerPoint | `.pptx` | 同上 | ✅ token 文字层 | 第 N 页 / 区域 |
-| Excel | `.xlsx` | 同上 | ✅ token 文字层 | 第 N 页 / 区域（非单元格级） |
-| 网页 | 接入 Web 审阅 SDK 的页面 | 浏览器原生 | ✅ 原生划词 | route / selector |
-
-> 传统 `.doc` / `.ppt` / `.xls` 未支持；扫描件 PDF（无文字层）只能区域标注；HTML 为打印分页态审阅。
-
-## 安装
-
-### 方式一：npm 直装（推荐）
+## 快速开始
 
 ```sh
+# npm 直装（推荐）
 dsh plugin --profile desktop add dsh-context-flow
+
+# 或在 DSH 中：Plugins → Experimental plugins → Custom plugin indexes
+# 添加 https://pengheliu.github.io/DshContextFlow/index.json → Install
 ```
 
-已发布到 npm：[dsh-context-flow@0.4.6](https://www.npmjs.com/package/dsh-context-flow)。
+打开 DSH 文件预览 → 工具栏点 **「✎ 回流」** → 划词 / 圈选 / 批注 → **发送 N 条并回到对话**。
 
-### 方式二：插件市场索引
+## 支持的交付物
 
-1. 打开 DSH → **Plugins** → **Experimental plugins** → 开启 **Custom plugin indexes**；
-2. 切到 **Discover** → **Add index source** → 填入：
-   ```
-   https://pengheliu.github.io/DshContextFlow/index.json
-   ```
-3. 搜索「回流 / Context Flow」→ **Install**（索引来源为 npm）；
-4. 刷新页面，在文件预览工具栏点击「✎ 回流」。
+| 类型 | 扩展名 | 预览方式 | 锚点 |
+|---|---|---|---|
+| Markdown / 纯文本 | `.md` `.markdown` `.mdx` `.txt` | 自研渲染：标题 / 列表 / 任务列表 / 多行引用 / 代码 / GFM 表格 / 图片 / 链接 | 引用 + 约第 N 行 |
+| PDF | `.pdf` | Host pdf.js 逐页栅格化 + token 文字层 | 第 N 页 / 第 N–M 页 |
+| 图片 | `.png` `.jpg` `.jpeg` `.gif` `.webp` `.bmp` | `<img>` 直接渲染 | 图片区域 |
+| HTML | `.html` `.htm` | Chrome headless 打印为分页 PDF | 第 N 页 / 区域 |
+| Word | `.docx` | DSH 内置 officeKit（LibreOffice）→ PDF | 第 N 页 / 区域 |
+| PowerPoint | `.pptx` | 同上 | 第 N 页 / 区域 |
+| Excel | `.xlsx` | 同上 | 第 N 页 / 区域（非单元格级） |
+| 网页 | 接入 Web 审阅 SDK 的页面 | 浏览器原生 | route / selector |
 
-### 方式三：GitHub 直接安装（无需 npm）
+> 传统 `.doc` / `.ppt` / `.xls` 不支持；扫描件 PDF 无文字层时只能区域标注；HTML 为打印分页态审阅。
 
-```sh
-# 使用索引里的 commit（推荐，内容固定）
-dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1&path:plugin/dsh-context-flow"
+## 一次完整闭环
 
-# 或使用 main（跟随最新代码，不保证稳定）
-dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#main&path:plugin/dsh-context-flow"
-```
-
-### 方式四：GitHub Release 压缩包
-
-下载 [dsh-context-flow-0.4.6.tgz](https://github.com/PengheLiu/DshContextFlow/releases/download/v0.4.6/dsh-context-flow-0.4.6.tgz)：
-
-```sh
-dsh plugin --profile desktop add ./dsh-context-flow-0.4.6.tgz
-```
-
-### 方式五：本地目录 / 压缩包
-
-```sh
-dsh plugin --profile desktop add ./plugin/dsh-context-flow
-# 或
-npm pack plugin/dsh-context-flow   # 生成 dsh-context-flow-0.4.6.tgz
-dsh plugin --profile desktop add ./dsh-context-flow-0.4.6.tgz
-```
-
-桌面端也可以在 **Plugins** → **Add plugin** 选择本地目录。
-
-## 使用
-
-### 文件审阅
-
-1. 在 DSH 右侧打开支持的文件预览；
-2. 工具栏点 **✎ 回流**；
-3. 划词 / 圈选 / 批注（12 工具）；
-4. 点 **发送 N 条并回到对话** —— 意见进入当前会话，agent 开始处理。
+| 1 · 原位标注 | 2 · 发送回对话 | 3 · 重新交付 |
+|---|---|---|
+| ![审阅](docs/images/review-html.png) | 消息按页 / 行 / 区域聚合 | 文件版本更新，旧标注归档 |
+| 划词、圈选、批注，无需截图或描述位置 | 带引用、页号、批注正文进入当前会话 | agent 逐条修改后重新交付，从空白开始下一轮 |
 
 发送后的消息示例：
 
-```
+```text
 我审阅了 q3-review-test.docx（版本 17963517），共 3 条意见（回流），都需要修改。
 请逐条处理；不认同的请说明理由，改完重新交付。
 
@@ -131,91 +105,123 @@ R3 · 批注 · 第 2 页区域（批注框）
 意见：里程碑负责人还没有确定
 ```
 
-### Web 审阅
+## 界面
 
-在自有网页中引入 `web-intro/assets/review-sdk.js`（参考本仓库 `web-intro/` 的接入方式），页面右上角出现「✎ 回流」；标注后经本机 bridge（`POST /dsh-context-flow/web-feedback`）回到当前 DSH 会话。
+| HTML / Office / PDF 同一套交互 | Markdown 审阅 |
+|---|---|
+| ![HTML 审阅](docs/images/review-html.png) | ![Markdown 审阅](docs/images/review-file.png) |
+| ![Office 审阅](docs/images/review-office.png) | ![Web 审阅](docs/images/web-intro-review.png) |
 
-## 架构
+## 工作原理
 
+```text
+┌──────────────────────── DSH Desktop / Web ────────────────────────┐
+│                                                                   │
+│  Client（client.js）                     Host（index.js）          │
+│  ┌────────────────────────┐             ┌────────────────────────┐│
+│  │ 全屏审阅工作台          │             │ /dsh-context-flow/...  ││
+│  │ · 12 工具 / 气泡 / 索引 │  loopback   │ · pdf.js + canvas      ││
+│  │ · 版本 / 历史 / 缩放    │ ──────────▶ │ · officeKit(LibreOffice)││
+│  │ · 文字层 / 标注层       │             │ · Chrome print(HTML)   ││
+│  └────────────────────────┘             └────────────────────────┘│
+│                                                                   │
+│  文件预览工具栏「✎ 回流」 ← slot: sidebar.right.tab.document.actions│
+└───────────────────────────────────────────────────────────────────┘
 ```
-┌──────────────────────────── DSH Desktop / Web ────────────────────────────┐
-│                                                                           │
-│  Client (client.js)                          Host (index.js)              │
-│  ┌──────────────────────────────┐            ┌────────────────────────────┐│
-│  │ 审阅工作台（全屏 overlay）    │            │ /dsh-context-flow/image    ││
-│  │ · 12 工具 / 气泡 / 索引      │            │ /document-info|page|text   ││
-│  │ · 版本绑定 / 历史 / 缩放      │ ── HTTP ──▶ │ /pdf-* /web-feedback       ││
-│  │ · 文字层 / 标注层            │  loopback  │                            ││
-│  └──────────────────────────────┘            │ pdf.js + @napi-rs/canvas   ││
-│                                              │ officeKit（LibreOffice）   ││
-│                                              │ Chrome print-to-pdf（HTML）││
-│                                              └────────────────────────────┘│
-│                                                                           │
-│  文件预览工具栏「✎ 回流」  ← slot: sidebar.right.tab.document.actions     │
-└───────────────────────────────────────────────────────────────────────────┘
+
+Host 将 PDF / Office / HTML 统一变成 **分页 PDF + token 文字层**；Client 只处理「分页 + 文字层 + 标注」的统一模型，因此所有格式交互一致。Office 直接使用 DSH 内置 officeKit（LibreOffice），不经过 HTML 中转。
+
+## Web 审阅
+
+在自有页面引入 `web-intro/assets/review-sdk.js`，页面右上角出现「✎ 回流」：
+
+- 12 工具 + 划词快捷条 + 页面批注 + 跨页记录 + 版本历史；
+- 意见经 `POST /dsh-context-flow/web-feedback` 本机 bridge 回到**当前 DSH 会话**；
+- 不需要浏览器扩展，也不依赖第三方服务。
+
+参考接入：[web-intro/](web-intro/)（官网本身就是 Web 审阅的演示页面）。
+
+## 安装方式
+
+### npm（推荐）
+
+```sh
+dsh plugin --profile desktop add dsh-context-flow
 ```
 
-- Host 侧把 PDF / Office / HTML 统一变成**分页 PDF**，再栅格化为页面图片并提取 token 文字层；
-- Client 侧只处理「分页 + 文字层 + 标注」的统一模型，因此所有格式交互一致；
-- Office 直接复用 DSH 自带 officeKit（LibreOffice），不经过 HTML 中转；
-- 标注持久化在 `localStorage`（按会话 + 文件路径），文件版本变化时归档。
+### 插件市场索引
 
-## 仓库结构
+DSH → **Plugins** → **Experimental plugins** → 开启 **Custom plugin indexes** → **Discover → Add index source**：
 
+```text
+https://pengheliu.github.io/DshContextFlow/index.json
 ```
-.
-├── plugin/dsh-context-flow/       # DSH bundle（Host + Client）
-│   ├── index.js                   # Host：PDF/Office/HTML 渲染、路由、web bridge
-│   ├── client.js                  # Client：全屏审阅工作台
-│   ├── cordis.patch.yml           # bundle patch
-│   ├── locale/ docs/ icon.svg     # 展示元数据 / 详情页 / 图标
-│   ├── vendor/                    # pdf.js（Apache-2.0）
-│   └── convert/                   # Office → HTML 兜底转换脚本
-├── market/                        # DSH plugin index（format 1）+ 图标
-├── web-intro/                     # 产品介绍站 + Web 审阅 SDK
-├── docs/
-│   ├── review-plugin-design.md    # 设计与版本演进
-│   ├── artifact-regression.md     # 全量回归报告
-│   ├── publish-market.md          # 上架指南
-│   └── samples/                   # 各格式审阅示例文件
-├── scripts/                       # 索引生成 / 校验、CDP 验证脚本
-└── README.md
+
+### GitHub / Release / 本地
+
+```sh
+# 固定 commit（无需 npm）
+dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1&path:plugin/dsh-context-flow"
+
+# Release tarball
+dsh plugin --profile desktop add ./dsh-context-flow-0.4.6.tgz
+
+# 本地目录
+dsh plugin --profile desktop add ./plugin/dsh-context-flow
 ```
+
+桌面端也可以在 **Plugins** → **Add plugin** 选择本地目录。
+
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| [artifact-regression.md](docs/artifact-regression.md) | 七类 artifact 的全量回归报告（工具、渲染、标注、版本、消息） |
+| [review-plugin-design.md](docs/review-plugin-design.md) | 设计演进、版本模型、交互决策 |
+| [publish-market.md](docs/publish-market.md) | npm / 插件市场发布与更新流程 |
+| [plugin README](plugin/dsh-context-flow/README.md) | npm 包说明 |
+| [market/index.json](market/index.json) | DSH format 1 插件索引 |
 
 ## 开发与验证
 
 ```sh
-# 语法检查
 node --check plugin/dsh-context-flow/index.js
 node --check plugin/dsh-context-flow/client.js
 
 # 市场索引
-node scripts/gen-market-index.mjs --version 0.4.5 --timestamp "$(date +%s)"
+node scripts/gen-market-index.mjs --version 0.4.6 --timestamp "$(date +%s)"
 ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs market/index.json
 
-# 安装到本地 profile（开发）
+# 本地安装开发
 dsh plugin --profile desktop add ./plugin/dsh-context-flow
 ```
 
-回归覆盖：Markdown / PDF / 图片 / HTML / Word / PPT / Excel 七类 artifact 的 12 工具、页数与 token、部分选中高亮几何、空标注取消、图形/批注保留、缩放、刷新、发送消息、版本归档与历史只读。详情见 [artifact-regression.md](docs/artifact-regression.md)。
+回归覆盖 Markdown / PDF / 图片 / HTML / Word / PPT / Excel：12 工具、页数与 token、部分选中高亮几何、空标注取消、图形/批注保留、缩放、刷新、发送消息、版本归档与历史只读。详见 [artifact-regression.md](docs/artifact-regression.md)。
 
 ## 兼容性与限制
 
 - 运行于 **DSH Desktop / Web** profile（需要 `webServer` 能力），已在 DSH `0.2.2-rc.5` 上回归；
-- Office 保真度依赖 DSH 内置 officeKit（LibreOffice），无 kit 的 SDK 环境回退转换器；
-- HTML 审阅依赖本机 Chrome；HTML 为打印分页结果，不是可交互页面；
+- Office 保真度依赖 DSH 内置 officeKit（LibreOffice）；无 kit 的 SDK 环境回退转换器；
+- HTML 审阅依赖本机 Chrome，且为打印分页结果，不是可交互页面；
 - 扫描件 PDF 无文字层 → 只能区域标注；
 - PDF / Office 历史版本只保留标注记录，不保存画面快照；
-- Excel 锚点为页/区域级，不是单元格级；
-- Host 侧渲染依赖 `@napi-rs/canvas`（随 npm 依赖安装）。
+- Excel 锚点为页 / 区域级，不是单元格级；
+- 渲染依赖 `@napi-rs/canvas`（随 npm 依赖安装）。
 
 ## Roadmap
 
 - [ ] 结构化审阅数据迁移到 Host 侧存储，agent 可回读历史审阅并声明处理结果；
 - [ ] Office 单元格级锚点；
 - [ ] 可视页懒加载 / 超大 PDF 性能优化；
-- [ ] 更多 Web 审阅 SDK 接入方式（Vite/Next 构建注入）；
-- [ ] 插件市场索引托管与多版本回退体验完善。
+- [ ] 更多 Web 审阅 SDK 接入方式（Vite / Next 构建注入）；
+- [ ] 插件市场多版本回退与自动更新体验完善。
+
+## 贡献与社区
+
+- 🐛 发现 bug / 有功能需求：[开 Issue](https://github.com/PengheLiu/DshContextFlow/issues)
+- 💬 讨论与反馈：[GitHub Issues](https://github.com/PengheLiu/DshContextFlow/issues)
+- ⭐ 如果这个项目对你有帮助，欢迎点一个 **Star**；它是这个项目继续迭代的最大动力。
+- 提交 PR 前请先跑上面的语法检查与回归；涉及 UI 改动请附截图或录屏。
 
 ## 致谢
 

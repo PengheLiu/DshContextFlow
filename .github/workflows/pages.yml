@@ -1,9 +1,10 @@
-name: Deploy plugin market index
+name: Deploy site + plugin market index
 
 on:
   push:
     branches: [main]
     paths:
+      - 'web-intro/**'
       - 'market/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -20,10 +21,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publish market/ to gh-pages
+      - name: Assemble Pages site
+        run: |
+          mkdir -p site/icons
+          cp -R web-intro/. site/
+          cp market/index.json site/index.json
+          cp market/icons/context-flow.svg site/icons/context-flow.svg
+      - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./market
+          publish_dir: ./site
           publish_branch: gh-pages
           force_orphan: true

@@ -89,7 +89,7 @@ Git 源备选：`--source git --git-url https://github.com/PengheLiu/DshContextF
 
 把整个 `market/` 目录发布到 HTTPS 静态站点，例如：
 
-- 本仓库用 GitHub Actions（`.github/workflows/pages.yml`）把 `market/` 推送到 `gh-pages` 分支，由 GitHub Pages（分支部署）发布：<https://pengheliu.github.io/DshContextFlow/index.json>（落地页 <https://pengheliu.github.io/DshContextFlow/>）；
+- 本仓库用 GitHub Actions（`.github/workflows/pages.yml`）把 `web-intro/`（产品官网）与 `market/`（索引 + 图标）组装后推送到 `gh-pages`，由 GitHub Pages（分支部署）发布：官网 <https://pengheliu.github.io/DshContextFlow/>，索引 <https://pengheliu.github.io/DshContextFlow/index.json>；
 - 任意对象存储 + CDN：上传 `index.json` 与 `icons/context-flow.svg`，保持相对路径。
 
 要求（来自 DSH 文档）：
