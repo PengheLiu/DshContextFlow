@@ -219,9 +219,9 @@ dsh plugin --profile desktop add ./plugin/dsh-context-flow
 ## 贡献与社区
 
 - 🐛 发现 bug / 有功能需求：[开 Issue](https://github.com/PengheLiu/DshContextFlow/issues)
-- 💬 讨论与反馈：[GitHub Issues](https://github.com/PengheLiu/DshContextFlow/issues)
+- 🛠 参与开发：阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，提交 PR 前跑语法检查与回归；
+- 🔐 安全问题：按 [SECURITY.md](SECURITY.md) 私下报告，不要公开 Issue；
 - ⭐ 如果这个项目对你有帮助，欢迎点一个 **Star**；它是这个项目继续迭代的最大动力。
-- 提交 PR 前请先跑上面的语法检查与回归；涉及 UI 改动请附截图或录屏。
 
 ## 致谢
 
