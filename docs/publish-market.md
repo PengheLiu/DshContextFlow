@@ -8,6 +8,7 @@
 - GitHub 仓库已发布：<https://github.com/PengheLiu/DshContextFlow>（public）
 - 插件市场索引已部署（GitHub Pages）：<https://pengheliu.github.io/DshContextFlow/index.json>
 - 索引中 `0.4.5` 的 `source` 为 **Git**，固定 commit `29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1`、路径 `plugin/dsh-context-flow`；**不依赖 npm 即可安装**
+- GitHub Release `v0.4.5` 已创建（附 tarball，可直接本地安装）：<https://github.com/PengheLiu/DshContextFlow/releases/tag/v0.4.5>
 - npm 包元数据已准备好，但尚未 `npm publish`（可后续补充 npm 源与 `npm view` 发布时间）
 
 ## 0. 先说结论：DSH 当前没有"官方商店提交入口"
@@ -96,7 +97,7 @@ ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs 
 
 把整个 `market/` 目录发布到 HTTPS 静态站点，例如：
 
-- 本仓库已用 GitHub Actions（`.github/workflows/pages.yml`）把 `market/` 部署到 <https://pengheliu.github.io/DshContextFlow/index.json>；
+- 本仓库用 GitHub Actions（`.github/workflows/pages.yml`）把 `market/` 推送到 `gh-pages` 分支，由 GitHub Pages（分支部署）发布：<https://pengheliu.github.io/DshContextFlow/index.json>（落地页 <https://pengheliu.github.io/DshContextFlow/>）；
 - 任意对象存储 + CDN：上传 `index.json` 与 `icons/context-flow.svg`，保持相对路径。
 
 要求（来自 DSH 文档）：

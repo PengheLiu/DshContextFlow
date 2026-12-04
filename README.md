@@ -77,7 +77,15 @@ dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlo
 dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#main&path:plugin/dsh-context-flow"
 ```
 
-### 方式三：本地目录 / 压缩包
+### 方式三：GitHub Release 压缩包
+
+下载 [dsh-context-flow-0.4.5.tgz](https://github.com/PengheLiu/DshContextFlow/releases/download/v0.4.5/dsh-context-flow-0.4.5.tgz)：
+
+```sh
+dsh plugin --profile desktop add ./dsh-context-flow-0.4.5.tgz
+```
+
+### 方式四：本地目录 / 压缩包
 
 ```sh
 dsh plugin --profile desktop add ./plugin/dsh-context-flow
