@@ -1,6 +1,6 @@
 # 发布「回流 · Context Flow」到 DSH 插件市场
 
-> 适用：DSH `0.2.2-rc.5`（Desktop / Web）。插件版本：`0.4.5`。
+> 适用：DSH `0.2.2-rc.5`（Desktop / Web）。插件版本：`0.4.6`。
 > 事实依据：DSH 安装包内 `docs/user/guide/plugin-market.md`、`docs/user/develop/basic/publish.md`、`packages/boot/plugin-market` 与 `dsh-plugin-market-index`。
 
 ## 当前发布状态（2026-12-04）

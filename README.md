@@ -88,10 +88,10 @@ dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlo
 
 ### 方式四：GitHub Release 压缩包
 
-下载 [dsh-context-flow-0.4.5.tgz](https://github.com/PengheLiu/DshContextFlow/releases/download/v0.4.5/dsh-context-flow-0.4.5.tgz)：
+下载 [dsh-context-flow-0.4.6.tgz](https://github.com/PengheLiu/DshContextFlow/releases/download/v0.4.6/dsh-context-flow-0.4.6.tgz)：
 
 ```sh
-dsh plugin --profile desktop add ./dsh-context-flow-0.4.5.tgz
+dsh plugin --profile desktop add ./dsh-context-flow-0.4.6.tgz
 ```
 
 ### 方式五：本地目录 / 压缩包
@@ -99,8 +99,8 @@ dsh plugin --profile desktop add ./dsh-context-flow-0.4.5.tgz
 ```sh
 dsh plugin --profile desktop add ./plugin/dsh-context-flow
 # 或
-npm pack plugin/dsh-context-flow   # 生成 dsh-context-flow-0.4.5.tgz
-dsh plugin --profile desktop add ./dsh-context-flow-0.4.5.tgz
+npm pack plugin/dsh-context-flow   # 生成 dsh-context-flow-0.4.6.tgz
+dsh plugin --profile desktop add ./dsh-context-flow-0.4.6.tgz
 ```
 
 桌面端也可以在 **Plugins** → **Add plugin** 选择本地目录。
