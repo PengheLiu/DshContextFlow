@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Context Flow",
+    "description": "Turn review annotations on deliverables into agent context and send it back to the current conversation.",
+    "detail": "docs/DETAIL.md"
+  }
+}

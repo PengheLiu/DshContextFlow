@@ -1,0 +1,117 @@
+TOTAL slots: 116  shown: 116
+contextMenu.content | keyed | root | declaredBy=an entry in \shell.overlay\ (client-ui-context-menu), so it exists while that entry is mounted | risk=shadows-shipped-ui
+contextMenu.icon | keyed | root | declaredBy=an entry in \shell.overlay\ (client-ui-context-menu), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.approval.detail | single | session | declaredBy=factory \conversation.approval.card\ (client-ui-approval), so it exists while that definition is registered | risk=shadows-shipped-ui
+conversation.chat.assistant-actions | list | session | declaredBy=an entry in \conversation.chat.node\ (client-ui-chat), so it exists while that entry is mounted | risk=none
+conversation.chat.commandview | keyed | session | declaredBy=an entry in \conversation.chat.node\ (client-ui-chat), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.chat.flow | single | session | declaredBy=an entry in \conversation.view\ (client-ui-chat), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.chat.markdown.fence | hoc | session | declaredBy=an entry in \conversation.view\ (client-ui-chat), so it exists while that entry is mounted | risk=wraps-owner-content
+conversation.chat.message.images | single | session | declaredBy=an entry in \conversation.chat.node\ (client-ui-chat), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.chat.node | keyed | session | declaredBy=an entry in \conversation.chat.flow\ (client-ui-chat), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.chat.reasoning.body | single | session | declaredBy=an entry in \conversation.chat.node\ (client-ui-chat), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.chat.text-interaction | keyed | session | declaredBy=an entry in \conversation.view\ (client-ui-chat), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.chat.turnTail | list | session | declaredBy=an entry in \conversation.chat.node\ (client-ui-chat), so it exists while that entry is mounted | risk=none
+conversation.chat.user.before | chain | session | declaredBy=an entry in \conversation.chat.node\ (client-ui-chat), so it exists while that entry is mounted | risk=none
+conversation.chat.user.images | single | session | declaredBy=factory \conversation.chat.user.content\ (client-ui-chat), so it exists while that definition is registered | risk=shadows-shipped-ui
+conversation.composer | chain | session | declaredBy=factory \conversation.content\ (client-ui-conversation), so it exists while that definition is registered | risk=none
+conversation.composer.bar | single | session-maybe | declaredBy=factory \conversation.content\ (client-ui-conversation), so it exists while that definition is registered | risk=shadows-shipped-ui
+conversation.composer.dock | list | session | declaredBy=an entry in \conversation.composer.bar\ (client-ui-conversation), so it exists while that entry is mounted | risk=none
+conversation.header | single | session-maybe | declaredBy=an entry in \main.conversation\ (client-ui-conversation), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.header.leading | single | root | declaredBy=an entry in \conversation.header\ (client-ui-conversation), so it exists while that entry is mounted | risk=none
+conversation.hero.agentPreset | single | session-maybe | declaredBy=factory \conversation.content\ (client-ui-conversation), so it exists while that definition is registered | risk=shadows-shipped-ui
+conversation.hero.brand.mark | single | root | declaredBy=factory \conversation.content\ (client-ui-conversation), so it exists while that definition is registered | risk=none
+conversation.hero.frame | hoc | root | declaredBy=factory \conversation.content\ (client-ui-conversation), so it exists while that definition is registered | risk=wraps-owner-content
+conversation.hero.options | list | session | declaredBy=factory \conversation.content\ (client-ui-conversation), so it exists while that definition is registered | risk=none
+conversation.hero.workspace | single | root | declaredBy=factory \conversation.content\ (client-ui-conversation), so it exists while that definition is registered | risk=shadows-shipped-ui
+conversation.hero.workspace.directoryFlow | single | root | declaredBy=an entry in \conversation.hero.workspace\ (client-ui-workspace), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.input.activity | single | session | declaredBy=an entry in \conversation.composer.bar\ (client-ui-conversation), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.input.attachments | single | session-maybe | declaredBy=an entry in \conversation.composer.bar\ (client-ui-conversation), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.input.dock | list | session | declaredBy=factory \conversation.content\ (client-ui-conversation), so it exists while that definition is registered | risk=none
+conversation.input.left | list | session | declaredBy=an entry in \conversation.composer.bar\ (client-ui-conversation), so it exists while that entry is mounted | risk=none
+conversation.input.model | single | session | declaredBy=an entry in \conversation.composer.bar\ (client-ui-conversation), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.input.model.label | single | session | declaredBy=an entry in \conversation.input.model\ (client-ui-model-selection), so it exists while that entry is mounted | risk=none
+conversation.input.model.options | list | session | declaredBy=an entry in \conversation.input.model\ (client-ui-model-selection), so it exists while that entry is mounted | risk=none
+conversation.input.overlay | list | session | declaredBy=an entry in \conversation.composer.bar\ (client-ui-conversation), so it exists while that entry is mounted | risk=none
+conversation.input.permission | single | session | declaredBy=an entry in \conversation.composer.bar\ (client-ui-conversation), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.input.plan | single | session | declaredBy=an entry in \conversation.composer.bar\ (client-ui-conversation), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.input.right | list | session | declaredBy=an entry in \conversation.composer.bar\ (client-ui-conversation), so it exists while that entry is mounted | risk=none
+conversation.plan-review.actions | list | session | declaredBy=an entry in \conversation.composer\ (client-ui-user-questions), so it exists while that entry is mounted | risk=none
+conversation.session | single | session | declaredBy=factory \conversation.content\ (client-ui-conversation), so it exists while that definition is registered | risk=shadows-shipped-ui
+conversation.session.header | single | session | declaredBy=an entry in \conversation.header\ (client-ui-conversation), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.session.header.actions | list | session | declaredBy=an entry in \conversation.session.header\ (client-ui-conversation), so it exists while that entry is mounted | risk=none
+conversation.session.header.actions.subagent.footer | list | session | declaredBy=an entry in \conversation.session.header.actions\ (client-ui-subagent), so it exists while that entry is mounted | risk=none
+conversation.session.header.corner | single | session | declaredBy=an entry in \conversation.session.header\ (client-ui-conversation), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.session.header.lineage | single | session | declaredBy=an entry in \conversation.session.header\ (client-ui-conversation), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.session.header.utilities | list | session | declaredBy=an entry in \conversation.session.header\ (client-ui-conversation), so it exists while that entry is mounted | risk=none
+conversation.session.header.views.actions | list | root | declaredBy=an entry in \conversation.session.header\ (client-ui-conversation), so it exists while that entry is mounted | risk=none
+conversation.trajectory.images | single | session | declaredBy=an entry in \conversation.view\ (client-ui-trajectory), so it exists while that entry is mounted | risk=shadows-shipped-ui
+conversation.user.text.node | keyed | session | declaredBy=factory \conversation.user.text\ (client-ui-conversation), so it exists while that definition is registered | risk=shadows-shipped-ui
+conversation.view | list | session | declaredBy=an entry in \conversation.session\ (client-ui-conversation), so it exists while that entry is mounted | risk=none
+deliverables.file.actions | list | session | declaredBy=an entry in \conversation.chat.turnTail\ (client-ui-deliverables), so it exists while that entry is mounted | risk=none
+deliverables.review.file.actions | list | session | declaredBy=an entry in \sidebar.right.pane.tab\ (client-ui-deliverables), so it exists while that entry is mounted | risk=none
+main | keyed | root | declaredBy=an entry in \root\ (client-ui-layout), so it exists while that entry is mounted | risk=shadows-shipped-ui
+main.conversation | single | session-maybe | declaredBy=an entry in \main\ (client-ui-conversation), so it exists while that entry is mounted | risk=shadows-shipped-ui
+plugins.add.actions | list | root | declaredBy=an entry in \main\ (client-ui-plugin-manager), so it exists while that entry is mounted | risk=none
+plugins.bundle.activation | keyed | root | declaredBy=an entry in \main\ (client-ui-plugin-manager), so it exists while that entry is mounted | risk=shadows-shipped-ui
+plugins.bundle.config | keyed | root | declaredBy=an entry in \main\ (client-ui-plugin-manager), so it exists while that entry is mounted | risk=shadows-shipped-ui
+plugins.detail.actions | list | root | declaredBy=an entry in \main\ (client-ui-plugin-manager), so it exists while that entry is mounted | risk=none
+plugins.detail.badge | list | root | declaredBy=an entry in \main\ (client-ui-plugin-manager), so it exists while that entry is mounted | risk=none
+plugins.detail.section | list | root | declaredBy=an entry in \main\ (client-ui-plugin-manager), so it exists while that entry is mounted | risk=none
+plugins.item | list | root | declaredBy=an entry in \main\ (client-ui-plugin-manager), so it exists while that entry is mounted | risk=none
+plugins.row.config | keyed | root | declaredBy=an entry in \main\ (client-ui-plugin-manager), so it exists while that entry is mounted | risk=none
+plugins.tab | list | root | declaredBy=an entry in \main\ (client-ui-plugin-manager), so it exists while that entry is mounted | risk=none
+rightbar | single | root | declaredBy=an entry in \root\ (client-ui-layout), so it exists while that entry is mounted | risk=shadows-shipped-ui
+rightbar.session | single | session | declaredBy=an entry in \rightbar\ (client-ui-sidebar-right), so it exists while that entry is mounted | risk=shadows-shipped-ui
+root | single | root | declaredBy=the runtime itself (built in; always present) | risk=shadows-shipped-ui
+settings.action | list | root | declaredBy=an entry in \sidebar.settings\ (client-ui-settings-general), so it exists while that entry is mounted | risk=none
+settings.close | single | root | declaredBy=an entry in \sidebar.settings\ (client-ui-settings-general), so it exists while that entry is mounted | risk=shadows-shipped-ui
+settings.general.item | list | root | declaredBy=an entry in \settings.section\ (client-ui-settings-general), so it exists while that entry is mounted | risk=none
+settings.header | single | root | declaredBy=an entry in \sidebar.settings\ (client-ui-settings-general), so it exists while that entry is mounted | risk=shadows-shipped-ui
+settings.launcher | single | root | declaredBy=an entry in \sidebar.settings\ (client-ui-settings-general), so it exists while that entry is mounted | risk=shadows-shipped-ui
+settings.launcher.notifications | single | root | declaredBy=an entry in \settings.launcher\ (client-ui-settings-account), so it exists while that entry is mounted | risk=shadows-shipped-ui
+settings.models.footer | list | root | declaredBy=an entry in \settings.section\ (client-ui-settings-models), so it exists while that entry is mounted | risk=none
+settings.models.provider-card | keyed | root | declaredBy=an entry in \settings.section\ (client-ui-settings-models), so it exists while that entry is mounted | risk=none
+settings.models.sign-in | single | root | declaredBy=an entry in \settings.onboarding\ (client-ui-settings-models), so it exists while that entry is mounted | risk=shadows-shipped-ui
+settings.onboarding | list | root | declaredBy=an entry in \sidebar.settings\ (client-ui-settings-general), so it exists while that entry is mounted | risk=none
+settings.plugins.tab | list | root | declaredBy=an entry in \settings.section\ (client-ui-settings-plugins), so it exists while that entry is mounted | risk=none
+settings.section | list | root | declaredBy=an entry in \sidebar.settings\ (client-ui-settings-general), so it exists while that entry is mounted | risk=none
+settings.section.icon | list | root | declaredBy=an entry in \sidebar.settings\ (client-ui-settings-general), so it exists while that entry is mounted | risk=none
+settings.trigger | single | root | declaredBy=an entry in \sidebar.settings\ (client-ui-settings-general), so it exists while that entry is mounted | risk=shadows-shipped-ui
+shell.bottom | single | root | declaredBy=an entry in \root\ (client-ui-layout), so it exists while that entry is mounted | risk=shadows-shipped-ui
+shell.leading | single | root | declaredBy=an entry in \root\ (client-ui-layout), so it exists while that entry is mounted | risk=shadows-shipped-ui
+shell.overlay | list | root | declaredBy=an entry in \root\ (client-ui-layout), so it exists while that entry is mounted | risk=none
+shell.quota-notice | chain | root | declaredBy=an entry in \shell.overlay\ (client-ui-chat), so it exists while that entry is mounted | risk=none
+sidebar | single | root | declaredBy=an entry in \root\ (client-ui-layout), so it exists while that entry is mounted | risk=shadows-shipped-ui
+sidebar.brand.mark | single | root | declaredBy=an entry in \sidebar\ (client-ui-sidebar), so it exists while that entry is mounted | risk=shadows-shipped-ui
+sidebar.brand.name | single | root | declaredBy=an entry in \sidebar\ (client-ui-sidebar), so it exists while that entry is mounted | risk=shadows-shipped-ui
+sidebar.chat.conversation | single | session | declaredBy=an entry in \sidebar.right.pane.tab\ (client-ui-subagent), so it exists while that entry is mounted | risk=shadows-shipped-ui
+sidebar.footer.action | list | root | declaredBy=an entry in \sidebar\ (client-ui-sidebar), so it exists while that entry is mounted | risk=none
+sidebar.panellist | list | root | declaredBy=factory \sidebar.panel.icon\ (client-ui-sidebar), so it exists while that definition is registered | risk=none
+sidebar.panellist.actions | list | root | declaredBy=an entry in \sidebar\ (client-ui-sidebar), so it exists while that entry is mounted | risk=none
+sidebar.right.pane.tab | keyed | session | declaredBy=an entry in \rightbar.session\ (client-ui-sidebar-right), so it exists while that entry is mounted | risk=none
+sidebar.right.pane.tab.title | keyed | session | declaredBy=an entry in \rightbar.session\ (client-ui-sidebar-right), so it exists while that entry is mounted | risk=none
+sidebar.right.tab.document | keyed | session | declaredBy=an entry in \sidebar.right.pane.tab\ (client-ui-sidebar-documentpreview), so it exists while that entry is mounted | risk=none
+sidebar.right.tab.document.action | keyed | session | declaredBy=an entry in \sidebar.right.pane.tab\ (client-ui-sidebar-documentpreview), so it exists while that entry is mounted | risk=none
+sidebar.right.tab.document.actions | list | session | declaredBy=an entry in \sidebar.right.pane.tab\ (client-ui-sidebar-documentpreview), so it exists while that entry is mounted | risk=none
+sidebar.right.tab.document.office.pdf | keyed | session | declaredBy=an entry in \sidebar.right.tab.document\ (client-ui-sidebar-documentpreview), so it exists while that entry is mounted | risk=none
+sidebar.right.tab.document.unpreviewable | list | session | declaredBy=an entry in \sidebar.right.pane.tab\ (client-ui-sidebar-documentpreview), so it exists while that entry is mounted | risk=none
+sidebar.right.tab.files.actions | list | session | declaredBy=an entry in \sidebar.right.pane.tab\ (client-ui-sidebar-files), so it exists while that entry is mounted | risk=none
+sidebar.right.tab.guide | chain | session | declaredBy=an entry in \sidebar.right.pane.tab\ (client-ui-sidebar-right), so it exists while that entry is mounted | risk=none
+sidebar.right.tab.guide.actions | list | root | declaredBy=an entry in \sidebar.right.pane.tab\ (client-ui-sidebar-right), so it exists while that entry is mounted | risk=none
+sidebar.right.tab.guide.entry | keyed | session | declaredBy=an entry in \sidebar.right.pane.tab\ (client-ui-sidebar-right), so it exists while that entry is mounted | risk=none
+sidebar.right.tab.menu.item | list | session | declaredBy=an entry in \contextMenu.content\ (client-ui-sidebar-right), so it exists while that entry is mounted | risk=none
+sidebar.session.action | hoc | root | declaredBy=an entry in \sidebar\ (client-ui-sidebar), so it exists while that entry is mounted | risk=wraps-owner-content
+sidebar.session.row.hover | list | root | declaredBy=an entry in \sidebar.workspaces\ (client-ui-workspace), so it exists while that entry is mounted | risk=none
+sidebar.session.row.leading | list | root | declaredBy=an entry in \sidebar.workspaces\ (client-ui-workspace), so it exists while that entry is mounted | risk=none
+sidebar.session.row.trailing | list | root | declaredBy=an entry in \sidebar.workspaces\ (client-ui-workspace), so it exists while that entry is mounted | risk=none
+sidebar.settings | single | root | declaredBy=an entry in \sidebar\ (client-ui-sidebar), so it exists while that entry is mounted | risk=shadows-shipped-ui
+sidebar.toggle.badge | single | root | declaredBy=an entry in \sidebar\ (client-ui-sidebar), so it exists while that entry is mounted | risk=shadows-shipped-ui
+sidebar.workspaces | single | root | declaredBy=an entry in \sidebar\ (client-ui-sidebar), so it exists while that entry is mounted | risk=shadows-shipped-ui
+sidebar.workspaces.directoryFlow | single | root | declaredBy=an entry in \sidebar.workspaces\ (client-ui-workspace), so it exists while that entry is mounted | risk=shadows-shipped-ui
+sidebar.workspaces.session.menu.item | list | root | declaredBy=an entry in \contextMenu.content\ (client-ui-workspace), so it exists while that entry is mounted | risk=none
+sidebar.workspaces.session.row.action | list | root | declaredBy=an entry in \sidebar.workspaces\ (client-ui-workspace), so it exists while that entry is mounted | risk=none
+tool.call.images | single | session | declaredBy=an entry in \tool.call.toolview\ (client-ui-tool), so it exists while that entry is mounted | risk=shadows-shipped-ui
+tool.call.toolview | keyed | session | declaredBy=an entry in \conversation.chat.node\ (client-ui-tool), so it exists while that entry is mounted | risk=shadows-shipped-ui
+tool.view.cordis | keyed | session | declaredBy=an entry in \tool.call.toolview\ (client-ui-cordis), so it exists while that entry is mounted | risk=none
+workspace.picker.directoryFlow | single | root | declaredBy=factory \workspace.picker\ (client-ui-workspace), so it exists while that definition is registered | risk=shadows-shipped-ui
+workspace.toast | keyed | root | declaredBy=an entry in \shell.overlay\ (client-ui-workspace), so it exists while that entry is mounted | risk=shadows-shipped-ui

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Context Flow">
+  <defs>
+    <linearGradient id="cfg" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7aa2ff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#cfg)"/>
+  <path d="M18 38c0-6 5-11 11-11h9" fill="none" stroke="#0d1220" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M33 21l6 6-6 6" fill="none" stroke="#0d1220" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 26c0 6-5 11-11 11h-9" fill="none" stroke="#0d1220" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>
+  <path d="M31 43l-6-6 6-6" fill="none" stroke="#0d1220" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+</svg>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="cfx-version" content="2026-12-03.1"/>
+<title>回流 Context Flow — 让审阅意见直接成为上下文</title>
+<meta name="description" content="回流（dsh-context-flow）是 DeepSeek Harness 的交付物审阅插件：在 Markdown、PDF、图片、HTML、Office 与网页上原位批注，一键把意见送回当前对话，让 agent 立刻开改。"/>
+<meta property="og:title" content="回流 Context Flow — 让审阅意见直接成为上下文"/>
+<meta property="og:description" content="在交付物上原位批注，一键回到对话。"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6bff'/%3E%3Cpath d='M10 20c0-6 4-10 10-10M20 10l-4-3m4 3-3 4' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/review-sdk.css"/>
+</head>
+<body>
+
+<header class="nav"><div class="wrap nav-in">
+  <a class="logo" href="/"><span class="logo-mark">回</span>回流<small>Context Flow</small></a>
+  <nav class="nav-links">
+    <a class="on" href="/">产品</a>
+    <a href="/features.html">能力</a>
+    <a href="/roadmap.html">路线图</a>
+    <a href="#install">安装</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow"><b></b>DSH 插件 · 文件审阅已发布 · 网页审阅体验中</span>
+    <h1>让审阅意见<br/>直接成为<em>上下文</em>。</h1>
+    <p class="lede">在交付物上原位划词、圈选、写批注，一键回到对话——agent 带着位置、版本和引用立刻开改，不再靠“第 3 页那个图下面”来回猜。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#install">安装到 DSH</a>
+      <a class="btn btn-ghost" href="/features.html">了解能力</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>7 类</b><span>交付物格式（文本 / PDF / 图片 / HTML / Word / PPT / Excel）</span></div>
+      <div><b>1 条</b><span>消息回到对话</span></div>
+      <div><b>逐版本</b><span>审阅记录</span></div>
+    </div>
+    <p class="hero-sub">想直接体验？点右上角 <kbd>✎ 回流</kbd>，在这个官网上审阅。</p>
+  </div>
+  <figure class="shot" style="margin:0">
+    <div class="shot-frame">
+      <div class="shot-bar"><i></i><i></i><i></i><span>dsh-context-flow · 文件审阅</span></div>
+      <img src="assets/review-file.png" alt="回流插件在 Markdown 文件上的审阅工作台"/>
+    </div>
+    <figcaption class="shot-caption"><span class="dot"></span><b>真实插件界面</b> · 全屏审阅 + 统一气泡 + 版本历史</figcaption>
+  </figure>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head">
+    <p class="kicker">为什么需要它</p>
+    <h2>审阅不该消耗轮次。</h2>
+    <p>三种常见做法——对话里描述位置、截图再上传、自己动手改——都在把“明确意见”变成“反复确认”。回流把审阅变成一次结构化回传。</p>
+  </div>
+  <div class="grid-3">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><h3>位置不再靠猜</h3><p>划词锚定原句、画框锚定区域、页面批注锚定元素。发送时自动带上引用、行号或 selector，agent 不需要“理解你在说哪里”。</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div><h3>审阅语言统一</h3><p>高亮、下划线、删除线、批注与矩形、箭头、序号合并成一套标注语言；Markdown、网页、PDF 用同一套交互与同一个气泡。</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7a7 7 0 0114 0v10a7 7 0 01-14 0z"/><path d="M12 7v6l3 2"/></svg></div><h3>每一版都可追溯</h3><p>标注绑定产物版本：产物更新后旧标注归档为历史版本、当前从空白开始，随时只读回看“上一版当时提了什么”。</p></div>
+  </div>
+</div></section>
+
+<section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="flow">
+    <div>
+      <p class="kicker">工作流</p>
+      <h2>三步完成一轮审阅</h2>
+      <p style="color:var(--body);margin:0 0 24px">打开产物、标注、发送。剩下的交给 agent。</p>
+      <div class="flow-step"><span class="flow-n">1</span><div><h4>打开「回流」</h4><p>在 DSH 文件预览工具栏点「✎ 回流」，或在网页里点右上角「✎ 回流」。</p></div></div>
+      <div class="flow-step"><span class="flow-n">2</span><div><h4>原位标注</h4><p>划词、画框、插入页面批注，写意见或“建议改为”；无需先截图、无需描述位置。</p></div></div>
+      <div class="flow-step"><span class="flow-n">3</span><div><h4>一键回传</h4><p>右侧栏按文件/页面分组生成消息，发送后自动回到对话，agent 立刻开始处理。</p></div></div>
+    </div>
+    <div class="flow-shot"><img src="assets/review-web.png" alt="网页审阅模式：工具栏、标注与右栏记录" style="border-radius:10px;border:1px solid var(--line)"/></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head">
+    <p class="kicker">两种交付物</p>
+    <h2>文件与网页，同一套内核。</h2>
+    <p>同一个标注状态机、同一个气泡、同一种消息格式；区别只在锚点如何表示。</p>
+  </div>
+  <div class="surface">
+    <div class="surface-body">
+      <span class="badge">✅ 已可用 · 文本 / PDF / 图片 / HTML / Office</span>
+      <h3>文件审阅</h3>
+      <p>在全屏审阅工作台里逐段审阅，标注索引、撤销、版本历史一应俱全。</p>
+      <ul>
+        <li>12 工具 + 4 色 + 统一批注气泡；PDF / HTML / Word / PPT / Excel 逐页、图片区域标注</li>
+        <li>版本绑定：产物一改，旧标注自动归档</li>
+        <li>发送后自动关闭审阅，回到对话</li>
+      </ul>
+    </div>
+    <div class="surface-visual"><img src="assets/review-file.png" alt=""/></div>
+  </div>
+  <div class="surface reverse">
+    <div class="surface-body">
+      <span class="badge">🟡 演示已通 · 外部浏览器</span>
+      <h3>网页审阅</h3>
+      <p>在你的网站里开启审阅模式：划词、画框、页面批注，意见直接回到当前 DSH 对话。</p>
+      <ul>
+        <li>内嵌 SDK + Host bridge，无需浏览器扩展</li>
+        <li>按 route / selector / 引用生成消息</li>
+        <li>页面版本绑定与历史只读</li>
+      </ul>
+    </div>
+    <div class="surface-visual"><img src="assets/review-web.png" alt=""/></div>
+  </div>
+</div></section>
+
+<section id="install" style="padding-top:0"><div class="wrap">
+  <div class="install">
+    <div class="install-grid">
+      <div>
+        <p class="kicker">开始使用</p>
+        <h2>把它装进你的 DSH</h2>
+        <p>当前为本地插件包。安装后，在 DSH 的文件预览里即可看到「✎ 回流」。</p>
+        <ol>
+          <li>打开 DSH，进入 <b style="color:#fff">Plugins</b> 页</li>
+          <li>添加本地插件目录 <code style="font-family:var(--mono);color:#8fb0ff">plugin/dsh-context-flow</code></li>
+          <li>启用后打开任意 Markdown 文件预览</li>
+          <li>点「✎ 回流」开始审阅</li>
+        </ol>
+        <p class="note">无需浏览器扩展；标注与历史保存在本机 localStorage。</p>
+      </div>
+      <div class="code">
+<span class="c"># 插件包结构</span>
+dsh-context-flow/
+├── package.json      <span class="c"># bundle + client 入口</span>
+├── cordis.patch.yml  <span class="c"># Host 行</span>
+├── index.js          <span class="c"># web 回传 bridge</span>
+├── client.js         <span class="c"># 审阅工作台</span>
+├── locale/           <span class="c"># 中文 / English</span>
+└── docs/DETAIL.md
+
+<span class="c"># 当前版本</span>
+<span class="g">v0.4.0</span>  ·  文件审阅 / HTML / Office 已发布  ·  网页审阅体验中
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head">
+    <p class="kicker">对比</p>
+    <h2>同样是提意见，差在哪里。</h2>
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>方式</th><th>位置精度</th><th>上下文连续</th><th>版本可追溯</th><th>agent 可执行</th></tr></thead>
+      <tbody>
+        <tr><td>对话里文字描述</td><td class="no">模糊</td><td class="no">割裂</td><td class="no">无</td><td class="mid">需猜测</td></tr>
+        <tr><td>截图 + 手工标记</td><td class="mid">视觉可读</td><td class="no">割裂</td><td class="no">无</td><td class="mid">需理解图片</td></tr>
+        <tr><td>自己动手改文件</td><td class="yes">精确</td><td class="no">角色错位</td><td class="no">无</td><td class="no">无需 agent</td></tr>
+        <tr><td><b style="color:var(--ink)">回流 Context Flow</b></td><td class="yes">引用/行号/selector</td><td class="yes">回到当前对话</td><td class="yes">版本 + 历史</td><td class="yes">结构化逐条意见</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="section-head"><p class="kicker">常见问题</p><h2>你可能会问</h2></div>
+  <div class="faq">
+    <details open><summary>需要安装浏览器扩展吗？</summary><p>不需要。网页审阅通过内嵌 SDK（站点自己引入）或书签方式注入，不使用浏览器扩展；文件审阅完全在 DSH 内完成。</p></details>
+    <details><summary>标注数据存在哪里？</summary><p>当前版本的数据保存在本机 localStorage，按会话与文件（网页按版本）隔离，不会上传到远端；后续版本会迁移到 DSH Host 侧结构化存储。</p></details>
+    <details><summary>会不会覆盖我输入框里已经写的内容？</summary><p>不会。发送时如果输入框已有草稿，插件不会覆盖，而是把审阅消息复制到剪贴板并提示；网页 bridge 会在草稿后追加消息。</p></details>
+    <details><summary>支持 PDF、Word、PPT、Excel 吗？</summary><p>支持：Markdown / 纯文本、PDF、图片、HTML、Word（.docx）、PPT（.pptx）、Excel（.xlsx）。PDF、HTML 与 Office 都是逐页审阅，交互与文本完全一致；Office 由 DSH 内置渲染引擎（LibreOffice）直接渲染为逐页预览再标注，不改变原始排版。</p></details>
+    <details><summary>agent 改完怎么复审？</summary><p>产物版本变化后，上一版标注自动归档为「历史版本」，当前版本从空白开始；右栏「历史」可只读回看旧版内容与标注。</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="cta-band">
+    <div><h2>让下一次审阅，只剩「提意见」</h2><p>在 DSH 里安装回流，或先在这个官网上试一遍。</p></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#install">安装到 DSH</a><a class="btn btn-ghost" href="/roadmap.html">查看路线图</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="/"><span class="logo-mark">回</span>回流<small>Context Flow</small></a>
+      <p>让审阅意见变成上下文，回送到对话。为 DeepSeek Harness 交付物审阅而设计。</p>
+    </div>
+    <div class="foot-col"><b>产品</b><a href="/">产品概览</a><a href="/features.html">能力清单</a><a href="/roadmap.html">路线图</a></div>
+    <div class="foot-col"><b>资源</b><a href="/#install">插件包结构</a><a href="/features.html#bridge">Web bridge</a><a href="/features.html#anchors">锚点模型</a></div>
+    <div class="foot-col"><b>状态</b><a href="/roadmap.html">文件审阅 · 已发布</a><a href="/roadmap.html">PDF 与图片 · 已发布</a><a href="/roadmap.html">HTML / Office · 已发布</a><a href="/roadmap.html">网页审阅 · 体验中</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 回流 Context Flow </span><span>本地优先 · 无浏览器扩展 · 数据留在本机</span></div>
+</div></footer>
+
+<script src="assets/review-sdk.js"></script>
+</body>
+</html>

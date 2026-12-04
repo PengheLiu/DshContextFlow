@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="cfx-version" content="2026-12-03.1"/>
+<title>路线图 — 回流 Context Flow</title>
+<meta name="description" content="回流的产品路线：文件审阅已发布，网页审阅体验中；PDF 与图片、HTML、Office 已发布。"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6bff'/%3E%3Cpath d='M10 20c0-6 4-10 10-10M20 10l-4-3m4 3-3 4' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"/>
+<link rel="stylesheet" href="assets/site.css"/>
+<link rel="stylesheet" href="assets/review-sdk.css"/>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a class="logo" href="/"><span class="logo-mark">回</span>回流<small>Context Flow</small></a>
+  <nav class="nav-links"><a href="/">产品</a><a href="/features.html">能力</a><a class="on" href="/roadmap.html">路线图</a><a href="/#install">安装</a></nav>
+</div></header>
+
+<main>
+<div class="wrap page-hero">
+  <div class="crumb"><a href="/">产品</a><span>/</span><span>路线图</span></div>
+  <span class="eyebrow"><b></b>持续交付中 · 每个阶段都以真实可用为准</span>
+  <h1>从文件到网页，<br/><em>一步步补齐</em>。</h1>
+  <p class="lede">不做只存在于原型的交互。每一项能力都以“在真实 DSH 里跑通”为上线标准。</p>
+</div>
+
+<section style="padding-bottom:40px"><div class="wrap">
+  <div class="stat-row">
+    <div class="stat"><b>v0.4.0</b><span>当前版本</span></div>
+    <div class="stat"><b>12</b><span>统一标注工具</span></div>
+    <div class="stat"><b>5 类</b><span>已接通（文本 / PDF·图片 / HTML / Office / 网页）</span></div>
+  </div>
+  <div class="timeline">
+    <div class="mile done"><div class="mile-tag"><i></i>已发布</div><div><h3>统一标注内核 <span class="pill green">v0.1.x</span></h3><p>Markdown / 纯文本全屏审阅、12 工具、统一批注气泡、标注索引、撤销、版本绑定与历史只读、发送回当前对话并自动回到对话。</p></div></div>
+    <div class="mile done"><div class="mile-tag"><i></i>已发布</div><div><h3>PDF 与图片审阅 <span class="pill green">v0.3.0</span></h3><p>PDF 逐页渲染（内置渲染引擎，本地优先）、页面区域标注与批注；图片直接标注，消息带「第 N 页区域 / 图片区域」。</p></div></div>
+    <div class="mile done"><div class="mile-tag"><i></i>已发布</div><div><h3>HTML / Office 审阅 <span class="pill green">v0.4.0</span></h3><p>Office（Word / PPT / Excel）由 DSH 内置 officeKit（LibreOffice）直接渲染为逐页预览，HTML 打印为逐页预览；复用 PDF 的文字层、12 工具、第 N 页锚点、版本历史与缩放，交互与 PDF 完全一致。</p></div></div>
+    <div class="mile live"><div class="mile-tag"><i></i>体验中</div><div><h3>网页审阅 <span class="pill blue">SDK + 回传已通</span></h3><p>在官网里直接体验网页审阅：划词快捷条、图形标注、页面批注、版本历史；意见经本机 bridge 直接回到当前 DSH 对话。</p></div></div>
+    <div class="mile"><div class="mile-tag"><i></i>规划中</div><div><h3>结构化审阅数据 <span class="pill">规划中</span></h3><p>审阅记录迁移到 DSH Host 侧存储，agent 可回读历史审阅并声明处理结果。</p></div></div>
+    <div class="mile"><div class="mile-tag"><i></i>规划中</div><div><h3>生态增强 <span class="pill">想法</span></h3><p>Vite / Next 构建注入插件、交付卡片入口、diff 与过审、minimap 等。</p></div></div>
+  </div>
+</div></section>
+
+<section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="section-head"><p class="kicker">设计原则</p><h2>我们按这三条做取舍</h2></div>
+  <div class="principles">
+    <div class="principle"><b>位置由插件产生</b><p>锚点来自原文与页面本身，不依赖模型复述；模型只负责理解与修改。</p></div>
+    <div class="principle"><b>版本优先于重锚</b><p>产物变化就整版归档，新版本从空白开始；旧意见不会漂到新内容上误导判断。</p></div>
+    <div class="principle"><b>回到对话，而不是进入队列</b><p>意见直接成为当前会话的上下文，agent 立即开始处理，没有额外的收件箱。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="cta-band">
+  <div><h2>现在就能开始用</h2><p>文件审阅已发布，网页审阅可在本官网直接体验。</p></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="/#install">安装到 DSH</a><a class="btn btn-ghost" href="/features.html">查看能力</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div class="foot-brand"><a class="logo" href="/"><span class="logo-mark">回</span>回流<small>Context Flow</small></a><p>让审阅意见变成上下文，回送到对话。</p></div>
+    <div class="foot-col"><b>产品</b><a href="/">产品概览</a><a href="/features.html">能力清单</a><a href="/roadmap.html">路线图</a></div>
+    <div class="foot-col"><b>资源</b><a href="/features.html#anchors">锚点模型</a><a href="/features.html#bridge">Web 回传</a><a href="/#install">安装</a></div>
+    <div class="foot-col"><b>状态</b><a href="/roadmap.html">文件审阅 · 已发布</a><a href="/roadmap.html">PDF 与图片 · 已发布</a><a href="/roadmap.html">网页审阅 · 体验中</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 回流 Context Flow · v0.4.0</span><span>本地优先 · 无浏览器扩展 · 数据留在本机</span></div>
+</div></footer>
+<script src="assets/review-sdk.js"></script>
+</body>
+</html>

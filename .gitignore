@@ -1,0 +1,6 @@
+node_modules/
+.dsh/
+.DS_Store
+*.log
+*.tgz
+.plugin-market-cache/
