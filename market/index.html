@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回流 · Context Flow — DSH 插件</title>
+<style>
+  :root{--bg:#0d1117;--panel:#141b26;--line:#253043;--ink:#e8edf5;--muted:#98a6ba;--blue:#7aa2ff;--green:#55c98a}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1c3358 0,transparent 60%),var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"PingFang SC","Segoe UI",sans-serif}
+  .wrap{max-width:920px;margin:0 auto;padding:64px 24px 80px}
+  .kicker{color:var(--blue);font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+  h1{font-size:52px;line-height:1.15;margin:16px 0 12px;letter-spacing:-1.5px}
+  h1 em{font-style:normal;color:var(--blue)}
+  .lede{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 36px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:16px 0}
+  .card h2{font-size:16px;margin:0 0 10px}
+  .card p,.card li{color:#c4cfdf;margin:6px 0}
+  code{background:#0b1220;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:13px;color:#cfe0ff}
+  pre{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-size:13px;color:#cfe0ff}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--blue);color:#0b1220;font-weight:700;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+  .feat{border:1px solid var(--line);border-radius:12px;padding:16px;background:#101826}
+  .feat b{display:block;color:#e8edf5;margin-bottom:4px}
+  .feat span{color:var(--muted);font-size:13.5px}
+  footer{margin-top:48px;color:#76839a;font-size:12.5px;border-top:1px solid var(--line);padding-top:18px}
+  .pill{display:inline-block;font-size:12px;color:var(--green);border:1px solid #2b4a3c;background:#10251b;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">DeepSeek Harness · Plugin</div>
+  <h1>回流 · Context Flow<span class="pill">已发布</span></h1>
+  <p class="lede">把交付物上的审阅意见变成上下文，回送到当前对话。Markdown、PDF、图片、HTML、Word、PPT、Excel 使用同一套 12 工具标注，发送后 agent 立即开始修改。</p>
+
+  <div class="card">
+    <h2>通过插件市场安装</h2>
+    <p>DSH → <b>Plugins</b> → <b>Experimental plugins</b> → 开启 <b>Custom plugin indexes</b>，在 <b>Discover</b> 添加索引地址：</p>
+    <pre>https://pengheliu.github.io/DshContextFlow/index.json</pre>
+    <p>搜索「回流 / Context Flow」→ Install。</p>
+  </div>
+
+  <div class="card">
+    <h2>从 GitHub 安装</h2>
+    <pre>dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1&amp;path:plugin/dsh-context-flow"</pre>
+    <p>当前索引版本固定到该 commit，安装后无需 npm 发布。</p>
+  </div>
+
+  <div class="grid">
+    <div class="feat"><b>交互统一</b><span>文件与网页、PDF 与 Office 共用同一工具栏、气泡、标注索引与消息格式。</span></div>
+    <div class="feat"><b>版本绑定</b><span>文件一改，旧标注整版归档；新版本从空白开始，历史版本只读回看。</span></div>
+    <div class="feat"><b>逐字符文字层</b><span>选几个字就只高亮几个字；Office / Excel 打印文本同样精确。</span></div>
+    <div class="feat"><b>发回对话</b><span>意见按页 / 行 / 区域聚合成一条上下文消息，发送后自动回到对话。</span></div>
+  </div>
+
+  <div class="row">
+    <a class="btn" href="https://github.com/PengheLiu/DshContextFlow">GitHub 仓库</a>
+    <a class="btn ghost" href="https://github.com/PengheLiu/DshContextFlow/blob/main/README.md">README</a>
+    <a class="btn ghost" href="index.json">插件索引 JSON</a>
+    <a class="btn ghost" href="https://github.com/PengheLiu/DshContextFlow/tree/main/plugin/dsh-context-flow">插件源码</a>
+  </div>
+
+  <footer>MIT License · 本地优先 · 无浏览器扩展 · 数据留在本机<br/>
+  索引由 GitHub Pages 托管（gh-pages 分支，GitHub Actions 自动部署）。</footer>
+</div>
+</body>
+</html>
