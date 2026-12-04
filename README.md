@@ -64,7 +64,7 @@
 dsh plugin --profile desktop add dsh-context-flow
 ```
 
-已发布到 npm：[dsh-context-flow@0.4.5](https://www.npmjs.com/package/dsh-context-flow)。
+已发布到 npm：[dsh-context-flow@0.4.6](https://www.npmjs.com/package/dsh-context-flow)。
 
 ### 方式二：插件市场索引
 
