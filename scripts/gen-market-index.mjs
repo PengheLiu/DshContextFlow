@@ -14,7 +14,6 @@
  *   --out market/index.json   --plugin plugin/dsh-context-flow
  */
 import { readFileSync, writeFileSync } from 'node:fs'
-import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 
 const root = path.resolve(import.meta.dirname, '..')
@@ -81,8 +80,4 @@ const index = {
 
 writeFileSync(outFile, JSON.stringify(index, null, 2) + '\n')
 console.log(`wrote ${path.relative(root, outFile)}: ${pkg.name}@${version} (${versions.length} version(s))`)
-try {
-  execFileSync(process.execPath, [path.join(root, 'scripts/validate-market-index.mjs'), outFile], { stdio: 'inherit' })
-} catch {
-  console.log('(validation skipped or failed; run scripts/validate-market-index.mjs separately)')
-}
+console.log('next: ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs ' + path.relative(root, outFile))

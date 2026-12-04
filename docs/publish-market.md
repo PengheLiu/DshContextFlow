@@ -3,6 +3,13 @@
 > 适用：DSH `0.2.2-rc.5`（Desktop / Web）。插件版本：`0.4.5`。
 > 事实依据：DSH 安装包内 `docs/user/guide/plugin-market.md`、`docs/user/develop/basic/publish.md`、`packages/boot/plugin-market` 与 `dsh-plugin-market-index`。
 
+## 当前发布状态（2026-12-04）
+
+- GitHub 仓库已发布：<https://github.com/PengheLiu/DshContextFlow>（public）
+- 插件市场索引已部署（GitHub Pages）：<https://pengheliu.github.io/DshContextFlow/index.json>
+- 索引中 `0.4.5` 的 `source` 为 **Git**，固定 commit `29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1`、路径 `plugin/dsh-context-flow`；**不依赖 npm 即可安装**
+- npm 包元数据已准备好，但尚未 `npm publish`（可后续补充 npm 源与 `npm view` 发布时间）
+
 ## 0. 先说结论：DSH 当前没有"官方商店提交入口"
 
 DSH 内置的插件市场机制是 **自定义插件索引（plugin index）**：
@@ -43,7 +50,7 @@ ok: format 1, 1 plugin(s), 1 version(s)
 2. **许可证与署名**：当前是 MIT + `DshContextFlow contributors`；如有个人/公司署名或其它许可证，发布前改 `LICENSE`、`package.json` 的 `license/author`。
 3. **索引托管地址**：需要一个 HTTPS 静态地址（GitHub Pages / GitLab Pages / 对象存储均可以）；本仓库目前不是 Git 仓库，需要先初始化并推送到托管平台。
 
-## 3. 发布 npm 包
+## 3.（可选）发布 npm 包
 
 ```sh
 cd plugin/dsh-context-flow
@@ -59,15 +66,22 @@ npm view dsh-context-flow version time --json
 
 ## 4. 生成并校验索引
 
+Git 源（当前采用；指向已 push 的 commit）：
+
 ```sh
-cd ../..    # 回到仓库根目录
+node scripts/gen-market-index.mjs --version 0.4.5 --timestamp "$(date +%s)" \
+  --source git --git-url https://github.com/PengheLiu/DshContextFlow.git \
+  --commit "$(git rev-parse HEAD)" --git-path plugin/dsh-context-flow
 
-# 用 npm 发布时间（Unix 秒）生成
-node scripts/gen-market-index.mjs --version 0.4.5 --timestamp <unix-seconds>
-
-# 用 DSH 自带校验器验证（必须用 DSH 的 Electron 可执行文件访问 asar）
 ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs market/index.json
 # 期望：ok: format 1, 1 plugin(s), 1 version(s)
+```
+
+npm 源（发布 npm 之后）则换成：
+
+```sh
+node scripts/gen-market-index.mjs --version 0.4.5 --timestamp <unix-seconds>
+ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs market/index.json
 ```
 
 `market/index.json` 的关键字段：
@@ -82,7 +96,7 @@ ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs 
 
 把整个 `market/` 目录发布到 HTTPS 静态站点，例如：
 
-- GitHub Pages：仓库根目录放 `market/`，Pages 指向该目录 → `https://<user>.github.io/<repo>/index.json`（或把 `market/` 内容作为站点根）；
+- 本仓库已用 GitHub Actions（`.github/workflows/pages.yml`）把 `market/` 部署到 <https://pengheliu.github.io/DshContextFlow/index.json>；
 - 任意对象存储 + CDN：上传 `index.json` 与 `icons/context-flow.svg`，保持相对路径。
 
 要求（来自 DSH 文档）：
@@ -94,7 +108,7 @@ ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs 
 ## 6. 用户在 DSH 里安装
 
 1. **Plugins** → **Experimental plugins** → 打开 **Custom plugin indexes**；
-2. **Discover** → **Add index source** → 填入 `https://.../index.json`；
+2. **Discover** → **Add index source** → 填入 `https://pengheliu.github.io/DshContextFlow/index.json`；
 3. 搜索「回流 / Context Flow」→ **Install** → 确认 npm 来源；
 4. 刷新页面，在文件预览工具栏点「✎ 回流」。
 
@@ -113,8 +127,8 @@ ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs 
 ## 8. 后续发版流程
 
 1. 修改 `plugin/dsh-context-flow/package.json` 的 `version`（SemVer）；
-2. `npm publish`；
-3. `node scripts/gen-market-index.mjs --version <new> --timestamp <npm 时间>`（生成器保留旧版本、追加新版本、按 SemVer 倒序）；
+2. 提交并 push；Git 源索引生成时用新 commit；
+3. `node scripts/gen-market-index.mjs --version <new> --timestamp "$(date +%s)" --source git ... --commit "$(git rev-parse HEAD)"`（生成器保留旧版本、追加新版本、按 SemVer 倒序）；
 4. DSH 校验器验证索引；
 5. 重新部署 `market/`。
 

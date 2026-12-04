@@ -2,6 +2,8 @@
 
 `index.json` 是 DSH Plugin Market 的 format 1 索引；发布后把整个 `market/` 目录放到任意 **HTTPS 静态托管** 即可（GitHub Pages、GitLab Pages、对象存储等）。
 
+**当前发布地址**：<https://pengheliu.github.io/DshContextFlow/index.json>（由 GitHub Actions 部署 `market/`，见 `.github/workflows/pages.yml`）。当前版本的 `source` 指向 GitHub commit，无需 npm 即可安装。
+
 ```
 market/
 ├── index.json
@@ -16,14 +18,16 @@ market/
    cd plugin/dsh-context-flow
    npm publish
    ```
-2. 用真实发布时间生成索引：
+2. 生成索引（Git 源，指向已 push 的 commit）：
    ```sh
    cd ../..
-   node scripts/gen-market-index.mjs --version 0.4.5 --timestamp "$(date +%s)"
+   node scripts/gen-market-index.mjs --version 0.4.5 --timestamp "$(date +%s)" \
+     --source git --git-url https://github.com/PengheLiu/DshContextFlow.git \
+     --commit "$(git rev-parse HEAD)" --git-path plugin/dsh-context-flow
    ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs market/index.json
    ```
-   （`--timestamp` 也可以用 `npm view dsh-context-flow time --json` 中该版本的时间换算为 Unix 秒。）
-3. 提交并托管 `market/`，得到类似 `https://<you>.github.io/DshContextFlow/market/index.json` 的 HTTPS 地址。
+   npm 源则去掉 `--source git ...` 三个参数，用 `npm view dsh-context-flow time --json` 的时间换算 Unix 秒。
+3. 提交并 push `market/`；GitHub Actions 自动部署到 <https://pengheliu.github.io/DshContextFlow/index.json>。
 4. 在 DSH 中：**Plugins → Experimental plugins → Custom plugin indexes** 打开 → **Discover → Add index source** → 填入该 URL → 找到「回流 · Context Flow」安装。
 
 ## 更新版本

@@ -71,7 +71,7 @@
 
 ```sh
 # 使用索引里的 commit（推荐，内容固定）
-dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#<commit>&path:plugin/dsh-context-flow"
+dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1&path:plugin/dsh-context-flow"
 
 # 或使用 main（跟随最新代码，不保证稳定）
 dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#main&path:plugin/dsh-context-flow"

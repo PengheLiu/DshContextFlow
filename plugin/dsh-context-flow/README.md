@@ -21,8 +21,8 @@
 ### 通过插件市场索引（推荐）
 
 1. DSH → **Plugins** → **Experimental plugins** → 打开 **Custom plugin indexes**；
-2. **Discover** → **Add index source**，填入部署好的 `index.json` 地址（见仓库 `market/`）；
-3. 找到「回流 · Context Flow」→ **Install**；
+2. **Discover** → **Add index source**，填入 `https://pengheliu.github.io/DshContextFlow/index.json`；
+3. 找到「回流 · Context Flow」→ **Install**（当前索引版本指向 GitHub commit，不依赖 npm）；
 4. 刷新页面，在文件预览工具栏点「✎ 回流」。
 
 ### 从本地目录 / 压缩包安装
