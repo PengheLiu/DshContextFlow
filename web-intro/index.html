@@ -3,258 +3,324 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="cfx-version" content="2026-12-04.3"/>
-<title>回流 Context Flow — 让审阅意见直接成为上下文</title>
-<meta name="description" content="回流（dsh-context-flow）面向需要反复检查 agent 交付物的人：写报告、建设官网、做 PPT/Excel。在 PDF、Word、PPT、Excel、HTML、图片与网页上原位批注，一键把意见送回当前对话。"/>
-<meta property="og:title" content="回流 Context Flow — 让审阅意见直接成为上下文"/>
-<meta property="og:description" content="在交付物上原位批注，一键回到对话。"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6bff'/%3E%3Cpath d='M10 20c0-6 4-10 10-10M20 10l-4-3m4 3-3 4' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"/>
+<meta name="cfx-version" content="2026-12-04.4"/>
+<title>回流 Context Flow · 指着改，不用描述着改</title>
+<meta name="description" content="在 Markdown、PDF、Word、PPT、Excel 和网页上原位批注；所有意见合成一条带位置和版本的消息回到当前对话，agent 按位置修改。DSH 插件，v0.4.6，本地优先。"/>
+<meta property="og:title" content="回流 Context Flow · 指着改，不用描述着改"/>
+<meta property="og:description" content="在交付物上原位批注，意见以一条结构化消息回到当前对话。DSH 插件。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://pengheliu.github.io/DshContextFlow/assets/og.png"/>
+<meta property="og:url" content="https://pengheliu.github.io/DshContextFlow/"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237AA2FF'/%3E%3Cpath d='M10 20c0-6 4-10 10-10M20 10l-4-3m4 3-3 4' stroke='%230A0B0D' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="assets/site.css"/>
 <link rel="stylesheet" href="assets/review-sdk.css"/>
 </head>
-<body>
+<body class="grain">
 
-<header class="nav"><div class="wrap nav-in">
+<header class="nav" id="nav"><div class="wrap nav-in">
   <a class="logo" href="/"><span class="logo-mark">回</span>回流<small>Context Flow</small></a>
   <nav class="nav-links">
-    <a class="on" href="/">产品</a>
-    <a href="/features.html">能力</a>
-    <a href="/roadmap.html">路线图</a>
-    <a href="#install">安装</a>
+    <a href="features.html">能力</a>
+    <a href="#demo">演示</a>
+    <a href="#formats">格式</a>
+    <a href="roadmap.html">路线图</a>
   </nav>
   <div class="nav-actions">
-    <a class="nav-gh" href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a>
-    <a class="btn btn-sm btn-blue" href="https://www.npmjs.com/package/dsh-context-flow" target="_blank" rel="noreferrer">npm v0.4.6</a>
+    <a class="nav-gh" href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <span class="mono" style="font-size:10.5px;color:var(--text-3);letter-spacing:.04em">v0.4.6</span>
+    <a class="btn btn-sm btn-primary" href="#install">安装</a>
   </div>
 </div></header>
 
 <main>
+<!-- 01 hero -->
 <section class="hero"><div class="wrap hero-grid">
-  <div>
-    <span class="eyebrow"><b></b>把审阅动作变成 agent 可执行的上下文 · v0.4.6</span>
-    <h1>让每一版交付物，<br/>经得起<em>反复检查</em>。</h1>
-    <p class="lede">审阅本该是「指着说」：这里不对、这样改。回流让你在原文/页面上划词、圈选、批注，把审阅动作变成结构化上下文回到当前对话——不用在对话框里费力描述位置，尤其是间距、颜色、图表这类只靠文字很难说清的视觉问题。</p>
+  <div class="hero-copy">
+    <span class="eyebrow"><b></b>DSH 插件 · 交付物原位审阅</span>
+    <p class="hero-en">POINT AT IT. DON'T DESCRIBE IT.</p>
+    <h1>指着改，<br><em>不用描述着改。</em></h1>
+    <p class="lede">在 Markdown、PDF、Word、PPT、Excel 和网页上划词、圈选、画箭头、写批注；一次发送，所有意见带着位置和版本回到对话——agent 不用再猜「第 3 页那个图下面」。</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#install">安装到 DSH</a>
-      <a class="btn btn-ghost" href="https://pengheliu.github.io/DshContextFlow/index.json" target="_blank" rel="noreferrer">插件市场索引</a>
-      <a class="btn btn-ghost" href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a>
+      <button class="btn btn-ghost" type="button" data-demo>在这一页试一次 <span class="arr">↓</span></button>
+      <a class="nav-gh" href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer" style="font-size:12.5px">GitHub ↗</a>
     </div>
-    <div class="hero-cmd"><span>$</span> dsh plugin --profile desktop add dsh-context-flow</div>
-    <div class="hero-meta">
-      <div><b>7 类</b><span>交付物格式</span></div>
-      <div><b>12</b><span>统一标注工具</span></div>
-      <div><b>v0.4.6</b><span>npm · 插件市场</span></div>
+    <div class="hero-cmd">
+      <span class="dollar">$</span><code>dsh plugin --profile desktop add dsh-context-flow</code>
+      <button class="copy-btn" type="button" data-copy="dsh plugin --profile desktop add dsh-context-flow">复制</button>
     </div>
-    <p class="hero-sub">或从 <a href="https://pengheliu.github.io/DshContextFlow/index.json" target="_blank" rel="noreferrer" style="color:var(--blue-ink);text-decoration:underline">插件市场索引</a> 安装 · 想直接体验？点右上角 <kbd>✎ 回流</kbd>，在这个官网上审阅。</p>
+    <div class="hero-proof">
+      <span><b>7 类</b> 交付物</span>
+      <span><b>12</b> 工具 / <b>4</b> 色</span>
+      <span><b>本地优先</b> · 零上传</span>
+    </div>
   </div>
-  <figure class="shot" style="margin:0">
-    <div class="shot-frame">
-      <div class="shot-bar"><i></i><i></i><i></i><span>dsh-context-flow · 文件审阅</span></div>
-      <img src="assets/review-file.png" alt="回流插件在 Markdown 文件上的审阅工作台"/>
-    </div>
-    <figcaption class="shot-caption"><span class="dot"></span><b>真实插件界面</b> · 全屏审阅 + 统一气泡 + 版本历史</figcaption>
-  </figure>
-</div></section>
 
-<section><div class="wrap">
-  <div class="section-head"><p class="kicker">它到底做什么</p><h2>审阅，不该靠打字描述。</h2><p>审阅一份报告或一个网站，真正要做的只有三件事：指位置、说问题、一次交代清楚。回流把这三个动作直接变成 agent 能执行的上下文。</p></div>
-  <div class="grid-3">
-    <div class="card"><span class="persona-tag">01 · 指位置</span><h3>圈出 / 划出问题所在</h3><p>这段文字、这个表格、这个按钮——选中或圈选即可。不用在对话框里描述「第 3 页那个图下面右边第二列」。</p></div>
-    <div class="card"><span class="persona-tag">02 · 说问题</span><h3>在原位写怎么改</h3><p>「单位应为万元」「按钮换成品牌绿」「间距 24px」——意见与位置天然绑定，不再和上下文脱节。</p></div>
-    <div class="card"><span class="persona-tag">03 · 一次回传</span><h3>按页聚合，一次交代</h3><p>所有意见按页 / 行 / 区域收好，带版本和引用回到当前对话；agent 逐条改，下一版继续审。</p></div>
-  </div>
-  <div class="grid-2" style="margin-top:18px">
-    <div class="chatbad"><span class="story-tag">在对话框里说</span><p>「第 3 页那个表格右边第二列下面那个数字，好像单位不太对，你检查一下」</p><p class="chatbad-note">描述成本高，还容易理解偏；视觉问题更难说清。</p></div>
-    <div class="story"><span class="story-tag">在交付物上审</span><p>选中数字 + 批注「单位应为万元；与第 6 页合计不一致」</p><p class="story-result">位置、引用、意见一起回到对话，agent 不用猜「指什么」。</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="section-head"><p class="kicker">谁需要它</p><h2>当你反复检查 agent 的产出时。</h2><p>不是一次性生成，而是「交付 → 检查 → 修改 → 再交付」的循环。每次检查都应该直接变成下一轮修改的上下文。</p></div>
-  <div class="grid-3">
-    <div class="card"><span class="persona-tag">报告 / 方案</span><h3>写 Q3 报告、白皮书</h3><p>检查数据口径、结论、表格单位、错别字与排版。逐页划词/圈选，意见按页回到对话，agent 按页修改。</p></div>
-    <div class="card"><span class="persona-tag">官网 / 落地页</span><h3>建设产品官网</h3><p>检查文案、信息架构、CTA、视觉细节与响应式。在浏览器里逐页审阅，跨页意见汇总成一条消息。</p></div>
-    <div class="card"><span class="persona-tag">PPT / Word / Excel</span><h3>做方案与数据交付物</h3><p>检查图表、数字、版式、里程碑。Office 原生渲染为逐页预览，交互与 PDF/文本完全一致。</p></div>
-  </div>
-</div></section>
-
-<section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-  <div class="section-head"><p class="kicker">真实场景</p><h2>两种最常见的反复检查。</h2><p>报告和网站，是 agent 交付物里最需要「逐页看、反复改」的两类。</p></div>
-  <div class="grid-2">
-    <div class="story">
-      <span class="story-tag">场景 01 · 报告评审</span>
-      <h3>一份 Q3 报告，改了 4 轮</h3>
-      <ol>
-        <li>agent 交付 PDF 报告 v1（6 页）；</li>
-        <li>逐页检查：第 1 页结论口径、第 3 页表格单位、第 5 页图表标题、第 6 页里程碑负责人；</li>
-        <li>划词 + 圈选 + 批注，一次发送 8 条意见；agent 按页修改并交付 v2；</li>
-        <li>v1 意见自动归档到历史版本，继续审 v2 直到通过。</li>
-      </ol>
-      <p class="story-result">不再靠「第 3 页那个图下面」描述位置，也不会聊着聊着忘了上一版说过什么。</p>
-    </div>
-    <div class="story">
-      <span class="story-tag">场景 02 · 官网建设</span>
-      <h3>一个 3 页官网，跨页一起审</h3>
-      <ol>
-        <li>agent 建了首页 / 功能 / 路线图三页；</li>
-        <li>首页 Hero 文案太长、功能页对比表缺一行、路线图版本号过期；</li>
-        <li>在浏览器开启 Web 审阅，逐页标注后一次发送；</li>
-        <li>意见按页面分组回到对话，agent 按页面修改，下一轮只审改动页。</li>
-      </ol>
-      <p class="story-result">文件与网页共用同一套 12 工具和同一条消息格式，审官网和审报告不需要切换习惯。</p>
-    </div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="section-head">
-    <p class="kicker">为什么需要它</p>
-    <h2>审阅不该消耗轮次。</h2>
-    <p>在对话里描述位置、截图再上传、自己动手改——都在把“明确意见”变成“反复确认”。回流把审阅变成一次结构化回传，让检查直接驱动下一版。</p>
-  </div>
-  <div class="grid-3">
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><h3>位置不再靠猜</h3><p>划词锚定原句、画框锚定区域、页面批注锚定元素。发送时自动带上引用、行号或 selector，agent 不需要“理解你在说哪里”。</p></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div><h3>审阅语言统一</h3><p>高亮、下划线、删除线、批注与矩形、箭头、序号合并成一套标注语言；Markdown、网页、PDF 用同一套交互与同一个气泡。</p></div>
-    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7a7 7 0 0114 0v10a7 7 0 01-14 0z"/><path d="M12 7v6l3 2"/></svg></div><h3>每一版都可追溯</h3><p>标注绑定产物版本：产物更新后旧标注归档为历史版本、当前从空白开始，随时只读回看“上一版当时提了什么”。</p></div>
-  </div>
-</div></section>
-
-<section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-  <div class="flow">
-    <div>
-      <p class="kicker">工作流</p>
-      <h2>三步完成一轮审阅</h2>
-      <p style="color:var(--body);margin:0 0 24px">打开产物、标注、发送。剩下的交给 agent。</p>
-      <div class="flow-step"><span class="flow-n">1</span><div><h4>打开「回流」</h4><p>在 DSH 文件预览工具栏点「✎ 回流」，或在网页里点右上角「✎ 回流」。</p></div></div>
-      <div class="flow-step"><span class="flow-n">2</span><div><h4>原位标注</h4><p>划词、画框、插入页面批注，写意见或“建议改为”；无需先截图、无需描述位置。</p></div></div>
-      <div class="flow-step"><span class="flow-n">3</span><div><h4>一键回传</h4><p>右侧栏按文件/页面分组生成消息，发送后自动回到对话，agent 立刻开始处理。</p></div></div>
-    </div>
-    <div class="flow-shot"><img src="assets/review-web.png" alt="网页审阅模式：工具栏、标注与右栏记录" style="border-radius:10px;border:1px solid var(--line)"/></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="section-head">
-    <p class="kicker">两种交付物</p>
-    <h2>文件与网页，同一套内核。</h2>
-    <p>同一个标注状态机、同一个气泡、同一种消息格式；区别只在锚点如何表示。</p>
-  </div>
-  <div class="surface">
-    <div class="surface-body">
-      <span class="badge">✅ 已可用 · 文本 / PDF / 图片 / HTML / Office</span>
-      <h3>文件审阅</h3>
-      <p>在全屏审阅工作台里逐段审阅，标注索引、撤销、版本历史一应俱全。</p>
-      <ul>
-        <li>12 工具 + 4 色 + 统一批注气泡；PDF / HTML / Word / PPT / Excel 逐页、图片区域标注</li>
-        <li>版本绑定：产物一改，旧标注自动归档</li>
-        <li>发送后自动关闭审阅，回到对话</li>
-      </ul>
-    </div>
-    <div class="surface-visual"><img src="assets/review-file.png" alt=""/></div>
-  </div>
-  <div class="surface reverse">
-    <div class="surface-body">
-      <span class="badge">🟡 演示已通 · 外部浏览器</span>
-      <h3>网页审阅</h3>
-      <p>在你的网站里开启审阅模式：划词、画框、页面批注，意见直接回到当前 DSH 对话。</p>
-      <ul>
-        <li>内嵌 SDK + Host bridge，无需浏览器扩展</li>
-        <li>按 route / selector / 引用生成消息</li>
-        <li>页面版本绑定与历史只读</li>
-      </ul>
-    </div>
-    <div class="surface-visual"><img src="assets/review-web.png" alt=""/></div>
-  </div>
-</div></section>
-
-<section id="install" style="padding-top:0"><div class="wrap">
-  <div class="install">
-    <div class="install-grid">
-      <div>
-        <p class="kicker">开始使用</p>
-        <h2>三种方式，30 秒接入。</h2>
-        <p>已发布 npm 包与插件市场索引，也可以从 GitHub Release / git 安装。安装后，在 DSH 文件预览工具栏点「✎ 回流」即可开始审阅。</p>
-        <ol>
-          <li><b style="color:#fff">npm 直装</b> — 终端执行右侧第一条命令</li>
-          <li><b style="color:#fff">插件市场</b> — Discover 添加右侧索引地址后点 Install</li>
-          <li><b style="color:#fff">GitHub / Release</b> — 固定 commit 或 tarball 安装</li>
-        </ol>
-        <p class="note">DSH Desktop / Web · 需要 webServer 能力 · 标注与历史默认保存在本机 localStorage</p>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="stage-glow"></div>
+    <div class="paper">
+      <div class="paper-head">
+        <div><div class="paper-kicker">GROWTH REVIEW · Q3</div><h3>2026 Q3 渠道复盘</h3></div>
+        <span class="ver" id="paper-ver">v1</span>
       </div>
-      <div class="code"><span class="c"># 方式一：npm 直装</span>
-dsh plugin --profile desktop add dsh-context-flow
+      <div class="paper-kpis">
+        <div><b>62%</b><span>缓存命中率</span></div>
+        <div><b>71%</b><span>续约率</span></div>
+        <div><b>3.2 万</b><span>月度成本</span></div>
+      </div>
+      <p>核心结论：渠道转化低于预期，<span class="mark">命中率 62%</span>，与第 6 页合计口径不一致。</p>
+      <p>投放成本 <span id="cost">3,480</span> 元 / 线索，环比上升 12%；建议先做 key 归并，再灰度放量。</p>
+      <table class="paper-table">
+        <tr><th>渠道</th><th>线索</th><th>成本</th><th>转化</th></tr>
+        <tr><td>直播</td><td>1,240</td><td>3,480</td><td>6.2%</td></tr>
+        <tr><td>内容</td><td>860</td><td>2,910</td><td>5.8%</td></tr>
+        <tr><td>活动</td><td>540</td><td>4,120</td><td>4.1%</td></tr>
+        <tr><td>私域</td><td>320</td><td>2,260</td><td>7.4%</td></tr>
+      </table>
+      <div class="paper-foot"><span>Q3 GROWTH REVIEW</span><span id="paper-page">第 3 页 / 共 6 页</span></div>
+      <svg class="ellipse" style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 520 680" preserveAspectRatio="none"><path pathLength="1" d="M 48 128 C 110 112, 180 114, 226 128 C 258 138, 250 166, 196 174 C 130 182, 52 170, 44 148 C 40 136, 42 132, 48 128"/></svg>
+    </div>
 
-<span class="c"># 方式二：插件市场索引</span>
-<span class="b">https://pengheliu.github.io/DshContextFlow/index.json</span>
+    <div class="note">
+      <div class="note-tag">✎ 批注</div>
+      <p>单位应为万元；与第 6 页合计不一致。</p>
+    </div>
 
-<span class="c"># 方式三：GitHub Release</span>
-dsh plugin add ./dsh-context-flow-0.4.6.tgz
+    <div class="hudbar">
+      <i class="on">▮</i><i>H</i><i>U</i><i>S</i><i>✎</i><i>□</i><i>◯</i><i>↗</i><i>/</i><i>P</i><i>1</i><i>T</i>
+      <span class="dot"></span>
+      <span class="dots"><u style="background:#F5C518"></u><u style="background:#FF6B6B"></u><u style="background:#7AA2FF"></u><u style="background:#55C98A"></u></span>
+    </div>
 
-<span class="c"># 版本 / 资源</span>
-<span class="g">v0.4.6</span>  ·  npm 已发布  ·  MIT
-github.com/PengheLiu/DshContextFlow</div>
+    <div class="msg-float">
+      <div class="msg-head"><span>回流 · 发送后</span><b>1 条消息</b></div>
+      <div class="msg-body"><i>R1</i> · 高亮 · 第 3 页
+引用：命中率 62%
+意见：单位应为万元；与第 6 页合计不一致</div>
+      <div class="msg-foot"><span>3 条意见</span><span>v1</span><em>已发送</em></div>
     </div>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="section-head"><p class="kicker">覆盖范围</p><h2>七类交付物，同一套交互。</h2><p>文字可精确到字符，页面/图片可圈选区域；PDF、Office、HTML 都由本机渲染为逐页预览。</p></div>
-  <div class="table-card"><table>
-    <thead><tr><th>类型</th><th>扩展名</th><th>预览方式</th><th>锚点</th></tr></thead>
-    <tbody>
-      <tr><td>Markdown / 文本</td><td><code>.md</code> <code>.txt</code> <code>.mdx</code></td><td>自研渲染（表格/图片/链接/引用）</td><td>引用 + 约第 N 行</td></tr>
-      <tr><td>PDF</td><td><code>.pdf</code></td><td>pdf.js 逐页栅格化 + token 文字层</td><td>第 N 页 / 第 N–M 页</td></tr>
-      <tr><td>图片</td><td><code>.png</code> <code>.jpg</code> <code>.webp</code></td><td>直接渲染</td><td>图片区域</td></tr>
-      <tr><td>HTML</td><td><code>.html</code> <code>.htm</code></td><td>Chrome 打印为分页 PDF</td><td>第 N 页 / 区域</td></tr>
-      <tr><td>Word / PPT / Excel</td><td><code>.docx</code> <code>.pptx</code> <code>.xlsx</code></td><td>DSH officeKit（LibreOffice）→ PDF</td><td>第 N 页 / 区域</td></tr>
-      <tr><td>网页</td><td>接入 Web 审阅 SDK</td><td>浏览器原生</td><td>route / selector</td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-  <div class="section-head"><p class="kicker">真实界面</p><h2>文件、PDF、Office、网页，一个工作台。</h2><p>左侧是真实审阅工作台截图：同一套 12 工具、同一个气泡、同一条消息格式。</p></div>
-  <div class="gallery">
-    <figure><img src="assets/review-html.png" alt="HTML 文件审阅"/><figcaption><b>HTML 审阅</b><span>逐页渲染 + 划词/圈选</span></figcaption></figure>
-    <figure><img src="assets/review-office.png" alt="Word 文件审阅"/><figcaption><b>Word / Office 审阅</b><span>officeKit 原生排版</span></figcaption></figure>
-    <figure><img src="assets/review-file.png" alt="Markdown 文件审阅"/><figcaption><b>Markdown 审阅</b><span>逐行锚点 + 版本历史</span></figcaption></figure>
-    <figure><img src="assets/review-web.png" alt="网页审阅"/><figcaption><b>网页审阅 SDK</b><span>route / selector 回传</span></figcaption></figure>
+<!-- 02 problem -->
+<section id="problem"><div class="wrap">
+  <div class="split">
+    <div>
+      <p class="kicker">问题</p>
+      <h2>别再说「第 3 页那个图下面」。</h2>
+      <p class="lede" style="font-size:16px;color:var(--text-3);line-height:1.9;margin:0 0 18px">文字是线性的，交付物是空间的。位置、间距、颜色、层级——这些你一眼能看到的问题，恰恰最难用文字说清。截图能看见，但不能定位、不能回传、不能留版本。</p>
+      <div class="trust-line"><span>位置靠猜</span><span>视觉失语</span><span>版本漂移</span><span>多轮失忆</span></div>
+    </div>
+    <div class="quote-grid" style="margin-top:0">
+      <div class="quote bad">
+        <div class="tag"><i></i>在对话框里说</div>
+        <p>「第 3 页那个表格，右边第二列下面那个数字好像单位不太对，你检查一下。」</p>
+        <div class="chat-bubble">agent：需要确认是哪个表、哪一列，以及「不太对」具体指什么。</div>
+        <small>描述 23 个字，仍然不确定</small>
+      </div>
+      <div class="quote good">
+        <div class="tag"><i></i>在交付物上审</div>
+        <p>选中「62%」→ 批注：<span style="color:#fff">「单位应为万元；与第 6 页合计不一致。」</span></p>
+        <div class="chat-bubble" style="background:#0d1712;color:#bcd8c7">R1 · 高亮 · 第 3 页<br>引用：命中率 62%</div>
+        <small>圈一下、写一句，4 秒</small>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<section><div class="wrap">
+<!-- 03 steps -->
+<section id="how" style="background:var(--bg-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
   <div class="section-head">
-    <p class="kicker">对比</p>
-    <h2>同样是提意见，差在哪里。</h2>
+    <p class="kicker">一轮审阅</p>
+    <h2>指位置，说问题，一次回传。</h2>
+    <p>三个动作，一条消息，下一版继续。</p>
   </div>
-  <div class="table-card">
-    <table>
-      <thead><tr><th>方式</th><th>位置精度</th><th>上下文连续</th><th>版本可追溯</th><th>agent 可执行</th></tr></thead>
+  <div class="steps">
+    <div class="step"><div class="sn">01 / 指位置</div><h3>圈出来，不用描述</h3><p>划词锚定原句，圈选锚定区域，箭头指向图表。锚点由插件生成：引用原文 + 行号 / 页码 / 区域 / selector。</p></div>
+    <div class="step"><div class="sn">02 / 说问题</div><h3>在原位写怎么改</h3><p>「单位应为万元」「换成品牌绿 #0F9D63」「间距 24px」——意见和位置天然绑在一起，不用在聊天里补上下文。</p></div>
+    <div class="step"><div class="sn">03 / 一次回传</div><h3>按页聚合，一条消息</h3><p>一轮意见按页 / 行 / 区域排好，回到当前对话；agent 逐条改，发送后自动关闭审阅。</p></div>
+  </div>
+  <div class="message-card">
+    <div class="mhead"><i></i>agent 收到的就是这样一条消息<span class="right">结构化 · 可逐条执行</span></div>
+    <pre><span class="r">我审阅了 q3-review.docx（版本 17963517），共 3 条意见（回流），都需要修改。</span>
+请逐条处理；不认同的请说明理由，改完重新交付。
+
+<span class="r">R1 · 高亮 · 第 3 页</span>
+引用：
+<span class="q">&gt; 命中率 62%</span>
+意见：与第 6 页合计不一致；单位应为万元。
+
+<span class="r">R2 · 矩形 · 第 3 页区域</span>
+意见：这张图需要补充数据来源。
+
+<span class="r">R3 · 批注 · 第 3 页区域（批注框）</span>
+意见：里程碑负责人还没有确定。</pre>
+  </div>
+</div></section>
+
+<!-- 04 demo -->
+<section id="demo"><div class="wrap split">
+  <div>
+    <p class="kicker">现场试</p>
+    <h2>别信截图。在这一页上圈一个。</h2>
+    <p class="lede" style="font-size:16px;color:var(--text-3);line-height:1.9;margin:0 0 20px">本站接入了回流 Web 审阅。点「开始试」，在页面上划一句、写一句、发送——你会看到真正发给 agent 的那条消息。</p>
+    <div class="steps" style="grid-template-columns:1fr;border-radius:10px">
+      <div class="step" style="padding:18px 20px"><div class="sn" style="margin-bottom:8px">STEP 01 — 02 — 03</div><p style="font-size:13.5px">划一句 → 写一句 → 看消息。标注只存在你的浏览器里，不上传。</p></div>
+    </div>
+    <div class="trust-line"><span>本页自用同一套 SDK</span><span>标注默认存 localStorage</span><span>无需扩展</span></div>
+  </div>
+  <div>
+    <div class="demo-frame">
+      <div class="demo-bar"><i></i><i></i><i></i><span>pengheliu.github.io/DshContextFlow</span></div>
+      <div class="demo-body">
+        <span class="demo-entry">✎ 回流 · 右下角</span>
+        <div>
+          <h3>这一页，就是审阅对象。</h3>
+          <p>用真实的「回流」审阅这个官网：划词、圈选、写批注，然后看生成的消息格式。</p>
+          <button class="btn btn-primary" type="button" data-demo>开始试（3 步）</button>
+          <div class="demo-fallback" id="demoFallback">SDK 未就绪？<a href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer" style="color:var(--accent)">在 DSH 中打开</a>，或查看上方真实消息示例。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 05 formats -->
+<section id="formats" style="background:var(--bg-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="section-head">
+    <p class="kicker">支持范围</p>
+    <h2>七类交付物，同一套标注。</h2>
+    <p>文件、Office、网页共用同一个标注内核和同一条消息格式。换格式，不换习惯。</p>
+  </div>
+  <div class="formats">
+    <table class="format-table">
+      <thead><tr><th>交付物</th><th>预览方式</th><th>锚点</th></tr></thead>
       <tbody>
-        <tr><td>对话里文字描述</td><td class="no">模糊</td><td class="no">割裂</td><td class="no">无</td><td class="mid">需猜测</td></tr>
-        <tr><td>截图 + 手工标记</td><td class="mid">视觉可读</td><td class="no">割裂</td><td class="no">无</td><td class="mid">需理解图片</td></tr>
-        <tr><td>自己动手改文件</td><td class="yes">精确</td><td class="no">角色错位</td><td class="no">无</td><td class="no">无需 agent</td></tr>
-        <tr><td><b style="color:var(--ink)">回流 Context Flow</b></td><td class="yes">引用/行号/selector</td><td class="yes">回到当前对话</td><td class="yes">版本 + 历史</td><td class="yes">结构化逐条意见</td></tr>
+        <tr><td>Markdown / 文本</td><td>自研渲染（表格 / 图片 / 引用）</td><td class="anch">引用 + 约第 N 行</td></tr>
+        <tr><td>PDF</td><td>pdf.js 逐页 + token 文字层</td><td class="anch">第 N 页 / 页内区域</td></tr>
+        <tr><td>图片</td><td>直接渲染</td><td class="anch">图片区域</td></tr>
+        <tr><td>HTML</td><td>打印为分页 PDF</td><td class="anch">第 N 页 / 区域</td></tr>
+        <tr><td>Word / PPT / Excel</td><td>内置 officeKit → 分页 PDF</td><td class="anch">第 N 页 / 区域</td></tr>
+        <tr><td>网页</td><td>接入 Web 审阅 SDK</td><td class="anch">route / selector</td></tr>
       </tbody>
     </table>
+    <div class="format-note">
+      <p style="margin:0 0 14px"><b>锚点由插件产生，不靠模型复述。</b></p>
+      <p style="margin:0 0 14px">PDF 与 Office 有逐 token 文字层：选中几个字，高亮就只覆盖几个字；引用精确到原句。</p>
+      <p style="margin:0"><b>诚实的边界：</b>扫描件 PDF 无文字层时只能区域标注；Excel 锚点到页 / 区域，不细到单元格；HTML 是打印分页态，不是可交互页面。</p>
+    </div>
   </div>
 </div></section>
 
-<section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
-  <div class="section-head"><p class="kicker">常见问题</p><h2>你可能会问</h2></div>
-  <div class="faq">
-    <details open><summary>需要安装浏览器扩展吗？</summary><p>不需要。网页审阅通过站点自己内嵌的 Web 审阅 SDK 实现，不使用浏览器扩展；文件审阅完全在 DSH 内完成。</p></details>
-    <details><summary>标注数据存在哪里？</summary><p>当前版本的数据保存在本机 localStorage，按会话与文件（网页按版本）隔离，不会上传到远端；后续版本会迁移到 DSH Host 侧结构化存储。</p></details>
-    <details><summary>会不会覆盖我输入框里已经写的内容？</summary><p>不会。发送时如果输入框已有草稿，插件不会覆盖，而是把审阅消息复制到剪贴板并提示；网页 bridge 会在草稿后追加消息。</p></details>
-    <details><summary>支持 PDF、Word、PPT、Excel 吗？</summary><p>支持：Markdown / 纯文本、PDF、图片、HTML、Word（.docx）、PPT（.pptx）、Excel（.xlsx）。PDF、HTML 与 Office 都是逐页审阅，交互与文本完全一致；Office 由 DSH 内置渲染引擎（LibreOffice）直接渲染为逐页预览再标注，不改变原始排版。</p></details>
-    <details><summary>agent 改完怎么复审？</summary><p>产物版本变化后，上一版标注自动归档为「历史版本」，当前版本从空白开始；右栏「历史」可只读回看旧版内容与标注。</p></details>
+<!-- 06 scenarios -->
+<section id="scenes"><div class="wrap">
+  <div class="section-head"><p class="kicker">用在哪</p><h2>三种最常见的一轮轮检查。</h2><p>不是一次性生成，而是「交付 → 检查 → 修改 → 再交付」的循环。</p></div>
+  <div class="scene">
+    <div class="scene-card">
+      <div class="tag">报告 / 白皮书</div>
+      <h3>一份 Q3 报告，改了 4 轮</h3>
+      <p>v1 六页：逐页标注 8 条（结论口径、表格单位、图表标题、里程碑负责人）→ 一条消息 → agent 按页改并交付 v2 → v1 标注自动归档。</p>
+      <div class="out">结果：<b>不再描述位置，也不会忘了上一版说过什么</b></div>
+    </div>
+    <div class="scene-card">
+      <div class="tag">官网 / 落地页</div>
+      <h3>三页官网，跨页一起审</h3>
+      <p>首页 Hero 文案太长、功能页对比表缺一行、路线图版本号过期 → 按 route 分组，一条消息发三页意见 → 下一轮只审改动页。</p>
+      <div class="out">结果：<b>文件与网页共用同一套 12 工具</b></div>
+    </div>
+    <div class="scene-card">
+      <div class="tag">PPT / Word / Excel</div>
+      <h3>方案与数据交付物</h3>
+      <p>图表数据、版式、页数、里程碑 → officeKit 原生逐页渲染，页 / 区域锚点 → 一次回传，按页修改，版式不走样。</p>
+      <div class="out">结果：<b>原生排版，交互与 PDF 一致</b></div>
+    </div>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="cta-band">
-    <div><h2>下一版交付物，用回流来审</h2><p>写报告、建官网、做方案——把反复检查变成 agent 可执行的上下文。npm 直装或插件市场安装，30 秒接入。</p></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#install">安装到 DSH</a><a class="btn btn-ghost" href="/roadmap.html">查看路线图</a></div>
+<!-- 07 compare + anatomy -->
+<section id="why" style="background:var(--bg-deep);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="section-head"><p class="kicker">对照</p><h2>为什么不是截图加标注。</h2><p>截图能表达位置，但表达不了「这是哪一版、哪一行、要改成什么」。</p></div>
+  <div class="split" style="gap:48px;align-items:start">
+    <table class="compare">
+      <thead><tr><th>方式</th><th>位置</th><th>可执行</th><th>版本</th></tr></thead>
+      <tbody>
+        <tr><td>对话框里描述</td><td class="bad">模糊</td><td class="bad">需猜测</td><td class="bad">无</td></tr>
+        <tr><td>截图 + 手工圈画</td><td class="bad">视觉可读</td><td class="bad">需理解图片</td><td class="bad">无</td></tr>
+        <tr><td>自己动手改</td><td class="good">精确</td><td class="bad">角色错位</td><td class="bad">无</td></tr>
+        <tr><td>回流</td><td class="good">引用 / 行号 / selector</td><td class="good">R 编号逐条执行</td><td class="good">版本 + 历史</td></tr>
+      </tbody>
+    </table>
+    <div class="anatomy-list">
+      <div><b>版本号 → 绑定这一轮产物</b><p>文件一改，旧意见整版归档；历史版本可只读回看。</p></div>
+      <div><b>R 编号 → agent 可逐条回应</b><p>不是一堆描述，而是可执行、可逐条确认的清单。</p></div>
+      <div><b>引用块 → 锚定原句</b><p>不做猜测；引用的文字就来自你的交付物。</p></div>
+      <div><b>页 · 区域 → 视觉问题也能定位</b><p>间距、对齐、图表样式，用位置与图形说明。</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 08 limits -->
+<section id="limits"><div class="wrap">
+  <div class="section-head"><p class="kicker">边界</p><h2>它能做什么，做不到什么。</h2><p>清楚边界，比夸大能力更有用。</p></div>
+  <div class="limits">
+    <div>
+      <h3>已可用</h3>
+      <ul>
+        <li>7 类文件 + 网页 SDK；12 工具 / 4 色</li>
+        <li>PDF / Office 逐 token 文字层，选中几个字只高亮几个字</li>
+        <li>版本绑定 + 历史只读；空批注 / 空图形自动取消</li>
+        <li>50%–250% 缩放；发送后自动回对话</li>
+        <li>标注数据默认只在本机 localStorage</li>
+      </ul>
+    </div>
+    <div class="no">
+      <h3>已知边界</h3>
+      <ul>
+        <li>.doc / .ppt / .xls 老格式不支持</li>
+        <li>扫描件 PDF 只能区域标注</li>
+        <li>Excel 到页 / 区域级，不细到单元格</li>
+        <li>HTML 为打印分页态，不是可交互页面</li>
+        <li>PDF / Office 历史只存标注记录，不存画面快照</li>
+        <li>需要 DSH Desktop / Web（webServer 能力）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="trust-line"><span>本地优先 · 零上传</span><span>无浏览器扩展</span><span>MIT</span><span>DSH ≥ 0.2.2-rc.5</span><span>v0.4.6</span></div>
+</div></section>
+
+<!-- 09 install -->
+<section id="install" class="install-band"><div class="wrap install-grid">
+  <div class="install">
+    <p class="kicker">开始使用</p>
+    <h2>30 秒，装进 DSH。</h2>
+    <p>一行命令，或从插件市场点一次安装。无需账号、无需上传、无浏览器扩展。</p>
+    <div class="install-links">
+      <a href="https://www.npmjs.com/package/dsh-context-flow" target="_blank" rel="noreferrer">npm ↗</a>
+      <a href="https://pengheliu.github.io/DshContextFlow/index.json" target="_blank" rel="noreferrer">插件市场索引 ↗</a>
+      <a href="https://github.com/PengheLiu/DshContextFlow/releases" target="_blank" rel="noreferrer">Release ↗</a>
+      <a href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </div>
+  <div>
+    <div class="term">
+      <div class="term-head"><i></i><i></i><i></i><span>terminal</span></div>
+      <div class="term-body"><span class="c"># npm（推荐）</span><br><span class="g">$</span> dsh plugin --profile desktop add dsh-context-flow<br><br><span class="c"># 或：插件市场索引</span><br><span class="b">https://pengheliu.github.io/DshContextFlow/index.json</span><br><br><span class="c"># 要求：DSH Desktop / Web · webServer 能力</span></div>
+      <div class="copy-line"><code>dsh plugin --profile desktop add dsh-context-flow</code><button class="copy-btn" type="button" data-copy="dsh plugin --profile desktop add dsh-context-flow">复制</button></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 10 final -->
+<section class="final"><div class="wrap">
+  <h2>下一版交付物，指着改。</h2>
+  <p>报告、官网、PPT——把反复检查变成 agent 可执行的上下文。</p>
+  <div class="final-actions">
+    <a class="btn btn-primary" href="#install">安装到 DSH</a>
+    <a class="btn btn-ghost" href="features.html">看能力清单</a>
+    <a class="btn btn-ghost" href="roadmap.html">路线图</a>
   </div>
 </div></section>
 </main>
@@ -263,15 +329,80 @@ github.com/PengheLiu/DshContextFlow</div>
   <div class="foot-grid">
     <div class="foot-brand">
       <a class="logo" href="/"><span class="logo-mark">回</span>回流<small>Context Flow</small></a>
-      <p>让审阅意见变成上下文，回送到对话。为 DeepSeek Harness 交付物审阅而设计。</p>
+      <p>把审阅意见变成上下文，回送到对话。为需要反复检查 agent 交付物的人设计。</p>
     </div>
-    <div class="foot-col"><b>产品</b><a href="/">产品概览</a><a href="/features.html">能力清单</a><a href="/roadmap.html">路线图</a></div>
+    <div class="foot-col"><b>产品</b><a href="/">产品概览</a><a href="features.html">能力清单</a><a href="roadmap.html">路线图</a><a href="#install">安装</a></div>
     <div class="foot-col"><b>资源</b><a href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.npmjs.com/package/dsh-context-flow" target="_blank" rel="noreferrer">npm</a><a href="https://pengheliu.github.io/DshContextFlow/index.json" target="_blank" rel="noreferrer">插件市场索引</a></div>
-    <div class="foot-col"><b>状态</b><a href="/roadmap.html">文件审阅 · 已发布</a><a href="/roadmap.html">PDF 与图片 · 已发布</a><a href="/roadmap.html">HTML / Office · 已发布</a><a href="/roadmap.html">网页审阅 · 体验中</a></div>
+    <div class="foot-col"><b>文档</b><a href="https://github.com/PengheLiu/DshContextFlow#readme" target="_blank" rel="noreferrer">README</a><a href="https://github.com/PengheLiu/DshContextFlow/blob/main/docs/artifact-regression.md" target="_blank" rel="noreferrer">回归报告</a><a href="https://github.com/PengheLiu/DshContextFlow/blob/main/SECURITY.md" target="_blank" rel="noreferrer">安全</a></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 回流 Context Flow · v0.4.6</span><span>本地优先 · 无浏览器扩展 · 数据留在本机</span></div>
+  <div class="foot-bottom"><span>© 2026 回流 Context Flow · v0.4.6 · MIT · 本地优先</span><span>本站右上角的「✎ 回流」就是它本身</span></div>
+  <div class="foot-mark" aria-hidden="true">回</div>
 </div></footer>
 
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav = document.getElementById('nav');
+  function onScroll(){ if(nav) nav.classList.toggle('solid', window.scrollY > 24); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // scroll reveal
+  var els = document.querySelectorAll('.reveal');
+  if(!reduce && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.15, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+
+  // copy buttons
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy');
+      function done(){ var old = btn.textContent; btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = old; }, 1400); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, done); }
+      else {
+        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e) { }
+        ta.remove();
+      }
+    });
+  });
+
+  // hero review loop
+  var stage = document.getElementById('stage');
+  if(stage){
+    if(reduce){ stage.classList.add('is-live'); }
+    else {
+      var playing = false;
+      function loop(){ if(!stage.isConnected) return; stage.classList.remove('is-live'); void stage.offsetWidth; stage.classList.add('is-live'); setTimeout(loop, 8800); }
+      if('IntersectionObserver' in window){
+        var vio = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){
+            if(e.isIntersecting){ if(!playing){ playing = true; loop(); } }
+            else { playing = false; }
+          });
+        }, {threshold:.25});
+        vio.observe(stage);
+      } else loop();
+    }
+    // version chip flip at end of loop (visual detail, optional)
+    var ver = document.getElementById('paper-ver');
+    if(ver && !reduce){ setInterval(function(){ ver.textContent = ver.textContent === 'v1' ? 'v2' : 'v1'; }, 8800); }
+  }
+
+  // launch SDK review from the page
+  function launch(){
+    var tries = 0;
+    (function poll(){
+      if(window.__CFX_WEB__ && typeof window.__CFX_WEB__.activate === 'function'){ window.__CFX_WEB__.activate(); return; }
+      if(++tries > 30){ var f = document.getElementById('demoFallback'); if(f) f.style.borderColor = 'rgba(255,107,107,.4)'; return; }
+      setTimeout(poll, 150);
+    })();
+  }
+  document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click', launch); });
+})();
+</script>
 <script src="assets/review-sdk.js"></script>
 </body>
 </html>
