@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="cfx-version" content="2026-12-04.1"/>
+<meta name="cfx-version" content="2026-12-04.2"/>
 <title>回流 Context Flow — 让审阅意见直接成为上下文</title>
-<meta name="description" content="回流（dsh-context-flow）是 DeepSeek Harness 的交付物审阅插件：在 Markdown、PDF、图片、HTML、Office 与网页上原位批注，一键把意见送回当前对话，让 agent 立刻开改。"/>
+<meta name="description" content="回流（dsh-context-flow）面向需要反复检查 agent 交付物的人：写报告、建设官网、做 PPT/Excel。在 PDF、Word、PPT、Excel、HTML、图片与网页上原位批注，一键把意见送回当前对话。"/>
 <meta property="og:title" content="回流 Context Flow — 让审阅意见直接成为上下文"/>
 <meta property="og:description" content="在交付物上原位批注，一键回到对话。"/>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6bff'/%3E%3Cpath d='M10 20c0-6 4-10 10-10M20 10l-4-3m4 3-3 4' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"/>
@@ -31,9 +31,9 @@
 <main>
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <span class="eyebrow"><b></b>DSH 插件 · v0.4.6 · npm 与插件市场已发布</span>
-    <h1>让审阅意见<br/>直接成为<em>上下文</em>。</h1>
-    <p class="lede">在 Markdown、PDF、图片、HTML、Word、PPT、Excel 上原位划词、圈选、写批注，一键回到对话——agent 带着位置、版本和引用立刻开改，不再靠“第 3 页那个图下面”来回猜。</p>
+    <span class="eyebrow"><b></b>面向报告 / 官网 / 方案等交付物 · v0.4.6</span>
+    <h1>让每一版交付物，<br/>经得起<em>反复检查</em>。</h1>
+    <p class="lede">写报告、建官网、做方案——agent 交付后，你总要逐页、逐段看哪里不对。回流把每一次检查变成结构化意见，直接回到当前对话，让下一版立刻开改。</p>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#install">安装到 DSH</a>
       <a class="btn btn-ghost" href="https://pengheliu.github.io/DshContextFlow/index.json" target="_blank" rel="noreferrer">插件市场索引</a>
@@ -57,10 +57,47 @@
 </div></section>
 
 <section><div class="wrap">
+  <div class="section-head"><p class="kicker">谁需要它</p><h2>当你反复检查 agent 的产出时。</h2><p>不是一次性生成，而是「交付 → 检查 → 修改 → 再交付」的循环。每次检查都应该直接变成下一轮修改的上下文。</p></div>
+  <div class="grid-3">
+    <div class="card"><span class="persona-tag">报告 / 方案</span><h3>写 Q3 报告、白皮书</h3><p>检查数据口径、结论、表格单位、错别字与排版。逐页划词/圈选，意见按页回到对话，agent 按页修改。</p></div>
+    <div class="card"><span class="persona-tag">官网 / 落地页</span><h3>建设产品官网</h3><p>检查文案、信息架构、CTA、视觉细节与响应式。在浏览器里逐页审阅，跨页意见汇总成一条消息。</p></div>
+    <div class="card"><span class="persona-tag">PPT / Word / Excel</span><h3>做方案与数据交付物</h3><p>检查图表、数字、版式、里程碑。Office 原生渲染为逐页预览，交互与 PDF/文本完全一致。</p></div>
+  </div>
+</div></section>
+
+<section style="background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="section-head"><p class="kicker">真实场景</p><h2>两种最常见的反复检查。</h2><p>报告和网站，是 agent 交付物里最需要「逐页看、反复改」的两类。</p></div>
+  <div class="grid-2">
+    <div class="story">
+      <span class="story-tag">场景 01 · 报告评审</span>
+      <h3>一份 Q3 报告，改了 4 轮</h3>
+      <ol>
+        <li>agent 交付 PDF 报告 v1（6 页）；</li>
+        <li>逐页检查：第 1 页结论口径、第 3 页表格单位、第 5 页图表标题、第 6 页里程碑负责人；</li>
+        <li>划词 + 圈选 + 批注，一次发送 8 条意见；agent 按页修改并交付 v2；</li>
+        <li>v1 意见自动归档到历史版本，继续审 v2 直到通过。</li>
+      </ol>
+      <p class="story-result">不再靠「第 3 页那个图下面」描述位置，也不会聊着聊着忘了上一版说过什么。</p>
+    </div>
+    <div class="story">
+      <span class="story-tag">场景 02 · 官网建设</span>
+      <h3>一个 3 页官网，跨页一起审</h3>
+      <ol>
+        <li>agent 建了首页 / 功能 / 路线图三页；</li>
+        <li>首页 Hero 文案太长、功能页对比表缺一行、路线图版本号过期；</li>
+        <li>在浏览器开启 Web 审阅，逐页标注后一次发送；</li>
+        <li>意见按页面分组回到对话，agent 按页面修改，下一轮只审改动页。</li>
+      </ol>
+      <p class="story-result">文件与网页共用同一套 12 工具和同一条消息格式，审官网和审报告不需要切换习惯。</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
   <div class="section-head">
     <p class="kicker">为什么需要它</p>
     <h2>审阅不该消耗轮次。</h2>
-    <p>三种常见做法——对话里描述位置、截图再上传、自己动手改——都在把“明确意见”变成“反复确认”。回流把审阅变成一次结构化回传。</p>
+    <p>在对话里描述位置、截图再上传、自己动手改——都在把“明确意见”变成“反复确认”。回流把审阅变成一次结构化回传，让检查直接驱动下一版。</p>
   </div>
   <div class="grid-3">
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.2-7-11a7 7 0 0114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div><h3>位置不再靠猜</h3><p>划词锚定原句、画框锚定区域、页面批注锚定元素。发送时自动带上引用、行号或 selector，agent 不需要“理解你在说哪里”。</p></div>
@@ -203,7 +240,7 @@ github.com/PengheLiu/DshContextFlow</div>
 
 <section><div class="wrap">
   <div class="cta-band">
-    <div><h2>让下一次审阅，只剩「提意见」</h2><p>npm 直装或插件市场安装，30 秒接入 DSH。</p></div>
+    <div><h2>下一版交付物，用回流来审</h2><p>写报告、建官网、做方案——把反复检查变成 agent 可执行的上下文。npm 直装或插件市场安装，30 秒接入。</p></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#install">安装到 DSH</a><a class="btn btn-ghost" href="/roadmap.html">查看路线图</a></div>
   </div>
 </div></section>

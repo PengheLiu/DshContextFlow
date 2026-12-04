@@ -261,3 +261,13 @@ footer{border-top:1px solid var(--line);background:#fff;margin-top:24px}
 .gallery figcaption{display:flex;justify-content:space-between;gap:10px;color:#8b95a3;font-size:12px;padding:11px 5px 3px}
 .gallery figcaption b{color:#e8ebf0;font-weight:600}
 @media(max-width:720px){.nav-actions{display:none}}
+
+/* scenario sections */
+.persona-tag{display:inline-flex;align-self:flex-start;font-size:11.5px;font-weight:680;color:var(--blue-ink);background:rgba(47,107,255,.07);border:1px solid rgba(47,107,255,.2);border-radius:999px;padding:3px 10px;margin-bottom:14px}
+.story{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;box-shadow:var(--sh-sm)}
+.story-tag{font:11.5px var(--mono);color:var(--blue-ink);letter-spacing:.04em;text-transform:uppercase}
+.story h3{font-size:21px;letter-spacing:-.4px;color:var(--ink);margin:10px 0 16px;font-weight:740}
+.story ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:12px}
+.story li{counter-increment:s;display:flex;gap:12px;color:var(--body);font-size:14px;line-height:1.7}
+.story li:before{content:counter(s);width:22px;height:22px;flex:none;border-radius:7px;background:var(--soft);border:1px solid var(--line);color:var(--ink-2);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.story-result{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
