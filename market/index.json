@@ -49,9 +49,12 @@
       "versions": [
         {
           "version": "0.4.5",
-          "publishTimestamp": 1796355235,
+          "publishTimestamp": 1796355707,
           "source": {
-            "type": "npm"
+            "type": "git",
+            "url": "https://github.com/PengheLiu/DshContextFlow.git",
+            "commit": "29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1",
+            "path": "plugin/dsh-context-flow"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.5 <0.3.0"
