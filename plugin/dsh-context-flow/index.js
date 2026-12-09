@@ -362,7 +362,7 @@ export function apply(ctx) {
       path: '/dsh-context-flow/status',
       handler: (req, res) => {
         res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ ok: true, build: '0.4.9', pdf: 'host-canvas', text: true, html: true, office: true }));
+        res.end(JSON.stringify({ ok: true, build: '0.4.10', pdf: 'host-canvas', text: true, html: true, office: true }));
       },
     }), 'dsh-context-flow: status');
 
