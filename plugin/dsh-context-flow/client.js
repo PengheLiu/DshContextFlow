@@ -29,7 +29,7 @@ window.__ModuleLoader__.load({
     const COLORS = { yellow: '#8A6408', red: '#A84236', blue: '#2F6491', green: '#3F6B45' };
     const COLOR_RGBA = { yellow: 'rgba(226,180,52,.42)', red: 'rgba(168,66,54,.16)', blue: 'rgba(47,100,145,.16)', green: 'rgba(74,123,79,.16)' };
     const TOOLS = [
-      { id: 'select', key: 'V', label: '选择', icon: '<path d="M3 2l9 9-4 .6 1.8 3.4-1.7.9L6.3 12.5 3 15z"/>' },
+      { id: 'select', key: 'V', label: '选择', icon: '<path d="M3 2l9 9-4 .6 1.8 3.4-1.7.9L6.3 12.5 3 15z" fill="currentColor"/>' },
       { id: 'highlight', key: 'H', label: '高亮', icon: '<rect x="2.5" y="9" width="9" height="3.4" rx="1" fill="currentColor"/><path d="M12 3.2l1.4 1.4-5.6 5.6-1.6.4.4-1.6z" fill="currentColor"/>' },
       { id: 'underline', key: 'U', label: '下划线', icon: '<path d="M4 2.5v5.2a4 4 0 008 0V2.5M3 13.5h10" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>' },
       { id: 'strike', key: 'S', label: '删除线', icon: '<path d="M3 8h10M5 5.4a3 3 0 015.7 0M11 10.6a3 3 0 01-5.7 0" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>' },
@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.4.8';
+    const BUILD = '0.4.9';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
