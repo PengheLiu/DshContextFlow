@@ -12,10 +12,10 @@
 让 agent 少猜「第 3 页那个图下面」，直接按锚点逐条修改。</p>
 
 <p>
-  <a href="https://www.npmjs.com/package/dsh-context-flow"><img alt="npm" src="https://img.shields.io/npm/v/dsh-context-flow?color=7AA2FF&label=npm"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-7AA2FF"></a>
-  <a href="#requirements"><img alt="DSH" src="https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.5-7AA2FF"></a>
-  <a href="https://github.com/PengheLiu/DshContextFlow/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PengheLiu/DshContextFlow?color=7AA2FF&label=stars"></a>
+  <a href="https://www.npmjs.com/package/dsh-context-flow"><img alt="npm" src="https://img.shields.io/npm/v/dsh-context-flow?color=C1442E&label=npm"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-C1442E"></a>
+  <a href="#requirements"><img alt="DSH" src="https://img.shields.io/badge/DSH-%E2%89%A50.2.2--rc.5-C1442E"></a>
+  <a href="https://github.com/PengheLiu/DshContextFlow/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PengheLiu/DshContextFlow?color=C1442E&label=stars"></a>
 </p>
 
 <p>

@@ -114,3 +114,51 @@
 html.cfxw-shape-mode .cfxw-layer{pointer-events:auto;cursor:crosshair}
 html.cfxw-text-mode{cursor:text}
 .cfxw-preview{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:5}
+/* --- light editorial skin (site + SDK) --- */
+#cfx-web-root{--cfxw-blue:#2C5C9B;--cfxw-bg:#FBF9F4;--cfxw-line:#DCD3BF;color:#211D18}
+#cfx-web-root .cfxw-entry{background:#FFFDF9!important;border:1px solid #C9BCA6!important;color:#423D34!important;border-radius:4px!important;box-shadow:0 10px 24px -18px rgba(27,25,21,.5)!important;backdrop-filter:none!important;font-weight:600!important;font-size:12px!important}
+#cfx-web-root .cfxw-entry:hover{background:#F3ECDE!important;color:#1B1915!important}
+#cfx-web-root .cfxw-hud{background:#FFFDF9;border:1px solid #D4C8B2;border-radius:8px;box-shadow:0 10px 24px -12px rgba(43,35,24,.22)}
+#cfx-web-root .cfxw-tools{background:transparent}
+#cfx-web-root .cfxw-tool,#cfx-web-root .cfxw-undo,#cfx-web-root .cfxw-color{color:#4A4338}
+#cfx-web-root .cfxw-tool:hover,#cfx-web-root .cfxw-undo:hover{background:#F3ECDE;color:#1B1915}
+#cfx-web-root .cfxw-tool.on{background:#1B1915;color:#FAF7F1}
+#cfx-web-root .cfxw-sep{background:#E3DACA}
+#cfx-web-root .cfxw-hud .cfxw-color.on{box-shadow:0 0 0 1px #FFFDF9,0 0 0 2px #1B1915}
+#cfx-web-root .cfxw-rail{background:#F7F4EC;border-left:1px solid #E3DACA;color:#211D18}
+#cfx-web-root .cfxw-rail-head{border-bottom:1px solid #E3DACA;color:#211D18}
+#cfx-web-root .cfxw-rail-head b{color:#211D18;font-weight:600}
+#cfx-web-root .cfxw-count{color:#6C6353;font-family:ui-monospace,Menlo,monospace}
+#cfx-web-root .cfxw-card{border-bottom:1px solid #E3DACA;border-radius:0;background:transparent;color:#211D18}
+#cfx-web-root .cfxw-card:hover{background:#F3ECDE}
+#cfx-web-root .cfxw-card.on{background:#EDE4D2;box-shadow:inset 2px 0 0 #1B1915}
+#cfx-web-root .cfxw-card-top,#cfx-web-root .cfxw-rid,#cfx-web-root .cfxw-type{color:#6C6353;font-family:ui-monospace,Menlo,monospace}
+#cfx-web-root .cfxw-card-q{color:#5A5245;border-left:2px solid #DCD3BF}
+#cfx-web-root .cfxw-card-b{color:#211D18}
+#cfx-web-root .cfxw-card .cfxw-dot{box-shadow:0 0 0 1px rgba(27,25,21,.12)}
+#cfx-web-root .cfxw-empty{color:#6C6353}
+#cfx-web-root .cfxw-rail-foot{border-top:1px solid #E3DACA}
+#cfx-web-root .cfxw-send{background:#1B1915;color:#FFFDF9;border-radius:4px;font-weight:600}
+#cfx-web-root .cfxw-send:disabled{background:#EDE4D2;color:#6C6353}
+#cfx-web-root .cfxw-hint{color:#6C6353;font-family:ui-monospace,Menlo,monospace}
+#cfx-web-root .cfxw-selbar{background:#FFFDF9;border:1px solid #D4C8B2;border-radius:6px;box-shadow:0 10px 24px -12px rgba(43,35,24,.22)}
+#cfx-web-root .cfxw-pbtn{color:#4A4338;border-radius:4px}
+#cfx-web-root .cfxw-pbtn:hover{background:#F3ECDE;color:#1B1915}
+#cfx-web-root .cfxw-pop{background:#FFFDF9;border:1px solid #D4C8B2;border-radius:8px;box-shadow:0 18px 40px -16px rgba(43,35,24,.28);color:#211D18}
+#cfx-web-root .cfxw-pop-head,#cfx-web-root .cfxw-hint{color:#6C6353}
+#cfx-web-root .cfxw-quote{background:#F8F4EC;border-left:2px solid #DCD3BF;color:#5A5245}
+#cfx-web-root .cfxw-input,#cfx-web-root .cfxw-ta{background:#fff;border:1px solid #D4C8B2;color:#1B1915;border-radius:4px}
+#cfx-web-root .cfxw-done{background:#1B1915;color:#FFFDF9;border-radius:4px;font-weight:600}
+#cfx-web-root .cfxw-x{color:#6C6353}
+#cfx-web-root .cfxw-toast{background:#1B1915;color:#FFFDF9;border-radius:4px}
+#cfx-web-root .cfxw-modal-box,#cfx-web-root .cfxw-hmodal-box{background:#FBF9F4;border:1px solid #DCD3BF;border-radius:6px;color:#211D18}
+#cfx-web-root .cfxw-modal-head,#cfx-web-root .cfxw-hmodal-head{border-bottom:1px solid #DCD3BF;color:#211D18}
+#cfx-web-root .cfxw-history-btn{background:transparent;border:1px solid #D4C8B2;color:#4A4338;border-radius:3px}
+#cfx-web-root .cfxw-history-btn:hover{background:#F3ECDE;color:#1B1915}
+#cfx-web-root .cfxw-history-btn b{color:#C1442E}
+#cfx-web-root .cfxw-hver,#cfx-web-root .cfxw-hcard{background:#FFFDF9;border:1px solid #E3DACA;color:#211D18}
+#cfx-web-root .cfxw-hver-head,#cfx-web-root .cfxw-hcard-top{color:#6C6353}
+#cfx-web-root .cfxw-hver-ver,#cfx-web-root .cfxw-hver-open{color:#C1442E}
+#cfx-web-root .cfxw-hcard-b{color:#211D18}
+#cfx-web-root .cfxw-h-list{border-left:1px solid #E3DACA;background:#F7F4EC}
+#cfx-web-root .cfxw-pin{color:#FFFDF9;box-shadow:0 3px 10px rgba(27,25,21,.25)}
