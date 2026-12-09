@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.4.7';
+    const BUILD = '0.4.8';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -1791,13 +1791,16 @@ window.__ModuleLoader__.load({
 .cfx-hcard-top,.cfx-hcard-q{color:var(--cfx-ink-3)}
 .cfx-hcard-b{color:var(--cfx-ink)}
 .cfx-hcard-s{color:#3F6B45}
-.cfx-hud{background:var(--cfx-paper-2);border:1px solid var(--cfx-line-2);border-radius:8px;box-shadow:var(--cfx-shadow-float)}
-.cfx-tool{color:var(--cfx-ink-3);border-radius:5px}
+.cfx-hud{background:var(--cfx-paper-2);border:1px solid var(--cfx-line-2);border-radius:8px;box-shadow:var(--cfx-shadow-float);padding:6px 8px;gap:3px}
+.cfx-hud .cfx-tools{gap:3px}
+.cfx-tool{color:var(--cfx-ink-3);border-radius:5px;width:32px;height:32px}
 .cfx-icobtn{color:var(--cfx-ink-3);border-radius:5px}
 .cfx-tool:hover,.cfx-icobtn:hover{background:var(--cfx-sand);color:var(--cfx-ink)}
 .cfx-tool.on{background:var(--cfx-ink);color:#FAF7F1}
-.cfx-tool.on i{color:rgba(250,247,241,.58)}
-.cfx-tool i{color:var(--cfx-ink-3);font-family:var(--cfx-font-mono);font-size:8.5px}
+.cfx-tool.on svg{color:#FAF7F1}
+.cfx-tool.on i{color:rgba(250,247,241,.62)}
+.cfx-tool i{color:var(--cfx-ink-3);font-family:var(--cfx-font-mono);font-size:8px;right:3px;bottom:1px;opacity:0;transition:opacity .12s}
+.cfx-tool:hover i,.cfx-tool:focus-visible i{opacity:1}
 .cfx-sep{background:var(--cfx-line)}
 .cfx-color.on,.cfx-color:hover{border-color:var(--cfx-paper-2);box-shadow:0 0 0 1px var(--cfx-ink)}
 .cfx-zoom-label{background:transparent;border:1px solid var(--cfx-line-2);border-radius:4px;color:var(--cfx-ink-2);font-family:var(--cfx-font-mono);font-size:10.5px}
