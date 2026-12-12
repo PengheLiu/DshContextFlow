@@ -180,3 +180,8 @@ html.cfxw-text-mode{cursor:text}
 #cfx-web-root .cfxw-shot-note:focus{outline:none;border-color:#1B1915;box-shadow:0 0 0 2px rgba(33,29,24,.06)}
 #cfx-web-root .cfxw-shot-x{border:0;background:transparent;color:#6C6353;font:14px/1 -apple-system;cursor:pointer;padding:0 3px;margin-left:auto}
 #cfx-web-root .cfxw-shot-x:hover{color:#A84236}
+
+#cfx-web-root .cfxw-rail-foot{flex-direction:column;gap:7px}
+#cfx-web-root .cfxw-paste-btn{border:1px dashed #BFB199;background:transparent;border-radius:4px;color:#4A4338;font:11.5px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:7px 8px;cursor:pointer}
+#cfx-web-root .cfxw-paste-btn:hover{background:#F3ECDE;border-color:#9A9080;color:#1B1915}
+#cfx-web-root .cfxw-send{width:100%;flex:none}

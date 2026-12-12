@@ -26,8 +26,8 @@ window.__ModuleLoader__.load({
     })();
 
     /* ================= 小工具 ================= */
-    const COLORS = { yellow: '#8A6408', red: '#A84236', blue: '#2F6491', green: '#3F6B45' };
-    const COLOR_RGBA = { yellow: 'rgba(226,180,52,.42)', red: 'rgba(168,66,54,.16)', blue: 'rgba(47,100,145,.16)', green: 'rgba(74,123,79,.16)' };
+    const COLORS = { yellow: '#C9A227', red: '#C66A5C', blue: '#6F91BA', green: '#7E9F83' };
+    const COLOR_RGBA = { yellow: 'rgba(201,162,39,.34)', red: 'rgba(198,106,92,.15)', blue: 'rgba(111,145,186,.15)', green: 'rgba(126,159,131,.15)' };
     const TOOLS = [
       { id: 'select', key: 'V', label: '选择', icon: '<path d="M3 2l9 9-4 .6 1.8 3.4-1.7.9L6.3 12.5 3 15z" fill="currentColor"/>' },
       { id: 'highlight', key: 'H', label: '高亮', icon: '<rect x="2.5" y="9" width="9" height="3.4" rx="1" fill="currentColor"/><path d="M12 3.2l1.4 1.4-5.6 5.6-1.6.4.4-1.6z" fill="currentColor"/>' },
@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.1';
+    const BUILD = '0.6.2';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -269,6 +269,7 @@ window.__ModuleLoader__.load({
       const railListEl = $('.cfx-rail-list');
       const railCountEl = $('.cfx-rail-count');
       const sendBtn = $('.cfx-send');
+      const pasteBtn = $('.cfx-paste-btn');
       const hudEl = $('.cfx-hud');
       const toastEl = $('.cfx-toast');
       const popEl = $('.cfx-pop');
@@ -762,6 +763,26 @@ window.__ModuleLoader__.load({
         e.preventDefault();
         addScreenshot(file);
       }
+      async function pasteFromClipboard() {
+        if (!navigator.clipboard || typeof navigator.clipboard.read !== 'function') {
+          toast('当前环境不能直接读剪贴板，请按 ⌘/Ctrl+V 粘贴截图');
+          return;
+        }
+        try {
+          const items = await navigator.clipboard.read();
+          for (const item of items) {
+            const type = (item.types || []).find((t) => /^image\//.test(t));
+            if (!type) continue;
+            const blob = await item.getType(type);
+            const file = new File([blob], 'clipboard-screenshot.jpg', { type });
+            addScreenshot(file);
+            return;
+          }
+          toast('剪贴板里没有图片');
+        } catch (err) {
+          toast('无法读取剪贴板，请按 ⌘/Ctrl+V 粘贴截图');
+        }
+      }
       function pushUndo() {
         state.undos.push(JSON.stringify({ marks: state.marks, nextId: state.nextId }));
         if (state.undos.length > 40) state.undos.shift();
@@ -887,8 +908,8 @@ window.__ModuleLoader__.load({
               shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.6);
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
               t.setAttribute('x', cx); t.setAttribute('y', cy + 3);
-              t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '10');
-              t.setAttribute('font-weight', '700'); t.setAttribute('fill', color); t.textContent = m.id.slice(1);
+              t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '11');
+              t.setAttribute('font-weight', '700'); t.setAttribute('fill', '#1B1915'); t.textContent = m.id.slice(1);
               g.appendChild(t);
             }
             if (shape) { shape.style.cursor = 'move'; g.appendChild(shape); }
@@ -1000,12 +1021,14 @@ window.__ModuleLoader__.load({
         }
       }
       function showSelPop(rect) {
-        selPopEl.innerHTML = Object.keys(COLORS).map((k) => '<button class="cfx-color" data-color="' + k + '" style="background:' + COLORS[k] + '"></button>').join('') +
+        selPopEl.innerHTML = '<span class="cfx-sellab">高亮</span>' + Object.keys(COLORS).map((k) => '<button class="cfx-color" data-color="' + k + '" style="background:' + COLORS[k] + '"></button>').join('') +
           '<span class="cfx-sep"></span><button class="cfx-pbtn" data-tool="underline">U</button><button class="cfx-pbtn" data-tool="strike">S</button><button class="cfx-pbtn" data-tool="note">✎ 批注</button><button class="cfx-pbtn" data-tool="copy">复制</button>';
         selPopEl.classList.add('show');
-        const w = 280;
+        const w = 320;
         selPopEl.style.left = Math.max(8, Math.min(window.innerWidth - w - 10, rect.left + rect.width / 2 - w / 2)) + 'px';
-        selPopEl.style.top = Math.max(60, rect.top - 46) + 'px';
+        // 靠近顶部时放到选区下方，避免盖住正文；否则放在选区上方
+        const below = rect.top < 110;
+        selPopEl.style.top = (below ? rect.bottom + 10 : rect.top - 50) + 'px';
         selPopEl.querySelectorAll('.cfx-color').forEach((b) => b.addEventListener('click', () => applySelection('highlight', b.dataset.color)));
         selPopEl.querySelectorAll('[data-tool]').forEach((b) => b.addEventListener('click', () => {
           if (b.dataset.tool === 'copy') {
@@ -1017,6 +1040,7 @@ window.__ModuleLoader__.load({
         }));
       }
       function hideSelPop() { selPopEl.classList.remove('show'); state.selection = null; }
+      selPopEl.addEventListener('mousedown', (e) => e.preventDefault());
       function applySelection(tool, color) {
         if (!state.selection) return;
         const sel = state.selection;
@@ -1623,7 +1647,7 @@ window.__ModuleLoader__.load({
       /* ---- 关闭 / 快捷键 ---- */
       root.querySelector('.cfx-close').addEventListener('click', () => opts.onClose());
       document.addEventListener('keydown', onKeyDown);
-      document.addEventListener('paste', onPaste);
+      document.addEventListener('paste', onPaste, true);
       function onKeyDown(e) {
         if (!root.isConnected) return;
         const typing = e.target && e.target.matches && e.target.matches('textarea, input');
@@ -1651,12 +1675,13 @@ window.__ModuleLoader__.load({
         if (t) { e.preventDefault(); setTool(t.id); }
       }
 
+      if (pasteBtn) pasteBtn.addEventListener('click', pasteFromClipboard);
       buildHud();
       updateZoomLabel();
       return function destroy() {
         document.removeEventListener('mouseup', onDocMouseUp);
         document.removeEventListener('mousemove', onDragMove);
-        document.removeEventListener('paste', onPaste);
+        document.removeEventListener('paste', onPaste, true);
         document.removeEventListener('mouseup', onDragUp);
         document.removeEventListener('keydown', onKeyDown);
         document.removeEventListener('mousedown', onOutsideDown);
@@ -1960,6 +1985,11 @@ window.__ModuleLoader__.load({
 .cfx-shot-x{border:0;background:transparent;color:var(--cfx-ink-3);font:14px/1 var(--cfx-font-ui);cursor:pointer;padding:0 3px;line-height:1}
 .cfx-shot-x:hover{color:#A84236}
 .cfx-shot-path{font-size:9px!important;font-family:var(--cfx-font-mono)}
+
+.cfx-paste-btn{border:1px dashed var(--cfx-line-3);background:transparent;border-radius:4px;color:var(--cfx-ink-2);font:11.5px/1.4 var(--cfx-font-ui);padding:7px 8px;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .34s var(--cfx-spring)}
+.cfx-paste-btn:hover{background:var(--cfx-sand);border-color:var(--cfx-ink-3);color:var(--cfx-ink)}
+.cfx-paste-btn:active{transform:scale(.97)}
+.cfx-sellab{font-family:var(--cfx-font-mono);font-size:9px;letter-spacing:.06em;color:var(--cfx-ink-3);padding:0 3px 0 1px;white-space:nowrap}
 `;
     function TEMPLATE(L2, name) {
       return '<style>' + CSS + '</style>' +
@@ -1975,7 +2005,7 @@ window.__ModuleLoader__.load({
         '<div class="cfx-body"><div class="cfx-docwrap"><div class="cfx-zoomwrap"><div class="cfx-doc"><div class="cfx-doc-content"></div><div class="cfx-layer"></div></div></div></div>' +
         '<aside class="cfx-rail"><div class="cfx-rail-head"><b>标注</b><span class="cfx-rail-count">0 条</span></div>' +
         '<div class="cfx-rail-list"></div>' +
-        '<div class="cfx-rail-foot"><button class="cfx-send" disabled>发送</button><div class="cfx-hintfoot">发送后回到当前对话</div></div></aside></div>' +
+        '<div class="cfx-rail-foot"><button class="cfx-paste-btn" type="button">＋ 粘贴截图</button><button class="cfx-send" disabled>发送</button><div class="cfx-hintfoot">发送后回到当前对话 · 也可按 ⌘/Ctrl+V</div></div></aside></div>' +
         '<div class="cfx-hud"></div>' +
         '<div class="cfx-selpop"></div><div class="cfx-pop"></div><div class="cfx-toast"></div>' +
         '</div>';

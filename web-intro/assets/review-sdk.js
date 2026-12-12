@@ -18,7 +18,7 @@
     { route: '/features.html', title: '功能' },
     { route: '/roadmap.html', title: '路线图' }
   ];
-  var COLORS = { yellow: '#8A6408', red: '#A84236', blue: '#2F6491', green: '#3F6B45' };
+  var COLORS = { yellow: '#C9A227', red: '#C66A5C', blue: '#6F91BA', green: '#7E9F83' };
   var TOOLS = [
     { id: 'select', label: '选择', key: 'V', icon: '<path d="M3 2l9 9-4 .6 1.8 3.4-1.7.9L6.3 12.5 3 15z"/>' },
     { id: 'highlight', label: '高亮', key: 'H', icon: '<rect x="2.5" y="9" width="9" height="3.4" rx="1" fill="currentColor"/><path d="M12 3.2l1.4 1.4-5.6 5.6-1.6.4.4-1.6z" fill="currentColor"/>' },
@@ -139,7 +139,7 @@
     '<div class="cfxw-hud"></div>' +
     '<aside class="cfxw-rail"><div class="cfxw-rail-head"><b>标注</b><span class="cfxw-count">0 条</span><button class="cfxw-history-btn" title="历史版本">历史 <b>0</b></button><button class="cfxw-rail-x" title="退出审阅">×</button></div>' +
     '<div class="cfxw-rail-list"></div>' +
-    '<div class="cfxw-rail-foot"><button class="cfxw-send">发送到对话</button></div></aside>' +
+    '<div class="cfxw-rail-foot"><button class="cfxw-paste-btn" type="button">＋ 粘贴截图</button><button class="cfxw-send">发送到对话</button></div></aside>' +
     '<div class="cfxw-selbar"></div>' +
     '<div class="cfxw-pop"></div><div class="cfxw-toast"></div>' +
     '<div class="cfxw-hmodal"><div class="cfxw-hmodal-box"><div class="cfxw-hmodal-head"><b class="cfxw-h-title">历史版本</b><button class="cfxw-hmodal-x">×</button></div><div class="cfxw-hmodal-body"><iframe class="cfxw-h-frame" sandbox="allow-same-origin" title="历史版本内容"></iframe><div class="cfxw-h-list"></div></div></div></div>';
@@ -161,6 +161,7 @@
   var railMode = 'marks';
 
   var sendBtn = root.querySelector('.cfxw-send');
+  var pasteBtn = root.querySelector('.cfxw-paste-btn');
 
   function toast(msg) {
     toastEl.textContent = msg;
@@ -229,7 +230,22 @@
     e.preventDefault();
     addScreenshot(file);
   }
-  document.addEventListener('paste', onPaste);
+  document.addEventListener('paste', onPaste, true);
+  async function pasteFromClipboard() {
+    if (!navigator.clipboard || typeof navigator.clipboard.read !== 'function') { toast('当前环境不能直接读剪贴板，请按 ⌘/Ctrl+V 粘贴截图'); return; }
+    try {
+      var items = await navigator.clipboard.read();
+      for (var i = 0; i < items.length; i += 1) {
+        var type = (items[i].types || []).filter(function (t) { return /^image\//.test(t); })[0];
+        if (!type) continue;
+        var blob = await items[i].getType(type);
+        addScreenshot(new File([blob], 'clipboard-screenshot.jpg', { type: type }));
+        return;
+      }
+      toast('剪贴板里没有图片');
+    } catch (e) { toast('无法读取剪贴板，请按 ⌘/Ctrl+V 粘贴截图'); }
+  }
+  if (pasteBtn) pasteBtn.addEventListener('click', pasteFromClipboard);
 
   function snapshot() {
     state.undos.push(JSON.stringify({ route: routeOf(), marks: pageMarks() }));
@@ -343,7 +359,7 @@
         d: 'M ' + (cx - 12) + ' ' + (cy - 10) + ' h 24 a 4 4 0 0 1 4 4 v 12 a 4 4 0 0 1 -4 4 h -8 l -5 6 v -6 h -11 a 4 4 0 0 1 -4 -4 v -12 a 4 4 0 0 1 4 -4 z',
         fill: '#FFFDF9', stroke: c, 'stroke-width': 1.6
       });
-      var nt = el('text', { x: cx, y: cy + 3, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: c });
+      var nt = el('text', { x: cx, y: cy + 3, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1B1915' });
       nt.textContent = String(m.id).replace('R', '');
     }
   }
