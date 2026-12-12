@@ -153,7 +153,7 @@ R3 · 批注 · 第 2 页区域（批注框）
 <a name="web-sdk"></a>
 ## Web 审阅 SDK
 
-把审阅入口带进你自己的页面。引入两个静态文件，页面出现「✎ 回流」；标注经本机 bridge 回到**当前 DSH 会话**——不需要浏览器扩展，也不依赖第三方服务。
+把审阅入口带进你自己的页面。引入两个静态文件，页面出现「回流」；标注经本机 bridge 回到**当前 DSH 会话**——不需要浏览器扩展，也不依赖第三方服务。文件端与网页端共用同一套交互：截图粘贴、无填充框选、纸色批注钉、弹簧动效都已同步。
 
 ```html
 <link rel="stylesheet" href="https://pengheliu.github.io/DshContextFlow/assets/review-sdk.css">

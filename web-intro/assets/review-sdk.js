@@ -18,7 +18,7 @@
     { route: '/features.html', title: '功能' },
     { route: '/roadmap.html', title: '路线图' }
   ];
-  var COLORS = { yellow: '#f5c518', red: '#ff6b6b', blue: '#7aa2ff', green: '#55c98a' };
+  var COLORS = { yellow: '#8A6408', red: '#A84236', blue: '#2F6491', green: '#3F6B45' };
   var TOOLS = [
     { id: 'select', label: '选择', key: 'V', icon: '<path d="M3 2l9 9-4 .6 1.8 3.4-1.7.9L6.3 12.5 3 15z"/>' },
     { id: 'highlight', label: '高亮', key: 'H', icon: '<rect x="2.5" y="9" width="9" height="3.4" rx="1" fill="currentColor"/><path d="M12 3.2l1.4 1.4-5.6 5.6-1.6.4.4-1.6z" fill="currentColor"/>' },
@@ -180,6 +180,57 @@
     state.seq = Math.max(state.seq, max) + 1;
     return 'R' + state.seq;
   }
+  var pasteEndpoint = BRIDGE_URL.replace(/\/web-feedback(?:\?.*)?$/, '/paste-image');
+  function screenshotFromFile(file) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var max = 1400, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (w > max) { h = Math.round(h * max / w); w = max; }
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', .88));
+        } catch (e) { resolve(''); }
+        try { URL.revokeObjectURL(url); } catch (e) {}
+      };
+      img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} resolve(''); };
+      img.src = url;
+    });
+  }
+  function addScreenshot(file) {
+    screenshotFromFile(file).then(function (dataUrl) {
+      if (!dataUrl) { toast('截图读取失败，请重试'); return; }
+      var m = { id: nextId(), page: routeOf(), type: 'image', tool: 'image', color: 'blue', screenshot: dataUrl, name: (file && file.name) || 'pasted-screenshot.jpg', body: '', status: 'draft' };
+      pageRec(routeOf()).marks.push(m); persist(); renderRail();
+      toast('截图已粘贴到右侧栏');
+      fetch(pasteEndpoint, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ dataUrl: dataUrl, name: m.name })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d || !d.ok) throw new Error((d && d.error) || 'save failed');
+        m.path = d.path;
+        var origin = new URL(pasteEndpoint).origin;
+        m.screenshot = origin + d.url;
+        persist(); renderRail();
+      }).catch(function () { toast('截图已保留在右栏，但未能写入本地文件'); });
+    });
+  }
+  function onPaste(e) {
+    if (!state.active) return;
+    var items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    var file = null;
+    for (var i = 0; i < items.length; i += 1) {
+      if (items[i].kind === 'file' && /^image\//.test(items[i].type)) { file = items[i].getAsFile(); break; }
+    }
+    if (!file) return;
+    e.preventDefault();
+    addScreenshot(file);
+  }
+  document.addEventListener('paste', onPaste);
+
   function snapshot() {
     state.undos.push(JSON.stringify({ route: routeOf(), marks: pageMarks() }));
     if (state.undos.length > 40) state.undos.shift();
@@ -217,6 +268,7 @@
     svgLayer.setAttribute('height', box.h);
     layer.querySelectorAll('.cfxw-textmark,.cfxw-shape,.cfxw-pin').forEach(function (n) { n.remove(); });
     pageMarks().forEach(function (m) {
+      if (m.type === 'image') return;
       if (m.type === 'text') {
         (m.rects || []).forEach(function (r) {
           var d = document.createElement('div');
@@ -258,10 +310,10 @@
     var NS = 'http://www.w3.org/2000/svg';
     function el(tag, attrs) { var e = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); g.appendChild(e); return e; }
     if (m.tool === 'rect') {
-      el('rect', { x: gm.x, y: gm.y, width: gm.w, height: gm.h, rx: 3, fill: hexA(c, .08), stroke: c, 'stroke-width': 2, 'pointer-events': 'none' });
+      el('rect', { x: gm.x, y: gm.y, width: gm.w, height: gm.h, rx: 3, fill: 'none', stroke: c, 'stroke-width': 2, 'pointer-events': 'none' });
       el('rect', { x: gm.x, y: gm.y, width: gm.w, height: gm.h, rx: 3, fill: 'none', stroke: 'transparent', 'stroke-width': 16, 'pointer-events': 'stroke' });
     } else if (m.tool === 'ellipse') {
-      el('ellipse', { cx: gm.x + gm.w / 2, cy: gm.y + gm.h / 2, rx: Math.abs(gm.w / 2), ry: Math.abs(gm.h / 2), fill: hexA(c, .08), stroke: c, 'stroke-width': 2, 'pointer-events': 'none' });
+      el('ellipse', { cx: gm.x + gm.w / 2, cy: gm.y + gm.h / 2, rx: Math.abs(gm.w / 2), ry: Math.abs(gm.h / 2), fill: 'none', stroke: c, 'stroke-width': 2, 'pointer-events': 'none' });
       el('ellipse', { cx: gm.x + gm.w / 2, cy: gm.y + gm.h / 2, rx: Math.abs(gm.w / 2), ry: Math.abs(gm.h / 2), fill: 'none', stroke: 'transparent', 'stroke-width': 16, 'pointer-events': 'stroke' });
     }
     else if (m.tool === 'arrow' || m.tool === 'line') {
@@ -289,9 +341,9 @@
       var cx = gm.x, cy = gm.y;
       el('path', {
         d: 'M ' + (cx - 12) + ' ' + (cy - 10) + ' h 24 a 4 4 0 0 1 4 4 v 12 a 4 4 0 0 1 -4 4 h -8 l -5 6 v -6 h -11 a 4 4 0 0 1 -4 -4 v -12 a 4 4 0 0 1 4 -4 z',
-        fill: c, 'fill-opacity': '.92', stroke: c, 'stroke-width': 1
+        fill: '#FFFDF9', stroke: c, 'stroke-width': 1.6
       });
-      var nt = el('text', { x: cx, y: cy + 3, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#201503' });
+      var nt = el('text', { x: cx, y: cy + 3, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: c });
       nt.textContent = String(m.id).replace('R', '');
     }
   }
@@ -612,8 +664,8 @@
     svg.setAttribute('viewBox', '0 0 ' + docSize().w + ' ' + docSize().h);
     function el(tag, attrs) { var e = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); svg.appendChild(e); return e; }
     var pv = { svg: svg, tool: tool, els: {} };
-    if (tool === 'rect') pv.els.main = el('rect', { rx: 3, fill: color, 'fill-opacity': '.08', stroke: color, 'stroke-width': 2, 'stroke-dasharray': '5 4' });
-    else if (tool === 'ellipse') pv.els.main = el('ellipse', { fill: color, 'fill-opacity': '.08', stroke: color, 'stroke-width': 2, 'stroke-dasharray': '5 4' });
+    if (tool === 'rect') pv.els.main = el('rect', { rx: 3, fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-dasharray': '5 4' });
+    else if (tool === 'ellipse') pv.els.main = el('ellipse', { fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-dasharray': '5 4' });
     else if (tool === 'line' || tool === 'arrow') {
       pv.els.main = el('line', { stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-dasharray': '5 4' });
       if (tool === 'arrow') pv.els.head = el('polygon', { fill: color });
@@ -732,19 +784,26 @@
     var total = groups.reduce(function (n, g) { return n + g.marks.length; }, 0);
     railCount.textContent = total + ' 条';
     if (!total) {
-      railList.innerHTML = '<div class="cfxw-empty">选中文字或画个图形，<br/>就能写审阅意见。<br/><span style="color:#7d8188;font-size:11px">所有页面的记录都会汇总在这里</span></div>';
+      railList.innerHTML = '<div class="cfxw-empty">选中文字或画个图形，<br/>就能写审阅意见。<br/><span style="color:#7d8188;font-size:11px">也可以直接粘贴截图（⌘/Ctrl+V）<br/>所有页面的记录都会汇总在这里</span></div>';
       return;
     }
     railList.innerHTML = groups.map(function (g) {
       var cards = g.marks.map(function (m) {
+        if (m.type === 'image') {
+          return '<div class="cfxw-card cfxw-card-shot' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">截图</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span><button class="cfxw-shot-x" type="button" data-del="' + m.id + '" title="删除截图">×</button></div>' +
+            '<img class="cfxw-shot" src="' + esc(m.screenshot || '') + '" alt="粘贴的截图" loading="lazy" />' +
+            '<textarea class="cfxw-shot-note" rows="2" placeholder="给截图写一句说明（可选）">' + esc(m.body || '') + '</textarea>' +
+            (m.path ? '<div class="cfxw-card-b muted" style="font-size:9px">已写入本地，可随消息交给 agent</div>' : '') +
+            '</div>';
+        }
         var ex = m.type === 'text' ? m.quote : (m.tool === 'note' ? '页面批注点' : '页面区域');
-        return '<div class="cfxw-card' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || '#f5c518') + '"></span></div>' +
+        return '<div class="cfxw-card' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span></div>' +
           (ex ? '<div class="cfxw-card-q">' + esc(String(ex).slice(0, 64)) + '</div>' : '') +
           (m.body ? '<div class="cfxw-card-b">' + esc(m.body) + '</div>' : '<div class="cfxw-card-b muted">（未写意见，仅标记）</div>') + '</div>';
       }).join('');
       return '<div class="cfxw-group"><div class="cfxw-group-head"><span>' + esc(g.page.title) + '</span><em>' + g.marks.length + ' 条</em></div>' + cards + '</div>';
     }).join('');
-    railList.insertAdjacentHTML('beforeend', '<div class="cfxw-hint">选择模式下拖动标注可移动 · ⌘Z 撤销</div>');
+    railList.insertAdjacentHTML('beforeend', '<div class="cfxw-hint">拖动标注可移动 · ⌘Z 撤销 · ⌘/Ctrl+V 粘贴截图</div>');
     railList.querySelectorAll('.cfxw-card').forEach(function (c) {
       c.addEventListener('click', function () {
         var id = c.dataset.id, page = c.dataset.page || routeOf();
@@ -755,10 +814,35 @@
         }
         var m = pageMarks().filter(function (x) { return x.id === id; })[0];
         if (!m) return;
+        if (m.type === 'image') { var ta = c.querySelector('.cfxw-shot-note'); if (ta) ta.focus(); return; }
         var y = m.rects && m.rects[0] ? m.rects[0].y : (m.geom ? m.geom.y : 0);
         window.scrollTo({ top: Math.max(0, y - innerHeight / 2), behavior: 'smooth' });
         railList.querySelectorAll('.cfxw-card').forEach(function (x) { x.classList.toggle('on', x === c); });
         openPop(m);
+      });
+    });
+    railList.querySelectorAll('.cfxw-shot').forEach(function (img) {
+      img.addEventListener('click', function (ev) { ev.stopPropagation(); try { window.open(img.src, '_blank'); } catch (e) {} });
+    });
+    railList.querySelectorAll('.cfxw-shot-note').forEach(function (ta) {
+      ta.addEventListener('mousedown', function (ev) { ev.stopPropagation(); });
+      ta.addEventListener('click', function (ev) { ev.stopPropagation(); });
+      ta.addEventListener('input', function () {
+        var card = ta.closest('.cfxw-card');
+        var m = pageMarks().filter(function (x) { return x.id === card.dataset.id; })[0];
+        if (m) m.body = ta.value;
+      });
+      ta.addEventListener('blur', function () { persist(); });
+    });
+    railList.querySelectorAll('.cfxw-shot-x').forEach(function (btn) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var id = btn.dataset.del;
+        snapshot();
+        var rec = pageRec(routeOf());
+        rec.marks = rec.marks.filter(function (m) { return m.id !== id; });
+        persist(); renderRail(); render();
+        toast('已删除截图 ' + id);
       });
     });
   }
@@ -815,6 +899,13 @@
       var lines = ['## ' + p.title + '（' + p.route + '）'];
       marks.forEach(function (m) {
         var line = m.id + ' · ' + typeLabel(m);
+        if (m.type === 'image') {
+          line += ' · 粘贴的截图';
+          if (m.path) line += '\n截图文件：' + m.path;
+          if (m.body) line += '\n说明：' + m.body;
+          lines.push(line);
+          return;
+        }
         if (m.type === 'text') {
           line += ' · 引用：「' + String(m.quote || '').slice(0, 60) + '」';
           if (m.selector) line += ' · ' + m.selector;
