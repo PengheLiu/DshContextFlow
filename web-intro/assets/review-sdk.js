@@ -354,12 +354,10 @@
       var tx = el('text', { x: gm.x, y: gm.y, 'font-size': 15, fill: c });
       tx.textContent = m.textValue || '文字';
     } else if (m.tool === 'note') {
-      var cx = gm.x, cy = gm.y;
-      el('path', {
-        d: 'M ' + (cx - 12) + ' ' + (cy - 10) + ' h 24 a 4 4 0 0 1 4 4 v 12 a 4 4 0 0 1 -4 4 h -8 l -5 6 v -6 h -11 a 4 4 0 0 1 -4 -4 v -12 a 4 4 0 0 1 4 -4 z',
-        fill: hexA(c, .18), stroke: '#1B1915', 'stroke-width': 1.8
-      });
-      var nt = el('text', { x: cx, y: cy + 3, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1B1915' });
+      var cx = Math.max(11, Math.min(box.w - 11, gm.x + 10));
+      var cy = Math.max(11, Math.min(box.h - 11, gm.y - 10));
+      el('circle', { cx: cx, cy: cy, r: 9.5, fill: '#FFFDF9', stroke: c, 'stroke-width': 1.8 });
+      var nt = el('text', { x: cx, y: cy + 3.4, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1B1915' });
       nt.textContent = String(m.id).replace('R', '');
     }
   }

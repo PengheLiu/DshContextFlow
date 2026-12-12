@@ -80,7 +80,7 @@ dsh plugin --profile desktop add dsh-context-flow
 
 ```sh
 # Release tarball
-dsh plugin --profile desktop add ./dsh-context-flow-0.6.3.tgz
+dsh plugin --profile desktop add ./dsh-context-flow-0.6.4.tgz
 
 # 固定 commit（无需 npm）
 dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1&path:plugin/dsh-context-flow"

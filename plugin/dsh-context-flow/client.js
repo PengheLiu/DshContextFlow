@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.3';
+    const BUILD = '0.6.4';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -899,17 +899,20 @@ window.__ModuleLoader__.load({
               shape.setAttribute('x', gm.x * box.w); shape.setAttribute('y', gm.y * box.h);
               shape.setAttribute('font-size', 14); shape.setAttribute('fill', color); shape.textContent = m.textValue || '文字标注';
             } else if (m.tool === 'note') {
-              // 页面批注框：定位点在页面上的评论气泡（点一下插入，不要求选中文本）
-              const cx = gm.x * box.w, cy = gm.y * box.h;
-              shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-              shape.setAttribute('d', 'M ' + (cx - 12) + ' ' + (cy - 10) +
-                ' h 24 a 4 4 0 0 1 4 4 v 12 a 4 4 0 0 1 -4 4 h -8 l -5 6 v -6 h -11 a 4 4 0 0 1 -4 -4 v -12 a 4 4 0 0 1 4 -4 z');
-              shape.setAttribute('fill', COLOR_RGBA[m.color] || '#FFFDF9');
-              shape.setAttribute('stroke', '#1B1915'); shape.setAttribute('stroke-width', 1.8);
+              // 页面批注：小号圆形编号标记，偏移到点击点右上，尽量不遮挡原文
+              const cx = Math.max(11, Math.min(box.w - 11, gm.x * box.w + 10));
+              const cy = Math.max(11, Math.min(box.h - 11, gm.y * box.h - 10));
+              shape = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+              shape.setAttribute('cx', cx); shape.setAttribute('cy', cy); shape.setAttribute('r', 9.5);
+              shape.setAttribute('fill', '#FFFDF9');
+              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.8);
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-              t.setAttribute('x', cx); t.setAttribute('y', cy + 3);
-              t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '11.5');
+              t.setAttribute('x', cx); t.setAttribute('y', cy + 3.4);
+              t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '10');
               t.setAttribute('font-weight', '700'); t.setAttribute('fill', '#1B1915'); t.textContent = m.id.slice(1);
+              const tip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+              tip.textContent = m.body || '批注（点击查看）';
+              g.appendChild(tip);
               g.appendChild(t);
             }
             if (shape) { shape.style.cursor = 'move'; g.appendChild(shape); }
