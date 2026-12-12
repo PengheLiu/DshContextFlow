@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<meta name="cfx-version" content="2026-12-09.1"/>
+<meta name="cfx-version" content="2026-12-12.1"/>
 <title>回流 Context Flow · 指着改，不用描述着改</title>
-<meta name="description" content="在报告、PDF、Word、PPT、Excel 和网页上原位批注；一次发送，所有意见带着位置和版本回到当前对话。DSH 插件，v0.4.10，本地优先。"/>
+<meta name="description" content="在报告、PDF、Word、PPT、Excel 和网页上原位批注；一次发送，所有意见带着位置和版本回到当前对话。DSH 插件，v0.5.0，本地优先。"/>
 <meta property="og:title" content="回流 Context Flow · 指着改，不用描述着改"/>
 <meta property="og:description" content="把审阅动作变成 agent 可执行的上下文。"/>
 <meta property="og:type" content="website"/>
@@ -27,7 +27,7 @@
   </nav>
   <div class="nav-actions">
     <a class="nav-gh" href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub ↗</a>
-    <span class="ver">v0.4.10</span>
+    <span class="ver">v0.5.0</span>
     <a class="btn btn-sm btn-primary" href="#install">安装</a>
   </div>
 </div></header>
@@ -141,9 +141,38 @@
   </div>
 </section>
 
+<section id="design">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">06 / 设计</div><h2 class="sec-title">纸、墨、朱砂，和一点弹簧。</h2><p class="sec-note">不是模板拼出来的。<br>每个值都有出处。</p></div>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-kicker"><span>PROOFROOM / SPECIMEN 01</span><b>纸面审阅</b></div>
+        <div class="swatches">
+          <div class="swatch"><i style="background:#F6F1E6"></i><b>#F6F1E6</b>纸</div>
+          <div class="swatch"><i style="background:#1B1915"></i><b>#1B1915</b>墨</div>
+          <div class="swatch"><i style="background:#C1442E"></i><b>#C1442E</b>朱砂</div>
+          <div class="swatch"><i style="background:#FFE27A"></i><b>#FFE27A</b>标注黄</div>
+        </div>
+        <div class="type-row"><div class="aa">Aa<sup>01</sup></div><p><b>宋体标题 · IBM Plex 正文 · Plex Mono 数据</b>中英混排，数字等宽，图注 10.5px 大写</p></div>
+        <div class="spec-rules"><span><b>GRID</b> 12 栏 / 24 gutter</span><span><b>RADIUS</b> 0–3px</span><span><b>SHADOW</b> 只有纸会浮起</span><span><b>ACCENT</b> 一屏 ≤ 8 处</span></div>
+      </div>
+      <div class="motion-card">
+        <div class="spec-kicker"><span>MOTION / PHYSICAL</span><b>SPRING 520 / 17</b></div>
+        <h3>不是线性动画，是物理呼吸。</h3>
+        <p>按下会陷、松开会回弹；弹出会越过 2% 再落定。所有过渡都在 120–620ms 内，弹簧参数 520 / 17。</p>
+        <div class="demo-list">
+          <div class="demo"><div class="demo-label">01 / 工具按压</div><div class="demo-stage" data-toolset><button class="demo-tool on">选择</button><button class="demo-tool">高亮</button><button class="demo-tool">批注</button></div><span></span></div>
+          <div class="demo"><div class="demo-label">02 / 批注弹出</div><div class="demo-stage"><button class="demo-tool" data-note>生成批注</button><div class="demo-note" id="demoNote"><small>R1 · 高亮 · 第 3 页</small>单位应为万元；与第 6 页合计不一致。</div></div><span></span></div>
+          <div class="demo"><div class="demo-label">03 / 发送回流</div><div class="demo-stage"><button class="demo-send" data-send>发送 3 条</button><span class="demo-chip">已回到对话</span></div><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="limits">
   <div class="wrap">
-    <div class="sec-head"><div class="sec-num">06 / 边界</div><h2 class="sec-title">它能做什么，做不到什么。</h2><p class="sec-note">清楚边界，<br>比夸大能力更有用。</p></div>
+    <div class="sec-head"><div class="sec-num">07 / 边界</div><h2 class="sec-title">它能做什么，做不到什么。</h2><p class="sec-note">清楚边界，<br>比夸大能力更有用。</p></div>
     <div class="limits">
       <div class="limit"><h3>已可用</h3><ul><li>七类文件 + 网页 SDK；12 工具 / 4 色</li><li>PDF / Office 逐 token 文字层</li><li>版本绑定 + 历史只读；空标注自动取消</li><li>50%–250% 缩放；发送后自动回对话</li><li>标注数据默认只在本地 localStorage</li></ul></div>
       <div class="limit no"><h3>已知边界</h3><ul><li>.doc / .ppt / .xls 老格式不支持</li><li>扫描件 PDF 只能区域标注</li><li>Excel 到页 / 区域级，不细到单元格</li><li>HTML 为打印分页态；PDF / Office 历史不存画面快照</li><li>需要 DSH Desktop / Web；0.x 交互可能调整</li></ul></div>
@@ -154,7 +183,7 @@
 <section id="install">
   <div class="wrap install">
     <div>
-      <div class="sec-num" style="border:0;padding:0;margin-bottom:16px">07 / 安装</div>
+      <div class="sec-num" style="border:0;padding:0;margin-bottom:16px">08 / 安装</div>
       <h2>三步装好，先标一版。</h2>
       <p>无需账号、无需上传、无浏览器扩展。打开文件预览 → 点「回流」→ 划词 / 圈选 / 批注 → 发送。</p>
       <div class="install-links"><a href="https://www.npmjs.com/package/dsh-context-flow" target="_blank" rel="noreferrer">npm ↗</a><a href="https://pengheliu.github.io/DshContextFlow/index.json" target="_blank" rel="noreferrer">插件市场索引 ↗</a><a href="https://github.com/PengheLiu/DshContextFlow/releases" target="_blank" rel="noreferrer">Release ↗</a><a href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub ↗</a></div>
@@ -167,7 +196,7 @@
 </section>
 
 <section class="final"><div class="wrap">
-  <span class="folio">08 / 08</span>
+  <span class="folio">09 / 09</span>
   <h2>下一次交付，别再打字描述位置。</h2>
   <p>报告、官网、PPT——把反复检查变成 agent 可执行的上下文。</p>
   <div class="final-actions"><a class="btn btn-primary" href="#install">安装回流</a><button class="btn btn-ghost" type="button" data-demo>在这页上标一版</button><a class="btn btn-ghost" href="features.html">看机制</a></div>
@@ -180,7 +209,7 @@
     <div><h4>产品</h4><a href="/">概览</a><a href="features.html">机制</a><a href="roadmap.html">路线图</a><a href="#install">安装</a></div>
     <div><h4>资源</h4><a href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.npmjs.com/package/dsh-context-flow" target="_blank" rel="noreferrer">npm</a><a href="https://github.com/PengheLiu/DshContextFlow#readme" target="_blank" rel="noreferrer">README</a><a href="https://github.com/PengheLiu/DshContextFlow/blob/main/SECURITY.md" target="_blank" rel="noreferrer">安全</a></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 回流 Context Flow · v0.4.10 · MIT · 本地优先</span><span>第 01 版 · 手写 HTML / CSS 排版</span></div>
+  <div class="foot-bottom"><span>© 2026 回流 Context Flow · v0.5.0 · MIT · 本地优先</span><span>第 01 版 · 手写 HTML / CSS 排版</span></div>
 </div></footer>
 
 <script>
@@ -191,6 +220,17 @@
   document.querySelectorAll('[data-copy]').forEach(function(btn){ btn.addEventListener('click', function(){ var t=btn.getAttribute('data-copy'); var done=function(){ var o=btn.textContent; btn.textContent='已复制'; setTimeout(function(){btn.textContent=o;},1400); }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,done); else done(); }); });
   function launch(){ var n=0; (function p(){ if(window.__CFX_WEB__&&window.__CFX_WEB__.activate){ window.__CFX_WEB__.activate(); return; } if(++n>30) return; setTimeout(p,150); })(); }
   document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',launch); });
+  // physical interaction studies
+  document.querySelectorAll('[data-toolset]').forEach(function(set){
+    set.querySelectorAll('.demo-tool').forEach(function(btn){
+      btn.addEventListener('click', function(){ set.querySelectorAll('.demo-tool').forEach(function(b){ b.classList.remove('on'); }); btn.classList.add('on'); });
+    });
+  });
+  var noteBtn = document.querySelector('[data-note]'), note = document.getElementById('demoNote');
+  if(noteBtn && note){ noteBtn.addEventListener('click', function(){ note.classList.remove('show'); void note.offsetWidth; note.classList.add('show'); }); }
+  var sendBtn = document.querySelector('[data-send]');
+  if(sendBtn){ sendBtn.addEventListener('click', function(){ var chip=sendBtn.parentElement.querySelector('.demo-chip'); chip.classList.remove('show'); void chip.offsetWidth; chip.classList.add('show'); }); }
+
 })();
 </script>
 <script src="assets/review-sdk.js"></script>

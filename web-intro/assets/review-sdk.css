@@ -162,3 +162,13 @@ html.cfxw-text-mode{cursor:text}
 #cfx-web-root .cfxw-hcard-b{color:#211D18}
 #cfx-web-root .cfxw-h-list{border-left:1px solid #E3DACA;background:#F7F4EC}
 #cfx-web-root .cfxw-pin{color:#FFFDF9;box-shadow:0 3px 10px rgba(27,25,21,.25)}
+/* physical spring motion */
+#cfx-web-root{--cfxw-spring:cubic-bezier(.34,1.56,.64,1)}
+#cfx-web-root .cfxw-entry,#cfx-web-root .cfxw-tool,#cfx-web-root .cfxw-undo,#cfx-web-root .cfxw-color,#cfx-web-root .cfxw-pbtn,#cfx-web-root .cfxw-send,#cfx-web-root .cfxw-done,#cfx-web-root .cfxw-card,#cfx-web-root .cfxw-history-btn{transition:background .16s ease,color .16s ease,border-color .16s ease,transform .34s var(--cfxw-spring)}
+#cfx-web-root .cfxw-entry:hover{transform:translateY(-1px)}
+#cfx-web-root .cfxw-entry:active,#cfx-web-root .cfxw-tool:active,#cfx-web-root .cfxw-pbtn:active,#cfx-web-root .cfxw-history-btn:active{transform:scale(.92)}
+#cfx-web-root .cfxw-send:active,#cfx-web-root .cfxw-done:active{transform:scale(.97) translateY(1px)}
+#cfx-web-root .cfxw-card:hover{transform:translateX(2px)}
+#cfx-web-root .cfxw-tool.on{animation:cfxwToolIn .32s var(--cfxw-spring)}
+@keyframes cfxwToolIn{0%{transform:scale(.86)}62%{transform:scale(1.05)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#cfx-web-root .cfxw-entry,#cfx-web-root .cfxw-tool,#cfx-web-root .cfxw-undo,#cfx-web-root .cfxw-color,#cfx-web-root .cfxw-pbtn,#cfx-web-root .cfxw-send,#cfx-web-root .cfxw-done,#cfx-web-root .cfxw-card,#cfx-web-root .cfxw-history-btn{transition:none}#cfx-web-root .cfxw-tool.on{animation:none}}

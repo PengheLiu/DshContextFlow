@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.4.10';
+    const BUILD = '0.5.0';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -1827,6 +1827,25 @@ window.__ModuleLoader__.load({
 .cfx-docwrap::-webkit-scrollbar-thumb,.cfx-rail-list::-webkit-scrollbar-thumb{background:var(--cfx-line-3);border:3px solid transparent;background-clip:padding-box;border-radius:8px}
 .cfx-tool:focus-visible,.cfx-icobtn:focus-visible,.cfx-color:focus-visible,.cfx-hbtn:focus-visible,.cfx-close:focus-visible,.cfx-send:focus-visible,.cfx-done:focus-visible,.cfx-pbtn:focus-visible,.cfx-zoom-label:focus-visible,.cfx-rail-back:focus-visible,.cfx-retry:focus-visible,.cfx-readonly-exit:focus-visible{outline:2px solid var(--cfx-ink);outline-offset:2px}
 
+
+
+/* ---- physical spring motion (motion recipe 520/17) ---- */
+.cfx-root{color-scheme:light;--cfx-spring:cubic-bezier(.34,1.56,.64,1)}
+.cfx-tool,.cfx-icobtn,.cfx-hbtn,.cfx-close,.cfx-send,.cfx-done,.cfx-pbtn,.cfx-color,.cfx-card,.cfx-rail-back{transition:background .16s ease,color .16s ease,border-color .16s ease,transform .34s var(--cfx-spring),box-shadow .24s ease}
+.cfx-tool:active,.cfx-icobtn:active,.cfx-color:active{transform:scale(.86)}
+.cfx-send:active,.cfx-done:active,.cfx-hbtn:active,.cfx-rail-back:active{transform:scale(.97) translateY(1px)}
+.cfx-tool.on{animation:cfxToolIn .34s var(--cfx-spring)}
+.cfx-card{transition:background .16s ease,border-color .16s ease,transform .34s var(--cfx-spring),box-shadow .2s ease}
+.cfx-card:hover{transform:translateX(2px)}
+.cfx-pop.show{animation:cfxPopIn .3s var(--cfx-spring)}
+.cfx-selpop.show{animation:cfxPopIn .24s var(--cfx-spring)}
+.cfx-toast.show{animation:cfxToastIn .36s var(--cfx-spring)}
+.cfx-badge{animation:cfxBadgeIn .32s var(--cfx-spring)}
+@keyframes cfxToolIn{0%{transform:scale(.86)}62%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes cfxPopIn{0%{opacity:0;transform:translateY(6px) scale(.96)}70%{opacity:1;transform:translateY(-1px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes cfxToastIn{0%{opacity:0;transform:translateX(-50%) translateY(10px)}70%{opacity:1;transform:translateX(-50%) translateY(-1px)}100%{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes cfxBadgeIn{0%{transform:scale(.4)}68%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.cfx-tool,.cfx-icobtn,.cfx-hbtn,.cfx-close,.cfx-send,.cfx-done,.cfx-pbtn,.cfx-color,.cfx-card,.cfx-rail-back{transition:none}.cfx-tool.on,.cfx-pop.show,.cfx-selpop.show,.cfx-toast.show,.cfx-badge{animation:none}}
 `;
     function TEMPLATE(L2, name) {
       return '<style>' + CSS + '</style>' +
