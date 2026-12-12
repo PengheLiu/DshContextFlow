@@ -80,7 +80,7 @@ dsh plugin --profile desktop add dsh-context-flow
 
 ```sh
 # Release tarball
-dsh plugin --profile desktop add ./dsh-context-flow-0.5.0.tgz
+dsh plugin --profile desktop add ./dsh-context-flow-0.5.1.tgz
 
 # 固定 commit（无需 npm）
 dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1&path:plugin/dsh-context-flow"
@@ -195,6 +195,7 @@ flowchart LR
 | 文档 | 内容 |
 |---|---|
 | [产品官网](https://pengheliu.github.io/DshContextFlow/) | 真实界面、安装、路线图；官网本身即 Web 审阅演示页 |
+| [设计语言](https://pengheliu.github.io/DshContextFlow/design.html) | Proofroom 设计规范：纸 / 墨 / 朱砂、字体、网格、520/17 弹簧动效与可复制 prompt |
 | [docs/review-plugin-design.md](docs/review-plugin-design.md) | 设计演进、版本模型、交互决策 |
 | [docs/artifact-regression.md](docs/artifact-regression.md) | 七类交付物回归矩阵：渲染、标注、版本、消息 |
 | [docs/publish-market.md](docs/publish-market.md) | npm / 插件市场发布与更新流程 |

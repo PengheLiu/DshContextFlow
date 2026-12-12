@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.5.0';
+    const BUILD = '0.5.1';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -1876,9 +1876,17 @@ window.__ModuleLoader__.load({
         title: '回流：在交付物上批注，意见回到当前对话',
         style: {
           display: 'inline-flex', alignItems: 'center', gap: '5px', padding: '4px 9px',
-          borderRadius: '7px', background: 'rgba(122,162,255,.14)', color: '#7aa2ff',
-          border: '1px solid rgba(122,162,255,.35)', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer',
+          borderRadius: '3px', background: '#FFFDF9', color: '#4A4338',
+          border: '1px solid #C9BCA6', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer',
+          transition: 'transform .34s cubic-bezier(.34,1.56,.64,1), background .18s ease',
         },
+        onMouseMove: (e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          const dx = Math.max(-3, Math.min(3, (e.clientX - (r.left + r.width / 2)) * .18));
+          const dy = Math.max(-2, Math.min(2, (e.clientY - (r.top + r.height / 2)) * .18));
+          e.currentTarget.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        },
+        onMouseLeave: (e) => { e.currentTarget.style.transform = ''; },
         onClick: (e) => { e.preventDefault(); e.stopPropagation(); if (props.sessionId) store.open(props.sessionId, path); },
       }, '✎ 回流');
     }

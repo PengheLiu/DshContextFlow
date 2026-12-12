@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="cfx-version" content="2026-12-12.1"/>
 <title>回流 Context Flow · 指着改，不用描述着改</title>
-<meta name="description" content="在报告、PDF、Word、PPT、Excel 和网页上原位批注；一次发送，所有意见带着位置和版本回到当前对话。DSH 插件，v0.5.0，本地优先。"/>
+<meta name="description" content="在报告、PDF、Word、PPT、Excel 和网页上原位批注；一次发送，所有意见带着位置和版本回到当前对话。DSH 插件，v0.5.1，本地优先。"/>
 <meta property="og:title" content="回流 Context Flow · 指着改，不用描述着改"/>
 <meta property="og:description" content="把审阅动作变成 agent 可执行的上下文。"/>
 <meta property="og:type" content="website"/>
@@ -23,11 +23,11 @@
 <header class="nav"><div class="wrap nav-in">
   <a class="logo" href="/"><span class="logo-mark">回</span>回流<small>CONTEXT FLOW</small></a>
   <nav class="nav-links">
-    <a href="features.html">机制</a><a href="#formats">格式</a><a href="#design">设计</a><a href="#scenes">场景</a><a href="roadmap.html">路线图</a>
+    <a href="features.html">机制</a><a href="#formats">格式</a><a href="design.html">设计</a><a href="#scenes">场景</a><a href="roadmap.html">路线图</a>
   </nav>
   <div class="nav-actions">
     <a class="nav-gh" href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub ↗</a>
-    <span class="ver">v0.5.0</span>
+    <span class="ver">v0.5.1</span>
     <a class="btn btn-sm btn-primary" href="#install">安装</a>
   </div>
 </div></header>
@@ -155,6 +155,9 @@
         </div>
         <div class="type-row"><div class="aa">Aa<sup>01</sup></div><p><b>宋体标题 · IBM Plex 正文 · Plex Mono 数据</b>中英混排，数字等宽，图注 10.5px 大写</p></div>
         <div class="spec-rules"><span><b>GRID</b> 12 栏 / 24 gutter</span><span><b>RADIUS</b> 0–3px</span><span><b>SHADOW</b> 只有纸会浮起</span><span><b>ACCENT</b> 一屏 ≤ 8 处</span></div>
+        <div class="prompt-box"><div class="prompt-head"><span>复制指令 / PROMPT</span><button type="button" data-copy="Proofroom 设计语言：纸底 #F6F1E6，墨 #1B1915，唯一强调朱砂 #C1442E，标注黄 #FFE27A；中文标题 Noto Serif SC，正文 IBM Plex Sans，数据 IBM Plex Mono；12 栏网格 / 24 gutter，圆角 0–3px，只有纸张可以浮起，一屏朱砂不超过 8 处；动效使用 520/17 弹簧，先陷后回弹，弹出过冲 2%，时长 120–620ms；禁止渐变、毛玻璃、光晕。">复制</button></div><code>纸 #F6F1E6 / 墨 #1B1915 / 朱砂 #C1442E / 黄 #FFE27A
+宋体标题 + Plex 正文 + Plex Mono 数据 · 12 栏 · 0–3px
+动效：弹簧 520 / 17 · 先陷后回弹 · 过冲 2%</code></div>
       </div>
       <div class="motion-card">
         <div class="spec-kicker"><span>MOTION / PHYSICAL</span><b>SPRING 520 / 17</b></div>
@@ -206,10 +209,10 @@
 <footer><div class="wrap">
   <div class="foot">
     <div class="foot-brand"><a class="logo" href="/"><span class="logo-mark">回</span>回流<small>CONTEXT FLOW</small></a><p>指着改，不用描述着改。为需要反复检查 agent 交付物的人设计。</p></div>
-    <div><h4>产品</h4><a href="/">概览</a><a href="features.html">机制</a><a href="#design">设计语言</a><a href="roadmap.html">路线图</a><a href="#install">安装</a></div>
+    <div><h4>产品</h4><a href="/">概览</a><a href="features.html">机制</a><a href="design.html">设计语言</a><a href="roadmap.html">路线图</a><a href="#install">安装</a></div>
     <div><h4>资源</h4><a href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.npmjs.com/package/dsh-context-flow" target="_blank" rel="noreferrer">npm</a><a href="https://github.com/PengheLiu/DshContextFlow#readme" target="_blank" rel="noreferrer">README</a><a href="https://github.com/PengheLiu/DshContextFlow/blob/main/SECURITY.md" target="_blank" rel="noreferrer">安全</a></div>
   </div>
-  <div class="foot-bottom"><span>© 2026 回流 Context Flow · v0.5.0 · MIT · 本地优先</span><span>第 01 版 · 手写 HTML / CSS 排版</span></div>
+  <div class="foot-bottom"><span>© 2026 回流 Context Flow · v0.5.1 · MIT · 本地优先</span><span>第 01 版 · 手写 HTML / CSS 排版</span></div>
 </div></footer>
 
 <script>
@@ -220,6 +223,17 @@
   document.querySelectorAll('[data-copy]').forEach(function(btn){ btn.addEventListener('click', function(){ var t=btn.getAttribute('data-copy'); var done=function(){ var o=btn.textContent; btn.textContent='已复制'; setTimeout(function(){btn.textContent=o;},1400); }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,done); else done(); }); });
   function launch(){ var n=0; (function p(){ if(window.__CFX_WEB__&&window.__CFX_WEB__.activate){ window.__CFX_WEB__.activate(); return; } if(++n>30) return; setTimeout(p,150); })(); }
   document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',launch); });
+
+  // magnetic CTA + paper tilt (physical interaction)
+  if(!reduce && window.matchMedia && window.matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.hero-actions .btn-primary,.final-actions .btn-primary').forEach(function(btn){
+      btn.addEventListener('pointermove', function(e){ var r=btn.getBoundingClientRect(); var dx=(e.clientX-(r.left+r.width/2))*.12, dy=(e.clientY-(r.top+r.height/2))*.12; btn.style.transform='translate('+dx+'px,'+dy+'px)'; });
+      btn.addEventListener('pointerleave', function(){ btn.style.transform=''; });
+    });
+    var fig=document.querySelector('.hero-figure'), paper=document.querySelector('.proof-paper'), hero=document.querySelector('.hero');
+    if(fig&&paper&&hero){ hero.addEventListener('pointermove', function(e){ var r=fig.getBoundingClientRect(); var x=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/r.width)); var y=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/r.height)); paper.style.transform='rotate(-1.2deg) rotateY('+(x*2.2)+'deg) rotateX('+(-y*1.6)+'deg)'; }); hero.addEventListener('pointerleave', function(){ paper.style.transform=''; }); }
+  }
+
   // physical interaction studies
   document.querySelectorAll('[data-toolset]').forEach(function(set){
     set.querySelectorAll('.demo-tool').forEach(function(btn){
