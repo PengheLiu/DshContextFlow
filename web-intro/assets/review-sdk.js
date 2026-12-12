@@ -357,7 +357,7 @@
       var cx = gm.x, cy = gm.y;
       el('path', {
         d: 'M ' + (cx - 12) + ' ' + (cy - 10) + ' h 24 a 4 4 0 0 1 4 4 v 12 a 4 4 0 0 1 -4 4 h -8 l -5 6 v -6 h -11 a 4 4 0 0 1 -4 -4 v -12 a 4 4 0 0 1 4 -4 z',
-        fill: '#FFFDF9', stroke: c, 'stroke-width': 1.6
+        fill: hexA(c, .18), stroke: '#1B1915', 'stroke-width': 1.8
       });
       var nt = el('text', { x: cx, y: cy + 3, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1B1915' });
       nt.textContent = String(m.id).replace('R', '');

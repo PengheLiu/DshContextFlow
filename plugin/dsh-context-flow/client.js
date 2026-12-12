@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.2';
+    const BUILD = '0.6.3';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -904,11 +904,11 @@ window.__ModuleLoader__.load({
               shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
               shape.setAttribute('d', 'M ' + (cx - 12) + ' ' + (cy - 10) +
                 ' h 24 a 4 4 0 0 1 4 4 v 12 a 4 4 0 0 1 -4 4 h -8 l -5 6 v -6 h -11 a 4 4 0 0 1 -4 -4 v -12 a 4 4 0 0 1 4 -4 z');
-              shape.setAttribute('fill', '#FFFDF9');
-              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.6);
+              shape.setAttribute('fill', COLOR_RGBA[m.color] || '#FFFDF9');
+              shape.setAttribute('stroke', '#1B1915'); shape.setAttribute('stroke-width', 1.8);
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
               t.setAttribute('x', cx); t.setAttribute('y', cy + 3);
-              t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '11');
+              t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '11.5');
               t.setAttribute('font-weight', '700'); t.setAttribute('fill', '#1B1915'); t.textContent = m.id.slice(1);
               g.appendChild(t);
             }
@@ -1782,7 +1782,7 @@ window.__ModuleLoader__.load({
 .cfx-icobtn{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#a9adb6;background:none;border:none;cursor:pointer;position:relative}
 .cfx-tool:hover,.cfx-icobtn:hover{background:#353536;color:#fff}
 .cfx-tool.on{background:#7aa2ff;color:#0d1220}
-.cfx-tool svg{width:16px;height:16px}
+.cfx-tool svg{width:16px;height:16px;display:block;opacity:1}
 .cfx-tool i{position:absolute;right:2px;bottom:0;font-size:9px;font-style:normal;color:#b6bac2}
 .cfx-tool.on i{color:rgba(13,18,32,.6)}
 .cfx-sep{width:1px;height:18px;background:rgba(255,255,255,.14);margin:0 4px}
