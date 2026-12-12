@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.0';
+    const BUILD = '0.6.1';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -839,13 +839,13 @@ window.__ModuleLoader__.load({
               shape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
               shape.setAttribute('x', gm.x * box.w); shape.setAttribute('y', gm.y * box.h);
               shape.setAttribute('width', gm.w * box.w); shape.setAttribute('height', gm.h * box.h);
-              shape.setAttribute('rx', 3); shape.setAttribute('fill', color); shape.setAttribute('fill-opacity', '.08');
+              shape.setAttribute('rx', 3); shape.setAttribute('fill', 'none');
               shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 2);
             } else if (m.tool === 'ellipse') {
               shape = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
               shape.setAttribute('cx', (gm.x + gm.w / 2) * box.w); shape.setAttribute('cy', (gm.y + gm.h / 2) * box.h);
               shape.setAttribute('rx', (gm.w / 2) * box.w); shape.setAttribute('ry', (gm.h / 2) * box.h);
-              shape.setAttribute('fill', color); shape.setAttribute('fill-opacity', '.08');
+              shape.setAttribute('fill', 'none');
               shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 2);
             } else if (m.tool === 'arrow' || m.tool === 'line') {
               const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
@@ -883,12 +883,12 @@ window.__ModuleLoader__.load({
               shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
               shape.setAttribute('d', 'M ' + (cx - 12) + ' ' + (cy - 10) +
                 ' h 24 a 4 4 0 0 1 4 4 v 12 a 4 4 0 0 1 -4 4 h -8 l -5 6 v -6 h -11 a 4 4 0 0 1 -4 -4 v -12 a 4 4 0 0 1 4 -4 z');
-              shape.setAttribute('fill', color); shape.setAttribute('fill-opacity', '.92');
-              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1);
+              shape.setAttribute('fill', '#FFFDF9');
+              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.6);
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
               t.setAttribute('x', cx); t.setAttribute('y', cy + 3);
               t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '10');
-              t.setAttribute('font-weight', '700'); t.setAttribute('fill', '#201503'); t.textContent = m.id.slice(1);
+              t.setAttribute('font-weight', '700'); t.setAttribute('fill', color); t.textContent = m.id.slice(1);
               g.appendChild(t);
             }
             if (shape) { shape.style.cursor = 'move'; g.appendChild(shape); }
@@ -1720,7 +1720,7 @@ window.__ModuleLoader__.load({
 .cfx-shape{position:absolute;left:0;top:0;pointer-events:none}
 .cfx-shape *{pointer-events:auto}
 .cfx-shape g{cursor:move}
-.cfx-dragpreview{position:absolute;border:2px dashed #7aa2ff;background:rgba(122,162,255,.08);border-radius:4px;pointer-events:none;z-index:3}
+.cfx-dragpreview{position:absolute;border:2px dashed var(--cfx-ink-3);background:transparent;border-radius:2px;pointer-events:none;z-index:3}
 .cfx-preview{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
 .cfx-field-label{font-size:10px;color:#7d8188;margin-bottom:2px}
 .cfx-rail{width:320px;flex:none;border-left:1px solid rgba(255,255,255,.08);background:#1b1b1c;display:flex;flex-direction:column;min-height:0}
@@ -1859,7 +1859,7 @@ window.__ModuleLoader__.load({
 .cfx-mark{border-radius:1px}
 .cfx-badge{border-radius:2px;color:var(--cfx-paper-2);font-family:var(--cfx-font-mono);font-size:9px;box-shadow:0 0 0 1px var(--cfx-paper-2)}
 .cfx-shape,.cfx-preview{overflow:visible;filter:drop-shadow(0 0 .6px rgba(255,253,249,.95)) drop-shadow(0 0 1.2px rgba(255,253,249,.55))}
-.cfx-dragpreview{border:1.5px dashed var(--cfx-ink-3);background:rgba(33,29,24,.045);border-radius:2px}
+.cfx-dragpreview{border:1.5px dashed var(--cfx-ink-3);background:transparent;border-radius:2px}
 .cfx-rail{background:var(--cfx-rail);border-left:1px solid var(--cfx-line)}
 .cfx-rail-head{border-bottom:1px solid var(--cfx-line)}
 .cfx-rail-head b{color:var(--cfx-ink);font-weight:600}
@@ -1900,9 +1900,9 @@ window.__ModuleLoader__.load({
 .cfx-tool{color:var(--cfx-ink-3);border-radius:5px;width:32px;height:32px}
 .cfx-icobtn{color:var(--cfx-ink-3);border-radius:5px}
 .cfx-tool:hover,.cfx-icobtn:hover{background:var(--cfx-sand);color:var(--cfx-ink)}
-.cfx-tool.on{background:var(--cfx-ink);color:#FAF7F1}
-.cfx-tool.on svg{color:#FAF7F1}
-.cfx-tool.on i{color:rgba(250,247,241,.62)}
+.cfx-tool.on{background:var(--cfx-sand-2);color:var(--cfx-ink);box-shadow:inset 0 0 0 1px var(--cfx-line-3)}
+.cfx-tool.on svg{color:var(--cfx-ink)}
+.cfx-tool.on i{color:var(--cfx-ink-3)}
 .cfx-tool i{color:var(--cfx-ink-3);font-family:var(--cfx-font-mono);font-size:8px;right:3px;bottom:1px;opacity:0;transition:opacity .12s}
 .cfx-tool:hover i,.cfx-tool:focus-visible i{opacity:1}
 .cfx-sep{background:var(--cfx-line)}
