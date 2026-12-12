@@ -198,6 +198,7 @@ flowchart LR
 | [设计语言](https://pengheliu.github.io/DshContextFlow/design.html) | Proofroom 设计规范：纸 / 墨 / 朱砂、字体、网格、520/17 弹簧动效与可复制 prompt |
 | [docs/review-plugin-design.md](docs/review-plugin-design.md) | 设计演进、版本模型、交互决策 |
 | [docs/artifact-regression.md](docs/artifact-regression.md) | 七类交付物回归矩阵：渲染、标注、版本、消息 |
+| [docs/artifact-regression-v3.md](docs/artifact-regression-v3.md) | V3 全格式 UI 回归：选区、边框、批注钉、截图粘贴、Web SDK 子路径 |
 | [docs/publish-market.md](docs/publish-market.md) | npm / 插件市场发布与更新流程 |
 | [plugin/dsh-context-flow/README.md](plugin/dsh-context-flow/README.md) | npm 包说明与运行要求 |
 | [SECURITY.md](SECURITY.md) | 安全问题私下报告 |

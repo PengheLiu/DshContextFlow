@@ -13,10 +13,16 @@
     return (m && m.getAttribute('content')) || 'dev';
   })();
 
+  var BASE_PATH = (function () {
+    var p = location.pathname || '/';
+    if (/\/index\.html$/.test(p)) p = p.replace(/\/index\.html$/, '/');
+    else if (!/\/$/.test(p)) p = p.replace(/[^/]*$/, '');
+    return p || '/';
+  })();
   var PAGES = [
-    { route: '/', title: '首页' },
-    { route: '/features.html', title: '功能' },
-    { route: '/roadmap.html', title: '路线图' }
+    { route: BASE_PATH, title: '首页' },
+    { route: BASE_PATH + 'features.html', title: '功能' },
+    { route: BASE_PATH + 'roadmap.html', title: '路线图' }
   ];
   var COLORS = { yellow: '#C9A227', red: '#C66A5C', blue: '#6F91BA', green: '#7E9F83' };
   var TOOLS = [
@@ -39,8 +45,8 @@
   var BRIDGE_URL = (window.CFX_BRIDGE_URL || 'http://127.0.0.1:50107/dsh-context-flow/web-feedback');
 
   function routeOf() {
-    var p = location.pathname;
-    if (p === '' || p === '/index.html') return '/';
+    var p = location.pathname || '/';
+    if (p === BASE_PATH + 'index.html' || p === BASE_PATH || p === '') return BASE_PATH;
     return p;
   }
   function esc(s) {
