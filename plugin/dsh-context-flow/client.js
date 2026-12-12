@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.5.1';
+    const BUILD = '0.6.0';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -247,6 +247,7 @@ window.__ModuleLoader__.load({
     /* ================= 工作台（命令式挂载，React 只负责生命周期） ================= */
     function mountWorkspace(root, opts) {
       const { sessionId, path, readFile, loadBytes, sendText, getDraft } = opts;
+      const pendingShots = new Set();
       const state = {
         text: '', docHtml: '', marks: [], nextId: 1, tool: 'select', color: 'yellow',
         popover: null, selection: null, undos: [], loading: true, error: '',
@@ -699,6 +700,67 @@ window.__ModuleLoader__.load({
           body: '', suggestion: '', severity: 'must', status: 'draft',
         }, partial);
         state.marks.push(mark); save(); return mark;
+      }
+
+      /* ---- 截图粘贴 ---- */
+      function screenshotFromFile(file) {
+        return new Promise((resolve) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const max = 1400;
+              let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+              if (w > max) { h = Math.round(h * max / w); w = max; }
+              const c = document.createElement('canvas'); c.width = w; c.height = h;
+              const g = c.getContext('2d');
+              g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
+              resolve(c.toDataURL('image/jpeg', .88));
+            } catch { resolve(''); }
+            try { URL.revokeObjectURL(url); } catch { /* ignore */ }
+          };
+          img.onerror = () => { try { URL.revokeObjectURL(url); } catch { /* ignore */ } resolve(''); };
+          img.src = url;
+        });
+      }
+      async function persistScreenshot(mark) {
+        try {
+          const res = await fetch('/dsh-context-flow/paste-image', {
+            method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ dataUrl: mark.screenshot, name: mark.name || 'screenshot.jpg' }),
+          });
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error((data && data.error) || 'save failed');
+          mark.path = data.path;
+          mark.screenshot = data.url;
+          save(); renderRail();
+        } catch (err) {
+          toast('截图已保留在右栏，但未能写入本地文件');
+        }
+      }
+      async function addScreenshot(file) {
+        const dataUrl = await screenshotFromFile(file);
+        if (!dataUrl) { toast('截图读取失败，请重试'); return; }
+        const mark = addMark({
+          type: 'image', tool: 'image', color: 'blue', screenshot: dataUrl,
+          name: (file && file.name) || 'pasted-screenshot.jpg', body: '',
+        });
+        save(); renderRail(); syncUi();
+        toast('截图已粘贴到右侧栏');
+        const p = persistScreenshot(mark);
+        pendingShots.add(p); p.finally(() => pendingShots.delete(p));
+      }
+      function onPaste(e) {
+        if (!root.isConnected) return;
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        let file = null;
+        for (const item of items) {
+          if (item.kind === 'file' && /^image\//.test(item.type)) { file = item.getAsFile(); break; }
+        }
+        if (!file) return;
+        e.preventDefault();
+        addScreenshot(file);
       }
       function pushUndo() {
         state.undos.push(JSON.stringify({ marks: state.marks, nextId: state.nextId }));
@@ -1249,6 +1311,7 @@ window.__ModuleLoader__.load({
         popEl.classList.remove('show'); state.popover = null;
       }
       function typeLabel(m) {
+        if (m.type === 'image') return '截图';
         if (m.type === 'text') return { highlight: '高亮', underline: '下划线', strike: '删除线', note: '批注' }[m.tool] || '文本';
         return { rect: '矩形', ellipse: '椭圆', arrow: '箭头', line: '直线', pen: '画笔', number: '序号', text: '文字', note: '批注' }[m.tool] || '图形';
       }
@@ -1261,11 +1324,21 @@ window.__ModuleLoader__.load({
         railCountEl.textContent = list.length + ' 条';
         if (!list.length) {
           railListEl.innerHTML = state.docKind === 'text'
-            ? '<div class="cfx-empty">划选文字高亮/批注，<br/>或用工具圈选页面区域。</div>'
-            : '<div class="cfx-empty">用工具栏圈选' + (paged() ? '页面' : '图片') + '区域，<br/>或点一下插入批注框。</div>';
+            ? '<div class="cfx-empty">划选文字高亮/批注，<br/>或用工具圈选页面区域。<br/><br/>也可以直接粘贴截图（⌘/Ctrl + V），<br/>截图会自动进入这个右栏。</div>'
+            : '<div class="cfx-empty">用工具栏圈选' + (paged() ? '页面' : '图片') + '区域，<br/>或点一下插入批注框。<br/><br/>也可以直接粘贴截图（⌘/Ctrl + V），<br/>截图会自动进入这个右栏。</div>';
           return;
         }
         railListEl.innerHTML = list.map((m) => {
+          if (m.type === 'image') {
+            return '<div class="cfx-card cfx-card-shot' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '">' +
+              '<div class="cfx-card-top"><span class="cfx-rid">' + m.id + '</span><span class="cfx-type">截图</span><span class="cfx-dot" style="background:' + COLORS[m.color] + '"></span><span style="flex:1"></span>' +
+              '<span class="cfx-stt">' + (m.status === 'sent' ? '已发送' : '待发送') + '</span>' +
+              (state.historyView ? '' : '<button class="cfx-shot-x" type="button" data-del="' + m.id + '" title="删除截图">×</button>') + '</div>' +
+              '<img class="cfx-shot" src="' + esc(m.screenshot || '') + '" alt="粘贴的截图" loading="lazy" />' +
+              '<textarea class="cfx-shot-note" rows="2" placeholder="给截图写一句说明（可选）"' + (state.historyView ? ' readonly' : '') + '>' + esc(m.body || '') + '</textarea>' +
+              (m.path ? '<div class="cfx-card-s cfx-shot-path" title="' + esc(m.path) + '">已写入本地，可随消息交给 agent</div>' : '') +
+              '</div>';
+          }
           const excerpt = m.type === 'text' ? (paged() ? pageLabel(m) + ' · ' + m.quote : m.quote) : (m.tool === 'text' ? m.textValue : (m.tool === 'note' ? areaSuffix(m) + ' · 批注框' : areaSuffix(m) + ' · ' + typeLabel(m)));
           return '<div class="cfx-card' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '">' +
             '<div class="cfx-card-top"><span class="cfx-rid">' + m.id + '</span><span class="cfx-type">' + typeLabel(m) + '</span>' +
@@ -1275,10 +1348,12 @@ window.__ModuleLoader__.load({
             (m.suggestion ? '<div class="cfx-card-s">建议改为：' + esc(m.suggestion) + '</div>' : '') +
             '</div>';
         }).join('');
-        railListEl.insertAdjacentHTML('beforeend', '<div class="cfx-rail-hint">选择模式下拖动标注可移动 · Delete 删除</div>');
+        railListEl.insertAdjacentHTML('beforeend', '<div class="cfx-rail-hint">拖动标注可移动 · Delete 删除 · ⌘/Ctrl+V 粘贴截图</div>');
         railListEl.querySelectorAll('.cfx-card').forEach((c) => c.addEventListener('click', () => {
           const m = viewMarks().find((x) => x.id === c.dataset.id);
-          if (!m || state.historyView) return;
+          if (!m) return;
+          if (m.type === 'image') { const ta = c.querySelector('.cfx-shot-note'); if (ta) ta.focus(); return; }
+          if (state.historyView) return;
           const y = m.rects && m.rects[0] ? m.rects[0].y : (m.geom ? m.geom.y : 0);
           if (docwrapEl) {
             const docRect = docEl.getBoundingClientRect();
@@ -1290,6 +1365,26 @@ window.__ModuleLoader__.load({
           railListEl.querySelectorAll('.cfx-card').forEach((x) => x.classList.toggle('on', x === c));
           openPopover(m);
         }));
+        railListEl.querySelectorAll('.cfx-shot').forEach((img) => {
+          img.addEventListener('click', (ev) => { ev.stopPropagation(); try { window.open(img.src, '_blank'); } catch { /* ignore */ } });
+        });
+        railListEl.querySelectorAll('.cfx-shot-note').forEach((ta) => {
+          ta.addEventListener('mousedown', (ev) => ev.stopPropagation());
+          ta.addEventListener('click', (ev) => ev.stopPropagation());
+          ta.addEventListener('input', () => {
+            const card = ta.closest('.cfx-card'); const m = viewMarks().find((x) => x.id === card.dataset.id);
+            if (m && !state.historyView) m.body = ta.value;
+          });
+          ta.addEventListener('blur', () => { if (!state.historyView) { save(); syncUi(); } });
+        });
+        railListEl.querySelectorAll('.cfx-shot-x').forEach((btn) => {
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const id = btn.dataset.del;
+            pushUndo(); state.marks = state.marks.filter((m) => m.id !== id); save(); renderRail(); syncUi();
+            toast('已删除截图 ' + id);
+          });
+        });
       }
 
       /* ---- 历史版本（右侧栏内切换，不再用浮动面板） ---- */
@@ -1471,6 +1566,12 @@ window.__ModuleLoader__.load({
         const list = sendable();
         const lines = list.map((m) => {
           let s = m.id + ' · ' + typeLabel(m);
+          if (m.type === 'image') {
+            s += ' · 粘贴的截图';
+            if (m.path) s += '\n截图文件：' + m.path;
+            if (m.body) s += '\n说明：' + m.body;
+            return s;
+          }
           if (m.type === 'text') {
             if (paged()) {
               s += ' · ' + pageLabel(m);
@@ -1500,6 +1601,7 @@ window.__ModuleLoader__.load({
       }
       sendBtn.addEventListener('click', async () => {
         closePopover();
+        if (pendingShots.size) { try { await Promise.all(Array.from(pendingShots)); } catch { /* ignore */ } }
         const list = sendable();
         if (!list.length) return;
         const text = buildMessage();
@@ -1521,6 +1623,7 @@ window.__ModuleLoader__.load({
       /* ---- 关闭 / 快捷键 ---- */
       root.querySelector('.cfx-close').addEventListener('click', () => opts.onClose());
       document.addEventListener('keydown', onKeyDown);
+      document.addEventListener('paste', onPaste);
       function onKeyDown(e) {
         if (!root.isConnected) return;
         const typing = e.target && e.target.matches && e.target.matches('textarea, input');
@@ -1553,6 +1656,7 @@ window.__ModuleLoader__.load({
       return function destroy() {
         document.removeEventListener('mouseup', onDocMouseUp);
         document.removeEventListener('mousemove', onDragMove);
+        document.removeEventListener('paste', onPaste);
         document.removeEventListener('mouseup', onDragUp);
         document.removeEventListener('keydown', onKeyDown);
         document.removeEventListener('mousedown', onOutsideDown);
@@ -1846,6 +1950,16 @@ window.__ModuleLoader__.load({
 @keyframes cfxToastIn{0%{opacity:0;transform:translateX(-50%) translateY(10px)}70%{opacity:1;transform:translateX(-50%) translateY(-1px)}100%{opacity:1;transform:translateX(-50%) translateY(0)}}
 @keyframes cfxBadgeIn{0%{transform:scale(.4)}68%{transform:scale(1.18)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.cfx-tool,.cfx-icobtn,.cfx-hbtn,.cfx-close,.cfx-send,.cfx-done,.cfx-pbtn,.cfx-color,.cfx-card,.cfx-rail-back{transition:none}.cfx-tool.on,.cfx-pop.show,.cfx-selpop.show,.cfx-toast.show,.cfx-badge{animation:none}}
+
+
+/* ---- pasted screenshots in rail ---- */
+.cfx-card-shot{position:relative}
+.cfx-shot{width:100%;max-height:150px;object-fit:contain;background:#fff;border:1px solid var(--cfx-line-2);border-radius:2px;margin:2px 0 7px;cursor:zoom-in;display:block}
+.cfx-shot-note{width:100%;box-sizing:border-box;min-height:42px;resize:vertical;background:var(--cfx-paper);border:1px solid var(--cfx-line-2);border-radius:3px;color:var(--cfx-ink);font:11px/1.6 var(--cfx-font-ui);padding:6px 7px}
+.cfx-shot-note:focus{outline:none;border-color:var(--cfx-ink);box-shadow:0 0 0 2px rgba(33,29,24,.06)}
+.cfx-shot-x{border:0;background:transparent;color:var(--cfx-ink-3);font:14px/1 var(--cfx-font-ui);cursor:pointer;padding:0 3px;line-height:1}
+.cfx-shot-x:hover{color:#A84236}
+.cfx-shot-path{font-size:9px!important;font-family:var(--cfx-font-mono)}
 `;
     function TEMPLATE(L2, name) {
       return '<style>' + CSS + '</style>' +

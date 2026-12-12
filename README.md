@@ -80,7 +80,7 @@ dsh plugin --profile desktop add dsh-context-flow
 
 ```sh
 # Release tarball
-dsh plugin --profile desktop add ./dsh-context-flow-0.5.1.tgz
+dsh plugin --profile desktop add ./dsh-context-flow-0.6.0.tgz
 
 # 固定 commit（无需 npm）
 dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1&path:plugin/dsh-context-flow"
@@ -121,7 +121,7 @@ R3 · 批注 · 第 2 页区域（批注框）
 
 **七类交付物 + 网页。** Markdown、PDF、图片、HTML、Word、PPT、Excel 原位审阅；网页通过 SDK 接入。同一套工具、同一条消息格式。
 
-还有：逐字符文字层（选中几个字只高亮几个字）、版本绑定 + 历史只读、空批注 / 空图形自动取消、50%–250% 缩放、撤销与标注索引、原生 Office 渲染（officeKit）。
+还有：截图粘贴到右栏（自动压缩、落盘并随消息交给 agent）、逐字符文字层（选中几个字只高亮几个字）、版本绑定 + 历史只读、空批注 / 空图形自动取消、50%–250% 缩放、撤销与标注索引、原生 Office 渲染（officeKit）。
 
 界面遵循「纸面审阅」设计语言：纸 / 墨 / 朱砂、宋体标题 + Plex 正文、12 栏网格、0–3px 圆角；交互使用 520/17 弹簧物理反馈，不用线性动画与装饰性光效。
 

@@ -18,6 +18,7 @@ const DOC_INFO = '/dsh-context-flow/document-info';
 const DOC_PAGE = '/dsh-context-flow/document-page';
 const DOC_TEXT = '/dsh-context-flow/document-text';
 const IMAGE_ROUTE = '/dsh-context-flow/image';
+const PASTE_IMAGE_ROUTE = '/dsh-context-flow/paste-image';
 
 /* ---------- HTML / Office -> PDF 统一预览管线 ---------- */
 const DOC_KINDS = {
@@ -362,7 +363,7 @@ export function apply(ctx) {
       path: '/dsh-context-flow/status',
       handler: (req, res) => {
         res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ ok: true, build: '0.5.1', pdf: 'host-canvas', text: true, html: true, office: true }));
+        res.end(JSON.stringify({ ok: true, build: '0.6.0', pdf: 'host-canvas', text: true, html: true, office: true }));
       },
     }), 'dsh-context-flow: status');
 
@@ -390,6 +391,41 @@ export function apply(ctx) {
         }
       },
     }), 'dsh-context-flow: markdown image');
+
+    /* ---------- 截图粘贴：落盘后交给当前对话的 agent 读取 ---------- */
+    const PASTE_DIR = join(tmpdir(), 'dsh-context-flow-paste');
+    webCtx.effect(() => webCtx.webServer.register({
+      kind: 'exact',
+      path: PASTE_IMAGE_ROUTE,
+      handler: async (req, res) => {
+        const cors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'POST,OPTIONS', 'cache-control': 'no-store' };
+        if (req.method === 'OPTIONS') { res.writeHead(204, cors); res.end(); return; }
+        if (req.method !== 'POST') { res.writeHead(405, Object.assign({ 'content-type': 'application/json; charset=utf-8' }, cors)); res.end(JSON.stringify({ ok: false, error: 'method not allowed' })); return; }
+        let body = '';
+        let tooLarge = false;
+        req.on('data', (chunk) => { if (tooLarge) return; body += chunk; if (body.length > 9_000_000) { tooLarge = true; body = ''; } });
+        try { await new Promise((resolve, reject) => { req.on('end', resolve); req.on('error', reject); }); }
+        catch { res.writeHead(400, Object.assign({ 'content-type': 'application/json; charset=utf-8' }, cors)); res.end(JSON.stringify({ ok: false, error: 'bad request' })); return; }
+        try {
+          if (tooLarge) throw new Error('screenshot too large');
+          const data = JSON.parse(body || '{}');
+          const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(data.dataUrl || ''));
+          if (!m) throw new Error('invalid image data');
+          const bytes = Buffer.from(m[2], 'base64');
+          if (bytes.length > 6_500_000) throw new Error('screenshot too large');
+          await mkdir(PASTE_DIR, { recursive: true });
+          const ext = m[1] === 'jpeg' ? 'jpg' : m[1];
+          const name = 'pasted-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.' + ext;
+          const abs = join(PASTE_DIR, name);
+          await writeFile(abs, bytes);
+          res.writeHead(200, Object.assign({ 'content-type': 'application/json; charset=utf-8' }, cors));
+          res.end(JSON.stringify({ ok: true, path: abs, name, url: IMAGE_ROUTE + '?path=' + encodeURIComponent(abs) }));
+        } catch (err) {
+          res.writeHead(400, Object.assign({ 'content-type': 'application/json; charset=utf-8' }, cors));
+          res.end(JSON.stringify({ ok: false, error: (err && err.message) || String(err) }));
+        }
+      },
+    }), 'dsh-context-flow: paste screenshot');
 
     /* ---------- 统一文档（PDF / HTML / Office）预览 ---------- */
     const docCors = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET,HEAD,OPTIONS', 'cache-control': 'no-store' };
