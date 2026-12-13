@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.4';
+    const BUILD = '0.6.5';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -899,21 +899,25 @@ window.__ModuleLoader__.load({
               shape.setAttribute('x', gm.x * box.w); shape.setAttribute('y', gm.y * box.h);
               shape.setAttribute('font-size', 14); shape.setAttribute('fill', color); shape.textContent = m.textValue || '文字标注';
             } else if (m.tool === 'note') {
-              // 页面批注：小号圆形编号标记，偏移到点击点右上，尽量不遮挡原文
+              // 页面批注：小号圆角编号标签，偏移到点击点右上，尽量不遮挡原文
               const cx = Math.max(11, Math.min(box.w - 11, gm.x * box.w + 10));
               const cy = Math.max(11, Math.min(box.h - 11, gm.y * box.h - 10));
-              shape = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-              shape.setAttribute('cx', cx); shape.setAttribute('cy', cy); shape.setAttribute('r', 9.5);
+              shape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+              shape.setAttribute('x', cx - 9); shape.setAttribute('y', cy - 9);
+              shape.setAttribute('width', 18); shape.setAttribute('height', 18); shape.setAttribute('rx', 4);
               shape.setAttribute('fill', '#FFFDF9');
-              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.8);
+              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.6);
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-              t.setAttribute('x', cx); t.setAttribute('y', cy + 3.4);
-              t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '10');
+              t.setAttribute('x', cx); t.setAttribute('y', cy + 3.6);
+              t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '10.5');
               t.setAttribute('font-weight', '700'); t.setAttribute('fill', '#1B1915'); t.textContent = m.id.slice(1);
               const tip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
               tip.textContent = m.body || '批注（点击查看）';
+              // 先画标签，再画数字，避免数字被圆角矩形盖住
               g.appendChild(tip);
+              g.appendChild(shape);
               g.appendChild(t);
+              shape = null;
             }
             if (shape) { shape.style.cursor = 'move'; g.appendChild(shape); }
             // 线/箭头/画笔加一条透明粗命中线，否则只有 2px 描边能拖

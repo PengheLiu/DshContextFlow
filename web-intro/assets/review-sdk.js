@@ -362,8 +362,8 @@
     } else if (m.tool === 'note') {
       var cx = Math.max(11, Math.min(box.w - 11, gm.x + 10));
       var cy = Math.max(11, Math.min(box.h - 11, gm.y - 10));
-      el('circle', { cx: cx, cy: cy, r: 9.5, fill: '#FFFDF9', stroke: c, 'stroke-width': 1.8 });
-      var nt = el('text', { x: cx, y: cy + 3.4, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#1B1915' });
+      el('rect', { x: cx - 9, y: cy - 9, width: 18, height: 18, rx: 4, fill: '#FFFDF9', stroke: c, 'stroke-width': 1.6 });
+      var nt = el('text', { x: cx, y: cy + 3.6, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#1B1915' });
       nt.textContent = String(m.id).replace('R', '');
     }
   }
