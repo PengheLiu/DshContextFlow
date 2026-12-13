@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.6';
+    const BUILD = '0.6.7';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -902,15 +902,19 @@ window.__ModuleLoader__.load({
               // 页面批注：小号圆角编号标签，偏移到点击点右上，尽量不遮挡原文
               const cx = Math.max(11, Math.min(box.w - 11, gm.x * box.w + 10));
               const cy = Math.max(11, Math.min(box.h - 11, gm.y * box.h - 10));
-              // 小号「批注气泡」图标：与工具栏批注图标同形，数字在气泡内；尾尖锚定点击点
-              const bx = Math.max(4, Math.min(box.w - 26, cx + 3));
-              const by = Math.max(3, cy - 27);
+              // 与工具栏「批注」图标使用同一条 SVG path，按 1.8x 放大；尾尖锚定点击点
+              const NOTE_PATH = 'M2.5 3h11v7.4H7l-3 2.8v-2.8H2.5z';
+              const s = 1.8;
+              const ay = gm.y * box.h;
+              const cy2 = Math.max(20, Math.min(box.h - 2, ay));
+              const cx2 = Math.max(3, Math.min(box.w - 20, gm.x * box.w));
               shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-              shape.setAttribute('d', 'M ' + (bx + 3) + ' ' + by + ' h 14 a 3 3 0 0 1 3 3 v 9 a 3 3 0 0 1 -3 3 h -4 l -5 5 v -5 h -5 a 3 3 0 0 1 -3 -3 v -9 a 3 3 0 0 1 3 -3 z');
+              shape.setAttribute('d', NOTE_PATH);
+              shape.setAttribute('transform', 'translate(' + (cx2 - 4 * s) + ',' + (cy2 - 13.2 * s) + ') scale(' + s + ')');
               shape.setAttribute('fill', '#FFFDF9');
-              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.6);
+              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.4);
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-              t.setAttribute('x', bx + 10); t.setAttribute('y', by + 11.5);
+              t.setAttribute('x', cx2 + 7.2); t.setAttribute('y', cy2 - 8.6);
               t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '9.5');
               t.setAttribute('font-weight', '700'); t.setAttribute('fill', '#1B1915'); t.textContent = m.id.slice(1);
               const tip = document.createElementNS('http://www.w3.org/2000/svg', 'title');

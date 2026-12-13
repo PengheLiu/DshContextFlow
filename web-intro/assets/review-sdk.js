@@ -362,10 +362,12 @@
     } else if (m.tool === 'note') {
       var cx = Math.max(11, Math.min(box.w - 11, gm.x + 10));
       var cy = Math.max(11, Math.min(box.h - 11, gm.y - 10));
-      var bx = Math.max(4, Math.min(box.w - 26, cx + 3));
-      var by = Math.max(3, cy - 27);
-      el('path', { d: 'M ' + (bx + 3) + ' ' + by + ' h 14 a 3 3 0 0 1 3 3 v 9 a 3 3 0 0 1 -3 3 h -4 l -5 5 v -5 h -5 a 3 3 0 0 1 -3 -3 v -9 a 3 3 0 0 1 3 -3 z', fill: '#FFFDF9', stroke: c, 'stroke-width': 1.6 });
-      var nt = el('text', { x: bx + 10, y: by + 11.5, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 700, fill: '#1B1915' });
+      var NOTE_PATH = 'M2.5 3h11v7.4H7l-3 2.8v-2.8H2.5z';
+      var s = 1.8;
+      var cy2 = Math.max(20, Math.min(box.h - 2, gm.y));
+      var cx2 = Math.max(3, Math.min(box.w - 20, gm.x));
+      el('path', { d: NOTE_PATH, transform: 'translate(' + (cx2 - 4 * s) + ',' + (cy2 - 13.2 * s) + ') scale(' + s + ')', fill: '#FFFDF9', stroke: c, 'stroke-width': 1.4 });
+      var nt = el('text', { x: cx2 + 7.2, y: cy2 - 8.6, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 700, fill: '#1B1915' });
       nt.textContent = String(m.id).replace('R', '');
     }
   }
