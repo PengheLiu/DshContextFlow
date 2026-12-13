@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.5';
+    const BUILD = '0.6.6';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -902,18 +902,20 @@ window.__ModuleLoader__.load({
               // 页面批注：小号圆角编号标签，偏移到点击点右上，尽量不遮挡原文
               const cx = Math.max(11, Math.min(box.w - 11, gm.x * box.w + 10));
               const cy = Math.max(11, Math.min(box.h - 11, gm.y * box.h - 10));
-              shape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-              shape.setAttribute('x', cx - 9); shape.setAttribute('y', cy - 9);
-              shape.setAttribute('width', 18); shape.setAttribute('height', 18); shape.setAttribute('rx', 4);
+              // 小号「批注气泡」图标：与工具栏批注图标同形，数字在气泡内；尾尖锚定点击点
+              const bx = Math.max(4, Math.min(box.w - 26, cx + 3));
+              const by = Math.max(3, cy - 27);
+              shape = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+              shape.setAttribute('d', 'M ' + (bx + 3) + ' ' + by + ' h 14 a 3 3 0 0 1 3 3 v 9 a 3 3 0 0 1 -3 3 h -4 l -5 5 v -5 h -5 a 3 3 0 0 1 -3 -3 v -9 a 3 3 0 0 1 3 -3 z');
               shape.setAttribute('fill', '#FFFDF9');
               shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.6);
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-              t.setAttribute('x', cx); t.setAttribute('y', cy + 3.6);
-              t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '10.5');
+              t.setAttribute('x', bx + 10); t.setAttribute('y', by + 11.5);
+              t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '9.5');
               t.setAttribute('font-weight', '700'); t.setAttribute('fill', '#1B1915'); t.textContent = m.id.slice(1);
               const tip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
               tip.textContent = m.body || '批注（点击查看）';
-              // 先画标签，再画数字，避免数字被圆角矩形盖住
+              // 先画气泡，再画数字，避免数字被路径盖住
               g.appendChild(tip);
               g.appendChild(shape);
               g.appendChild(t);
