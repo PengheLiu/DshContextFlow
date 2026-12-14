@@ -185,3 +185,6 @@ html.cfxw-text-mode{cursor:text}
 #cfx-web-root .cfxw-paste-btn{border:1px dashed #BFB199;background:transparent;border-radius:4px;color:#4A4338;font:11.5px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:7px 8px;cursor:pointer}
 #cfx-web-root .cfxw-paste-btn:hover{background:#F3ECDE;border-color:#9A9080;color:#1B1915}
 #cfx-web-root .cfxw-send{width:100%;flex:none}
+
+#cfx-web-root .cfxw-card-x{border:0;background:transparent;color:#6C6353;font:14px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;cursor:pointer;padding:0 2px 1px;line-height:1;border-radius:2px;margin-left:2px}
+#cfx-web-root .cfxw-card-x:hover{color:#A84236;background:#F3ECDE}

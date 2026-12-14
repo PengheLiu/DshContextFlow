@@ -814,14 +814,14 @@
     railList.innerHTML = groups.map(function (g) {
       var cards = g.marks.map(function (m) {
         if (m.type === 'image') {
-          return '<div class="cfxw-card cfxw-card-shot' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">截图</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span><button class="cfxw-shot-x" type="button" data-del="' + m.id + '" title="删除截图">×</button></div>' +
+          return '<div class="cfxw-card cfxw-card-shot' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">截图</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" title="删除 ' + m.id + '">×</button></div>' +
             '<img class="cfxw-shot" src="' + esc(m.screenshot || '') + '" alt="粘贴的截图" loading="lazy" />' +
             '<textarea class="cfxw-shot-note" rows="2" placeholder="给截图写一句说明（可选）">' + esc(m.body || '') + '</textarea>' +
             (m.path ? '<div class="cfxw-card-b muted" style="font-size:9px">已写入本地，可随消息交给 agent</div>' : '') +
             '</div>';
         }
         var ex = m.type === 'text' ? m.quote : (m.tool === 'note' ? '页面批注点' : '页面区域');
-        return '<div class="cfxw-card' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span></div>' +
+        return '<div class="cfxw-card' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" title="删除 ' + m.id + '">×</button></div>' +
           (ex ? '<div class="cfxw-card-q">' + esc(String(ex).slice(0, 64)) + '</div>' : '') +
           (m.body ? '<div class="cfxw-card-b">' + esc(m.body) + '</div>' : '<div class="cfxw-card-b muted">（未写意见，仅标记）</div>') + '</div>';
       }).join('');
@@ -858,15 +858,18 @@
       });
       ta.addEventListener('blur', function () { persist(); });
     });
-    railList.querySelectorAll('.cfxw-shot-x').forEach(function (btn) {
+    railList.querySelectorAll('.cfxw-card-x').forEach(function (btn) {
       btn.addEventListener('click', function (ev) {
         ev.stopPropagation();
         var id = btn.dataset.del;
+        var page = btn.dataset.page || routeOf();
+        var rec = pageRecord(page);
+        var had = (rec.marks || []).some(function (m) { return m.id === id; });
+        if (!had) return;
         snapshot();
-        var rec = pageRec(routeOf());
         rec.marks = rec.marks.filter(function (m) { return m.id !== id; });
         persist(); renderRail(); render();
-        toast('已删除截图 ' + id);
+        toast('已删除 ' + id);
       });
     });
   }

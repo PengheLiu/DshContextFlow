@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.8';
+    const BUILD = '0.6.9';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -1370,7 +1370,7 @@ window.__ModuleLoader__.load({
             return '<div class="cfx-card cfx-card-shot' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '">' +
               '<div class="cfx-card-top"><span class="cfx-rid">' + m.id + '</span><span class="cfx-type">截图</span><span class="cfx-dot" style="background:' + COLORS[m.color] + '"></span><span style="flex:1"></span>' +
               '<span class="cfx-stt">' + (m.status === 'sent' ? '已发送' : '待发送') + '</span>' +
-              (state.historyView ? '' : '<button class="cfx-shot-x" type="button" data-del="' + m.id + '" title="删除截图">×</button>') + '</div>' +
+              (state.historyView ? '' : '<button class="cfx-card-x" type="button" data-del="' + m.id + '" title="删除 ' + m.id + '">×</button>') + '</div>' +
               '<img class="cfx-shot" src="' + esc(m.screenshot || '') + '" alt="粘贴的截图" loading="lazy" />' +
               '<textarea class="cfx-shot-note" rows="2" placeholder="给截图写一句说明（可选）"' + (state.historyView ? ' readonly' : '') + '>' + esc(m.body || '') + '</textarea>' +
               (m.path ? '<div class="cfx-card-s cfx-shot-path" title="' + esc(m.path) + '">已写入本地，可随消息交给 agent</div>' : '') +
@@ -1379,7 +1379,8 @@ window.__ModuleLoader__.load({
           const excerpt = m.type === 'text' ? (paged() ? pageLabel(m) + ' · ' + m.quote : m.quote) : (m.tool === 'text' ? m.textValue : (m.tool === 'note' ? areaSuffix(m) + ' · 批注框' : areaSuffix(m) + ' · ' + typeLabel(m)));
           return '<div class="cfx-card' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '">' +
             '<div class="cfx-card-top"><span class="cfx-rid">' + m.id + '</span><span class="cfx-type">' + typeLabel(m) + '</span>' +
-            '<span class="cfx-dot" style="background:' + COLORS[m.color] + '"></span><span style="flex:1"></span>' + (m.status === 'sent' ? '<span class="cfx-stt">已发送</span>' : '') + '</div>' +
+            '<span class="cfx-dot" style="background:' + COLORS[m.color] + '"></span><span style="flex:1"></span>' + (m.status === 'sent' ? '<span class="cfx-stt">已发送</span>' : '') +
+            (state.historyView ? '' : '<button class="cfx-card-x" type="button" data-del="' + m.id + '" title="删除 ' + m.id + '">×</button>') + '</div>' +
             (excerpt ? '<div class="cfx-card-q">' + esc(String(excerpt).slice(0, 70)) + '</div>' : '') +
             (m.body ? '<div class="cfx-card-b">' + esc(m.body) + '</div>' : '<div class="cfx-card-b muted">（未写意见，仅标记）</div>') +
             (m.suggestion ? '<div class="cfx-card-s">建议改为：' + esc(m.suggestion) + '</div>' : '') +
@@ -1414,12 +1415,17 @@ window.__ModuleLoader__.load({
           });
           ta.addEventListener('blur', () => { if (!state.historyView) { save(); syncUi(); } });
         });
-        railListEl.querySelectorAll('.cfx-shot-x').forEach((btn) => {
+        railListEl.querySelectorAll('.cfx-card-x').forEach((btn) => {
           btn.addEventListener('click', (ev) => {
             ev.stopPropagation();
             const id = btn.dataset.del;
-            pushUndo(); state.marks = state.marks.filter((m) => m.id !== id); save(); renderRail(); syncUi();
-            toast('已删除截图 ' + id);
+            const m = viewMarks().find((x) => x.id === id);
+            if (!m) return;
+            if (state.popover && state.popover.id === id) closePopover();
+            pushUndo();
+            state.marks = state.marks.filter((x) => x.id !== id);
+            save(); renderMarks(); renderRail(); syncUi();
+            toast('已删除 ' + id);
           });
         });
       }
@@ -2003,6 +2009,9 @@ window.__ModuleLoader__.load({
 .cfx-paste-btn:hover{background:var(--cfx-sand);border-color:var(--cfx-ink-3);color:var(--cfx-ink)}
 .cfx-paste-btn:active{transform:scale(.97)}
 .cfx-sellab{font-family:var(--cfx-font-mono);font-size:9px;letter-spacing:.06em;color:var(--cfx-ink-3);padding:0 3px 0 1px;white-space:nowrap}
+
+.cfx-card-x{border:0;background:transparent;color:var(--cfx-ink-3);font:14px/1 var(--cfx-font-ui);cursor:pointer;padding:0 2px 1px;line-height:1;border-radius:2px;margin-left:2px}
+.cfx-card-x:hover{color:#A84236;background:var(--cfx-sand-2)}
 `;
     function TEMPLATE(L2, name) {
       return '<style>' + CSS + '</style>' +
