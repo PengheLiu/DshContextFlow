@@ -332,15 +332,15 @@
     var NS = 'http://www.w3.org/2000/svg';
     function el(tag, attrs) { var e = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); g.appendChild(e); return e; }
     if (m.tool === 'rect') {
-      el('rect', { x: gm.x, y: gm.y, width: gm.w, height: gm.h, rx: 3, fill: 'none', stroke: c, 'stroke-width': 2, 'pointer-events': 'none' });
+      el('rect', { x: gm.x, y: gm.y, width: gm.w, height: gm.h, rx: 3, fill: 'none', stroke: c, 'stroke-width': 1.4, 'pointer-events': 'none' });
       el('rect', { x: gm.x, y: gm.y, width: gm.w, height: gm.h, rx: 3, fill: 'none', stroke: 'transparent', 'stroke-width': 16, 'pointer-events': 'stroke' });
     } else if (m.tool === 'ellipse') {
-      el('ellipse', { cx: gm.x + gm.w / 2, cy: gm.y + gm.h / 2, rx: Math.abs(gm.w / 2), ry: Math.abs(gm.h / 2), fill: 'none', stroke: c, 'stroke-width': 2, 'pointer-events': 'none' });
+      el('ellipse', { cx: gm.x + gm.w / 2, cy: gm.y + gm.h / 2, rx: Math.abs(gm.w / 2), ry: Math.abs(gm.h / 2), fill: 'none', stroke: c, 'stroke-width': 1.4, 'pointer-events': 'none' });
       el('ellipse', { cx: gm.x + gm.w / 2, cy: gm.y + gm.h / 2, rx: Math.abs(gm.w / 2), ry: Math.abs(gm.h / 2), fill: 'none', stroke: 'transparent', 'stroke-width': 16, 'pointer-events': 'stroke' });
     }
     else if (m.tool === 'arrow' || m.tool === 'line') {
       var x1 = gm.x, y1 = gm.y, x2 = gm.x + gm.w, y2 = gm.y + gm.h;
-      el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: c, 'stroke-width': 2.2, 'stroke-linecap': 'round' });
+      el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: c, 'stroke-width': 1.5, 'stroke-linecap': 'round' });
       if (m.tool === 'arrow') {
         var ang = Math.atan2(y2 - y1, x2 - x1), len = 12;
         el('polygon', { points: x2 + ',' + y2 + ' ' + (x2 + len * Math.cos(ang + Math.PI - .4)) + ',' + (y2 + len * Math.sin(ang + Math.PI - .4)) + ' ' + (x2 + len * Math.cos(ang + Math.PI + .4)) + ',' + (y2 + len * Math.sin(ang + Math.PI + .4)), fill: c });
@@ -349,11 +349,11 @@
       hit.parentNode.insertBefore(hit, g.firstChild);
     } else if (m.tool === 'pen') {
       var pts = (m.points || []).map(function (p) { return p.x + ',' + p.y; }).join(' ');
-      el('polyline', { points: pts, fill: 'none', stroke: c, 'stroke-width': 2.2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+      el('polyline', { points: pts, fill: 'none', stroke: c, 'stroke-width': 1.5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
       var hit2 = el('polyline', { points: pts, fill: 'none', stroke: 'transparent', 'stroke-width': 16, 'pointer-events': 'stroke' });
       hit2.parentNode.insertBefore(hit2, g.firstChild);
     } else if (m.tool === 'number') {
-      el('circle', { cx: gm.x, cy: gm.y, r: 13, fill: hexA(c, .2), stroke: c, 'stroke-width': 2 });
+      el('circle', { cx: gm.x, cy: gm.y, r: 13, fill: hexA(c, .2), stroke: c, 'stroke-width': 1.2 });
       var t = el('text', { x: gm.x, y: gm.y + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: c });
       t.textContent = String(m.number || '');
     } else if (m.tool === 'text') {
@@ -366,7 +366,7 @@
       var s = 1.8;
       var cy2 = Math.max(20, Math.min(box.h - 2, gm.y));
       var cx2 = Math.max(3, Math.min(box.w - 20, gm.x));
-      el('path', { d: NOTE_PATH, transform: 'translate(' + (cx2 - 4 * s) + ',' + (cy2 - 13.2 * s) + ') scale(' + s + ')', fill: '#FFFDF9', stroke: c, 'stroke-width': 1.4 });
+      el('path', { d: NOTE_PATH, transform: 'translate(' + (cx2 - 4 * s) + ',' + (cy2 - 13.2 * s) + ') scale(' + s + ')', fill: '#FFFDF9', stroke: c, 'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' });
       var nt = el('text', { x: cx2 + 7.2, y: cy2 - 8.6, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 700, fill: '#1B1915' });
       nt.textContent = String(m.id).replace('R', '');
     }
@@ -688,14 +688,14 @@
     svg.setAttribute('viewBox', '0 0 ' + docSize().w + ' ' + docSize().h);
     function el(tag, attrs) { var e = document.createElementNS(NS, tag); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); svg.appendChild(e); return e; }
     var pv = { svg: svg, tool: tool, els: {} };
-    if (tool === 'rect') pv.els.main = el('rect', { rx: 3, fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-dasharray': '5 4' });
-    else if (tool === 'ellipse') pv.els.main = el('ellipse', { fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-dasharray': '5 4' });
+    if (tool === 'rect') pv.els.main = el('rect', { rx: 3, fill: 'none', stroke: color, 'stroke-width': 1.3, 'stroke-dasharray': '4 3' });
+    else if (tool === 'ellipse') pv.els.main = el('ellipse', { fill: 'none', stroke: color, 'stroke-width': 1.3, 'stroke-dasharray': '4 3' });
     else if (tool === 'line' || tool === 'arrow') {
-      pv.els.main = el('line', { stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-dasharray': '5 4' });
+      pv.els.main = el('line', { stroke: color, 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-dasharray': '4 3' });
       if (tool === 'arrow') pv.els.head = el('polygon', { fill: color });
-    } else if (tool === 'pen') pv.els.main = el('polyline', { fill: 'none', stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-    pv.els.start = el('circle', { r: 4, fill: '#fff', stroke: color, 'stroke-width': 2 });
-    if (tool === 'line' || tool === 'arrow') pv.els.end = el('circle', { r: 3.5, fill: '#fff', stroke: color, 'stroke-width': 2 });
+    } else if (tool === 'pen') pv.els.main = el('polyline', { fill: 'none', stroke: color, 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    pv.els.start = el('circle', { r: 4, fill: '#fff', stroke: color, 'stroke-width': 1.3 });
+    if (tool === 'line' || tool === 'arrow') pv.els.end = el('circle', { r: 3.5, fill: '#fff', stroke: color, 'stroke-width': 1.3 });
     pv.els.label = el('text', { fill: color, 'font-size': '11', 'font-family': 'ui-monospace,Menlo,monospace' });
     layer.appendChild(svg);
     return pv;

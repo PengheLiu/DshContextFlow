@@ -1,7 +1,7 @@
 # 回流 · Context Flow — 全格式 UI 回归（V3）
 
 - 日期：2026-12-12
-- Client / Host：`0.6.7`
+- Client / Host：`0.6.8`
 - Web SDK：同步 `0.6.4` 交互，并修复子路径路由（GitHub Pages `/DshContextFlow/`）
 - 回归方式：真实 Client `mountWorkspace` + 浏览器 harness；Host 页图与 token 使用 mock，逐类型执行同一套断言；Web SDK 直接加载站点实测
 
@@ -26,6 +26,20 @@
 4. 选中工具条上移固定改为智能定位，增加「高亮」标签，点击工具条不清空选区；
 5. 右栏新增「＋ 粘贴截图」，同时保留 `⌘/Ctrl+V`；截图压缩、落盘、消息带路径；
 6. Web SDK 修复子路径 `BASE_PATH` 路由：`/DshContextFlow/`、`/site/` 等子目录下右栏与消息不再丢页。
+
+
+## 描边统一（0.6.8）
+
+| 图形 | stroke-width | 备注 |
+|---|---|---|
+| 矩形 / 椭圆 | 1.4 | 只保留描边 |
+| 直线 / 箭头 | 1.5 | — |
+| 画笔 | 1.5 | — |
+| 序号圆 | 1.2 | — |
+| 批注气泡 | 1.2 | `vector-effect: non-scaling-stroke`，放大 1.8x 后仍保持 1.2px |
+| 拖拽预览 | 1.3 虚线 | — |
+
+文件端与 Web SDK 使用同一套数值。
 
 ## 说明
 

@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.7';
+    const BUILD = '0.6.8';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -861,18 +861,18 @@ window.__ModuleLoader__.load({
               shape.setAttribute('x', gm.x * box.w); shape.setAttribute('y', gm.y * box.h);
               shape.setAttribute('width', gm.w * box.w); shape.setAttribute('height', gm.h * box.h);
               shape.setAttribute('rx', 3); shape.setAttribute('fill', 'none');
-              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 2);
+              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.4);
             } else if (m.tool === 'ellipse') {
               shape = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
               shape.setAttribute('cx', (gm.x + gm.w / 2) * box.w); shape.setAttribute('cy', (gm.y + gm.h / 2) * box.h);
               shape.setAttribute('rx', (gm.w / 2) * box.w); shape.setAttribute('ry', (gm.h / 2) * box.h);
               shape.setAttribute('fill', 'none');
-              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 2);
+              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.4);
             } else if (m.tool === 'arrow' || m.tool === 'line') {
               const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
               const x1 = gm.x * box.w, y1 = gm.y * box.h, x2 = (gm.x + gm.w) * box.w, y2 = (gm.y + gm.h) * box.h;
               line.setAttribute('x1', x1); line.setAttribute('y1', y1); line.setAttribute('x2', x2); line.setAttribute('y2', y2);
-              line.setAttribute('stroke', color); line.setAttribute('stroke-width', 2.2); line.setAttribute('stroke-linecap', 'round');
+              line.setAttribute('stroke', color); line.setAttribute('stroke-width', 1.5); line.setAttribute('stroke-linecap', 'round');
               g.appendChild(line);
               if (m.tool === 'arrow') {
                 const ang = Math.atan2(y2 - y1, x2 - x1), len = 12;
@@ -884,12 +884,12 @@ window.__ModuleLoader__.load({
             } else if (m.tool === 'pen') {
               shape = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
               shape.setAttribute('points', (m.points || []).map((p) => (p.x * box.w) + ',' + (p.y * box.h)).join(' '));
-              shape.setAttribute('fill', 'none'); shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 2.2);
+              shape.setAttribute('fill', 'none'); shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.5);
               shape.setAttribute('stroke-linecap', 'round'); shape.setAttribute('stroke-linejoin', 'round');
             } else if (m.tool === 'number') {
               shape = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
               shape.setAttribute('cx', gm.x * box.w); shape.setAttribute('cy', gm.y * box.h); shape.setAttribute('r', 12);
-              shape.setAttribute('fill', color); shape.setAttribute('fill-opacity', '.18'); shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 2);
+              shape.setAttribute('fill', color); shape.setAttribute('fill-opacity', '.18'); shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.2);
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
               t.setAttribute('x', gm.x * box.w); t.setAttribute('y', gm.y * box.h + 4); t.setAttribute('text-anchor', 'middle');
               t.setAttribute('font-size', 11); t.setAttribute('font-weight', 700); t.setAttribute('fill', color); t.textContent = String(m.number || '');
@@ -912,7 +912,7 @@ window.__ModuleLoader__.load({
               shape.setAttribute('d', NOTE_PATH);
               shape.setAttribute('transform', 'translate(' + (cx2 - 4 * s) + ',' + (cy2 - 13.2 * s) + ') scale(' + s + ')');
               shape.setAttribute('fill', '#FFFDF9');
-              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.4);
+              shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.2); shape.setAttribute('vector-effect', 'non-scaling-stroke');
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
               t.setAttribute('x', cx2 + 7.2); t.setAttribute('y', cy2 - 8.6);
               t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '9.5');
@@ -1093,14 +1093,14 @@ window.__ModuleLoader__.load({
           return el;
         };
         const preview = { svg, color, tool: state.tool, points: [], els: {} };
-        if (state.tool === 'rect') preview.els.main = make('rect', { fill: color, 'fill-opacity': '.08', stroke: color, 'stroke-width': '2', 'stroke-dasharray': '5 4' });
-        else if (state.tool === 'ellipse') preview.els.main = make('ellipse', { fill: color, 'fill-opacity': '.08', stroke: color, 'stroke-width': '2', 'stroke-dasharray': '5 4' });
+        if (state.tool === 'rect') preview.els.main = make('rect', { fill: 'none', stroke: color, 'stroke-width': '1.3', 'stroke-dasharray': '4 3' });
+        else if (state.tool === 'ellipse') preview.els.main = make('ellipse', { fill: 'none', stroke: color, 'stroke-width': '1.3', 'stroke-dasharray': '4 3' });
         else if (state.tool === 'line' || state.tool === 'arrow') {
-          preview.els.main = make('line', { stroke: color, 'stroke-width': '2.2', 'stroke-linecap': 'round' });
+          preview.els.main = make('line', { stroke: color, 'stroke-width': '1.5', 'stroke-linecap': 'round' });
           if (state.tool === 'arrow') preview.els.head = make('polygon', { fill: color });
-        } else if (state.tool === 'pen') preview.els.main = make('polyline', { fill: 'none', stroke: color, 'stroke-width': '2.2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
-        preview.els.start = make('circle', { r: 3.5, fill: '#fff', stroke: color, 'stroke-width': '2' });
-        if (state.tool === 'line' || state.tool === 'arrow') preview.els.end = make('circle', { r: 3, fill: '#fff', stroke: color, 'stroke-width': '2' });
+        } else if (state.tool === 'pen') preview.els.main = make('polyline', { fill: 'none', stroke: color, 'stroke-width': '1.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+        preview.els.start = make('circle', { r: 3.5, fill: '#fff', stroke: color, 'stroke-width': '1.3' });
+        if (state.tool === 'line' || state.tool === 'arrow') preview.els.end = make('circle', { r: 3, fill: '#fff', stroke: color, 'stroke-width': '1.3' });
         preview.els.label = make('text', { fill: color, 'font-size': '10.5', 'font-family': 'ui-monospace, Menlo, monospace' });
         layerEl.appendChild(svg);
         return preview;
@@ -1897,7 +1897,7 @@ window.__ModuleLoader__.load({
 .cfx-mark{border-radius:1px}
 .cfx-badge{border-radius:2px;color:var(--cfx-paper-2);font-family:var(--cfx-font-mono);font-size:9px;box-shadow:0 0 0 1px var(--cfx-paper-2)}
 .cfx-shape,.cfx-preview{overflow:visible;filter:drop-shadow(0 0 .6px rgba(255,253,249,.95)) drop-shadow(0 0 1.2px rgba(255,253,249,.55))}
-.cfx-dragpreview{border:1.5px dashed var(--cfx-ink-3);background:transparent;border-radius:2px}
+.cfx-dragpreview{border:1.2px dashed var(--cfx-ink-3);background:transparent;border-radius:2px}
 .cfx-rail{background:var(--cfx-rail);border-left:1px solid var(--cfx-line)}
 .cfx-rail-head{border-bottom:1px solid var(--cfx-line)}
 .cfx-rail-head b{color:var(--cfx-ink);font-weight:600}
