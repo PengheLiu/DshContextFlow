@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.13';
+    const BUILD = '0.6.14';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -911,8 +911,10 @@ window.__ModuleLoader__.load({
               shape.setAttribute('fill', '#FFFDF9'); shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.2); shape.setAttribute('vector-effect', 'non-scaling-stroke');
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
               t.setAttribute('x', gm.x * box.w); t.setAttribute('y', gm.y * box.h + 4); t.setAttribute('text-anchor', 'middle');
-              t.setAttribute('font-size', 11); t.setAttribute('font-weight', 700); t.setAttribute('fill', '#1B1915'); t.textContent = String(m.number || '');
+              t.setAttribute('font-size', 11); t.setAttribute('font-weight', 600); t.setAttribute('fill', '#4A4338'); t.textContent = String(m.number || '');
+              g.appendChild(shape);
               g.appendChild(t);
+              shape = null;
             } else if (m.tool === 'text') {
               shape = document.createElementNS('http://www.w3.org/2000/svg', 'text');
               shape.setAttribute('x', gm.x * box.w); shape.setAttribute('y', gm.y * box.h);
@@ -935,7 +937,7 @@ window.__ModuleLoader__.load({
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
               t.setAttribute('x', cx2 + 7.2); t.setAttribute('y', cy2 - 8.6);
               t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '9.5');
-              t.setAttribute('font-weight', '700'); t.setAttribute('fill', '#1B1915'); t.textContent = m.id.slice(1);
+              t.setAttribute('font-weight', '600'); t.setAttribute('fill', '#4A4338'); t.textContent = m.id.slice(1);
               const tip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
               tip.textContent = m.body || '批注（点击查看）';
               // 先画气泡，再画数字，避免数字被路径盖住
