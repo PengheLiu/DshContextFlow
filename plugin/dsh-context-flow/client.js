@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.11';
+    const BUILD = '0.6.12';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -1254,7 +1254,7 @@ window.__ModuleLoader__.load({
         const status = mark.status === 'sent' ? '<span class="cfx-stt">已发送</span>' : '';
         popEl.innerHTML =
           '<div class="cfx-pop-head"><span class="cfx-rid">' + mark.id + '</span><span class="cfx-type">' + typeLabel(mark) + '</span>' + status +
-          '<span style="flex:1"></span><button class="cfx-del" data-act="del">删除</button><button class="cfx-x" data-act="close">×</button></div>' +
+          '<span style="flex:1"></span><button class="cfx-del" data-act="del">删除此条</button></div>' +
           (isText ? '<div class="cfx-quote">「' + esc(mark.quote.slice(0, 90)) + '」</div>' : '') +
           (isText ? '<div class="cfx-seg" data-style><button data-style="highlight" class="' + (mark.tool === 'highlight' || mark.tool === 'note' ? 'on' : '') + '">高亮</button><button data-style="underline" class="' + (mark.tool === 'underline' ? 'on' : '') + '">下划线</button><button data-style="strike" class="' + (mark.tool === 'strike' ? 'on' : '') + '">删除线</button></div>' : '') +
           (!isText && mark.tool === 'text' ? '<div class="cfx-field-label">原文上显示的文字</div><input class="cfx-input" data-field="textValue" value="' + esc(mark.textValue || '') + '" placeholder="输入后原文上会实时显示"/>' : '') +
@@ -1304,7 +1304,8 @@ window.__ModuleLoader__.load({
         body.addEventListener('input', () => { mark.body = body.value; flushCommit(false); });
         if (sugg) sugg.addEventListener('input', () => { mark.suggestion = sugg.value; flushCommit(false); });
         if (tv) tv.addEventListener('input', () => { mark.textValue = tv.value; flushCommit(true); });
-        popEl.querySelector('[data-act="close"]').addEventListener('click', closePopover);
+        const popCloseBtn = popEl.querySelector('[data-act="close"]');
+        if (popCloseBtn) popCloseBtn.addEventListener('click', closePopover);
         popEl.querySelector('[data-act="done"]').addEventListener('click', closePopover);
         popEl.querySelector('[data-act="del"]').addEventListener('click', () => {
           pushUndo(); state.marks = state.marks.filter((m) => m.id !== mark.id); save(); closePopover(); renderMarks(); renderRail();

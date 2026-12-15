@@ -410,7 +410,6 @@
       tv.addEventListener('input', function () { m.textValue = tv.value; persist(); render(); });
       tv.focus(); tv.select();
     } else ta.focus();
-    pop.querySelector('.cfxw-x').addEventListener('click', closePop);
     pop.querySelector('.cfxw-done').addEventListener('click', closePop);
     pop.querySelector('.cfxw-del').addEventListener('click', function () {
       snapshot();
@@ -1089,7 +1088,7 @@
       ok('note pin created', pageMarks().length === 3 && pageMarks()[2].tool === 'note' && pageMarks()[2].type === 'shape');
       ok('note pin rendered', !!document.querySelector('.cfxw-shape path'));
       ok('note pin not draggable', !document.querySelector('.cfxw-shape path').closest('svg').querySelector('g').onmousedown);
-      var closeBtn = root.querySelector('.cfxw-pop .cfxw-x');
+      var closeBtn = root.querySelector('.cfxw-pop .cfxw-done');
       if (closeBtn) closeBtn.click();
       ok('empty note removed', pageMarks().length === 2);
       ok('rail rendered', railList.querySelectorAll('.cfxw-card').length === pageMarks().length);
