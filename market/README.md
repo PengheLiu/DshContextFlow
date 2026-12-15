@@ -2,12 +2,11 @@
 
 `index.json` 是 DSH Plugin Market 的 format 1 索引；发布后把整个 `market/` 目录放到任意 **HTTPS 静态托管** 即可（GitHub Pages、GitLab Pages、对象存储等）。
 
-**当前发布地址**：<https://pengheliu.github.io/DshContextFlow/index.json>（产品官网根路径同域：<https://pengheliu.github.io/DshContextFlow/>）。GitHub Actions 会把 `web-intro/` 组装为站点根、把本目录的 `index.json` + `icons/` 放到站点根，见 `.github/workflows/pages.yml`。当前索引来源为 **npm**（`dsh-context-flow@0.4.5`）。
+**当前发布地址**：<https://pengheliu.github.io/DshContextFlow/index.json>（产品官网根路径同域：<https://pengheliu.github.io/DshContextFlow/>）。GitHub Actions 会把 `web-intro/` 组装为站点根、把本目录的 `index.json` + `icons/` 放到站点根，见 `.github/workflows/pages.yml`。当前索引来源为 **npm**（`dsh-context-flow@0.6.15`）。
 
 ```
 market/
-├── index.html            # Pages 落地页
-├── index.html            # Pages 落地页
+├── index.html            # 本地落地页（线上根路径由产品官网承担）
 ├── index.json
 └── icons/
     └── context-flow.svg

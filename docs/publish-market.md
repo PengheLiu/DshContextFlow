@@ -1,14 +1,14 @@
 # 发布「回流 · Context Flow」到 DSH 插件市场
 
-> 适用：DSH `0.2.2-rc.5`（Desktop / Web）。插件版本：`0.4.6`。
+> 适用：DSH `0.2.2-rc.5`（Desktop / Web）。插件版本：`0.6.15`。
 > 事实依据：DSH 安装包内 `docs/user/guide/plugin-market.md`、`docs/user/develop/basic/publish.md`、`packages/boot/plugin-market` 与 `dsh-plugin-market-index`。
 
 ## 当前发布状态（2026-12-04）
 
 - GitHub 仓库已发布：<https://github.com/PengheLiu/DshContextFlow>（public）
 - 插件市场索引已部署（GitHub Pages）：<https://pengheliu.github.io/DshContextFlow/index.json>
-- 索引中 `0.4.5` 的 `source` 为 **Git**，固定 commit `29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1`、路径 `plugin/dsh-context-flow`；**不依赖 npm 即可安装**
-- GitHub Release `v0.4.5` 已创建（附 tarball，可直接本地安装）：<https://github.com/PengheLiu/DshContextFlow/releases/tag/v0.4.5>
+- 索引当前最新版本为 `0.6.15`（npm 源），历史版本 `0.4.5` / `0.4.6` 也在索引中保留；
+- GitHub Release `v0.6.15` 已创建（附 tarball，可直接本地安装）：<https://github.com/PengheLiu/DshContextFlow/releases/tag/v0.6.15>
 - npm 包元数据已准备好，但尚未 `npm publish`（可后续补充 npm 源与 `npm view` 发布时间）
 
 ## 0. 先说结论：DSH 当前没有"官方商店提交入口"
@@ -70,7 +70,7 @@ npm view dsh-context-flow version time --json
 npm 源（当前采用）：
 
 ```sh
-node scripts/gen-market-index.mjs --version 0.4.5 --timestamp <npm 发布时间戳>
+node scripts/gen-market-index.mjs --version 0.6.15 --timestamp <npm 发布时间戳>
 ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/validate-market-index.mjs market/index.json
 # 期望：ok: format 1, 1 plugin(s), 1 version(s)
 ```
