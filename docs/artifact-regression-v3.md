@@ -1,7 +1,7 @@
 # 回流 · Context Flow — 全格式 UI 回归（V3）
 
 - 日期：2026-12-12
-- Client / Host：`0.6.10`
+- Client / Host：`0.6.11`
 - Web SDK：同步 `0.6.4` 交互，并修复子路径路由（GitHub Pages `/DshContextFlow/`）
 - 回归方式：真实 Client `mountWorkspace` + 浏览器 harness；Host 页图与 token 使用 mock，逐类型执行同一套断言；Web SDK 直接加载站点实测
 
