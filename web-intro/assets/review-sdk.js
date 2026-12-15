@@ -369,8 +369,8 @@
       var hit2 = el('polyline', { points: pts, fill: 'none', stroke: 'transparent', 'stroke-width': 16, 'pointer-events': 'stroke' });
       hit2.parentNode.insertBefore(hit2, g.firstChild);
     } else if (m.tool === 'number') {
-      el('circle', { cx: gm.x, cy: gm.y, r: 12, fill: '#FFFDF9', stroke: c, 'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' });
-      var t = el('text', { x: gm.x, y: gm.y + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, fill: '#4A4338' });
+      el('circle', { cx: gm.x, cy: gm.y, r: 10, fill: '#FFFDF9', stroke: c, 'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' });
+      var t = el('text', { x: gm.x, y: gm.y + 3.6, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 600, fill: '#4A4338' });
       t.textContent = String(m.number || '');
     } else if (m.tool === 'text') {
       var tx = el('text', { x: gm.x, y: gm.y, 'font-size': 15, fill: c });
@@ -383,7 +383,7 @@
       var cy2 = Math.max(20, Math.min(box.h - 2, gm.y));
       var cx2 = Math.max(3, Math.min(box.w - 20, gm.x));
       el('path', { d: NOTE_PATH, transform: 'translate(' + (cx2 - 4 * s) + ',' + (cy2 - 13.2 * s) + ') scale(' + s + ')', fill: '#FFFDF9', stroke: c, 'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' });
-      var nt = el('text', { x: cx2 + 7.2, y: cy2 - 8.6, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 600, fill: '#4A4338' });
+      var nt = el('text', { x: cx2 + 7.2, y: cy2 - 8.2, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 600, fill: '#4A4338' });
       nt.textContent = String(m.id).replace('R', '');
     }
   }
