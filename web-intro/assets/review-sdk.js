@@ -140,7 +140,7 @@
   var root = document.createElement('div');
   root.id = 'cfx-web-root';
   root.innerHTML =
-    '<button class="cfxw-entry" data-act="entry" title="回流：审阅这个页面，意见回到对话"><span>✎</span>回流</button>' +
+    '<button class="cfxw-entry" data-act="entry" title="回流：审阅这个页面，意见回到对话"><span class="cfxw-mark">回</span>回流</button>' +
     '<div class="cfxw-layer"></div>' +
     '<div class="cfxw-hud"></div>' +
     '<aside class="cfxw-rail"><div class="cfxw-rail-head"><b>标注</b><span class="cfxw-count">0 条</span><button class="cfxw-history-btn" title="历史版本">历史 <b>0</b></button><button class="cfxw-rail-x" title="退出审阅">×</button></div>' +
@@ -299,7 +299,7 @@
           var c = COLORS[m.color] || COLORS.yellow;
           if (m.tool === 'underline') d.style.borderBottom = '2px solid ' + c;
           else if (m.tool === 'strike') d.style.borderTop = '2px solid ' + c, d.style.background = 'rgba(255,255,255,.02)';
-          else d.style.background = hexA(c, 0.26);
+          else d.style.background = hexA(c, m.color === 'yellow' ? 0.34 : 0.16);
           d.addEventListener('click', function (ev) { ev.stopPropagation(); openPop(m); });
           layer.appendChild(d);
         });
@@ -394,7 +394,7 @@
     state.pop = m;
     var isText = m.type === 'text';
     pop.innerHTML =
-      '<div class="cfxw-pop-head"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span style="flex:1"></span><button class="cfxw-del">删除</button><button class="cfxw-x">×</button></div>' +
+      '<div class="cfxw-pop-head"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span style="flex:1"></span><button class="cfxw-del">删除此条</button></div>' +
       (isText ? '<div class="cfxw-quote">「' + esc(String(m.quote || '').slice(0, 90)) + '」</div>' : '') +
       (m.tool === 'text' ? '<input class="cfxw-input" data-f="textValue" value="' + esc(m.textValue || '') + '" placeholder="原文上显示的文字"/>' : '') +
       '<textarea class="cfxw-ta" placeholder="' + (typeLabel(m) === '批注' && m.type === 'shape' ? '写批注内容，这条会随消息回到对话' : '写你的意见…（所有标注都会作为「需要修改」发送）') + '">' + esc(m.body || '') + '</textarea>' +
@@ -533,6 +533,7 @@
     state.selPending = { quote: text, selector: selectorOf(range.startContainer), rects: rects };
     var r = clientRects[0];
     selbar.innerHTML =
+      '<span class="cfxw-sellab">高亮</span>' +
       '<div class="cfxw-selcolors">' + Object.keys(COLORS).map(function (k) { return '<button class="cfxw-color" data-selcolor="' + k + '" style="background:' + COLORS[k] + '" title="' + k + '"></button>'; }).join('') + '</div>' +
       '<span class="cfxw-sep"></span>' +
       '<button class="cfxw-pbtn" data-seltool="underline">U</button>' +
@@ -572,6 +573,7 @@
   }
   document.addEventListener('mousedown', function (ev) {
     if (selbar.classList.contains('show') && !(ev.target.closest && ev.target.closest('.cfxw-selbar'))) hideSelBar();
+    if (pop.classList.contains('show') && !(ev.target.closest && ev.target.closest('.cfxw-pop,.cfxw-hud,.cfxw-rail,.cfxw-selbar,.cfxw-hmodal'))) closePop();
   });
   window.addEventListener('scroll', function () { if (selbar.classList.contains('show')) hideSelBar(); }, { passive: true });
 

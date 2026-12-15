@@ -188,3 +188,7 @@ html.cfxw-text-mode{cursor:text}
 
 #cfx-web-root .cfxw-card-x{border:0;background:transparent;color:#6C6353;font:14px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;cursor:pointer;padding:0 2px 1px;line-height:1;border-radius:2px;margin-left:2px}
 #cfx-web-root .cfxw-card-x:hover{color:#A84236;background:#F3ECDE}
+
+#cfx-web-root .cfxw-entry{display:inline-flex;align-items:center;gap:6px}
+#cfx-web-root .cfxw-mark{width:18px;height:18px;border-radius:3px;background:#C1442E;color:#FFF8EE;display:inline-flex;align-items:center;justify-content:center;font-family:"Songti SC","Source Han Serif SC",Georgia,serif;font-size:11.5px;font-weight:600;font-style:normal;line-height:1;letter-spacing:0}
+#cfx-web-root .cfxw-sellab{font-family:ui-monospace,Menlo,monospace;font-size:9px;letter-spacing:.06em;color:#6C6353;padding:0 3px 0 1px;white-space:nowrap}
