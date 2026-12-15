@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.9';
+    const BUILD = '0.6.10';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -1867,7 +1867,7 @@ window.__ModuleLoader__.load({
 .cfx-root ::selection{background:rgba(47,100,145,.22);color:inherit}
 .cfx-head{background:var(--cfx-chrome);border-bottom:1px solid var(--cfx-line);height:48px}
 .cfx-brand{color:var(--cfx-ink);font-weight:650}
-.cfx-brand i{background:var(--cfx-ink);border-radius:3px;background-image:none}
+.cfx-brand i{width:18px;height:18px;background:#C1442E;border-radius:3px;background-image:none;display:inline-flex;align-items:center;justify-content:center;color:#FFF8EE;font-family:'Songti SC','Source Han Serif SC',Georgia,serif;font-size:11.5px;font-weight:600;line-height:1;letter-spacing:0}
 .cfx-sub{color:var(--cfx-ink-3)}
 .cfx-file{color:var(--cfx-ink-3)}
 .cfx-file-name{color:var(--cfx-ink);font-weight:500}
@@ -2016,7 +2016,7 @@ window.__ModuleLoader__.load({
     function TEMPLATE(L2, name) {
       return '<style>' + CSS + '</style>' +
         '<div class="cfx-root">' +
-        '<div class="cfx-head"><span class="cfx-brand"><i></i>回流 · Context Flow</span><span class="cfx-sub">' + L2.subtitle + '</span>' +
+        '<div class="cfx-head"><span class="cfx-brand"><i>回</i>回流 · Context Flow</span><span class="cfx-sub">' + L2.subtitle + '</span>' +
         '<div class="cfx-histbanner"><span>历史版本 <b></b> · 只读</span><button data-act="back-current">返回当前版本</button></div>' +
         '<button class="cfx-readonly-exit" data-act="back-current2">← 返回当前版本（Esc）</button>' +
         '<span class="cfx-file"><span class="cfx-file-name">' + name + '</span></span>' +
