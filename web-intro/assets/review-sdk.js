@@ -147,7 +147,7 @@
     '<div class="cfxw-rail-list"></div>' +
     '<div class="cfxw-rail-foot"><button class="cfxw-paste-btn" type="button">＋ 粘贴截图</button><button class="cfxw-send">发送到对话</button></div></aside>' +
     '<div class="cfxw-selbar"></div>' +
-    '<div class="cfxw-pop"></div><div class="cfxw-toast"></div>' +
+    '<div class="cfxw-pop"></div><div class="cfxw-toast"></div><div class="cfxw-tip"></div>' +
     '<div class="cfxw-hmodal"><div class="cfxw-hmodal-box"><div class="cfxw-hmodal-head"><b class="cfxw-h-title">历史版本</b><button class="cfxw-hmodal-x">×</button></div><div class="cfxw-hmodal-body"><iframe class="cfxw-h-frame" sandbox="allow-same-origin" title="历史版本内容"></iframe><div class="cfxw-h-list"></div></div></div></div>';
   document.documentElement.appendChild(root);
 
@@ -175,6 +175,22 @@
     clearTimeout(state.toastTimer);
     state.toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
   }
+  var tipEl = root.querySelector('.cfxw-tip');
+  function showTip(el) {
+    if (!tipEl || !el || !el.dataset || !el.dataset.tip) return;
+    tipEl.textContent = el.dataset.tip; tipEl.classList.add('show');
+    var r = el.getBoundingClientRect();
+    var tw = tipEl.offsetWidth || 60, th = tipEl.offsetHeight || 22;
+    var x = Math.max(8, Math.min(innerWidth - tw - 8, r.left + r.width / 2 - tw / 2));
+    var y = r.top - th - 8; if (y < 8) y = r.bottom + 8;
+    tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px';
+  }
+  function hideTip() { if (tipEl) tipEl.classList.remove('show'); }
+  root.addEventListener('mouseover', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t && root.contains(t)) showTip(t); });
+  root.addEventListener('mouseout', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t && (!e.relatedTarget || !t.contains(e.relatedTarget))) hideTip(); });
+  root.addEventListener('focusin', function (e) { var t = e.target.closest && e.target.closest('[data-tip]'); if (t) showTip(t); });
+  root.addEventListener('focusout', hideTip);
+  root.addEventListener('mousedown', hideTip, true);
   function pageMarks() { return pageRec(routeOf()).marks; }
   function nextId() {
     var max = 0;
@@ -353,8 +369,8 @@
       var hit2 = el('polyline', { points: pts, fill: 'none', stroke: 'transparent', 'stroke-width': 16, 'pointer-events': 'stroke' });
       hit2.parentNode.insertBefore(hit2, g.firstChild);
     } else if (m.tool === 'number') {
-      el('circle', { cx: gm.x, cy: gm.y, r: 13, fill: hexA(c, .2), stroke: c, 'stroke-width': 1.2 });
-      var t = el('text', { x: gm.x, y: gm.y + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: c });
+      el('circle', { cx: gm.x, cy: gm.y, r: 12, fill: '#FFFDF9', stroke: c, 'stroke-width': 1.2, 'vector-effect': 'non-scaling-stroke' });
+      var t = el('text', { x: gm.x, y: gm.y + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#1B1915' });
       t.textContent = String(m.number || '');
     } else if (m.tool === 'text') {
       var tx = el('text', { x: gm.x, y: gm.y, 'font-size': 15, fill: c });
@@ -394,7 +410,7 @@
     state.pop = m;
     var isText = m.type === 'text';
     pop.innerHTML =
-      '<div class="cfxw-pop-head"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span style="flex:1"></span><button class="cfxw-del">删除此条</button></div>' +
+      '<div class="cfxw-pop-head"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span style="flex:1"></span><button class="cfxw-del" data-tip="删除这条标注" aria-label="删除">×</button></div>' +
       (isText ? '<div class="cfxw-quote">「' + esc(String(m.quote || '').slice(0, 90)) + '」</div>' : '') +
       (m.tool === 'text' ? '<input class="cfxw-input" data-f="textValue" value="' + esc(m.textValue || '') + '" placeholder="原文上显示的文字"/>' : '') +
       '<textarea class="cfxw-ta" placeholder="' + (typeLabel(m) === '批注' && m.type === 'shape' ? '写批注内容，这条会随消息回到对话' : '写你的意见…（所有标注都会作为「需要修改」发送）') + '">' + esc(m.body || '') + '</textarea>' +
@@ -637,11 +653,12 @@
     }
   }
   function buildHud() {
+    var COLOR_NAMES = { yellow: '标注黄', red: '印章红', blue: '审阅蓝', green: '校对绿' };
     hud.innerHTML = '<div class="cfxw-tools">' + TOOLS.map(function (t) {
-      return '<button data-tool="' + t.id + '" title="' + t.label + ' (' + t.key + ')"><svg viewBox="0 0 16 16">' + t.icon + '</svg><i>' + t.key + '</i></button>';
+      return '<button data-tool="' + t.id + '" data-tip="' + t.label + ' · ' + t.key + '" aria-label="' + t.label + '"><svg viewBox="0 0 16 16">' + t.icon + '</svg><i>' + t.key + '</i></button>';
     }).join('') + '</div><span class="cfxw-sep"></span>' +
-      Object.keys(COLORS).map(function (k) { return '<button class="cfxw-color" data-color="' + k + '" style="background:' + COLORS[k] + '"></button>'; }).join('') +
-      '<span class="cfxw-sep"></span><button class="cfxw-undo" title="撤销 ⌘Z">↺</button>';
+      Object.keys(COLORS).map(function (k) { return '<button class="cfxw-color" data-color="' + k + '" data-tip="' + (COLOR_NAMES[k] || k) + '" aria-label="' + (COLOR_NAMES[k] || k) + '" style="background:' + COLORS[k] + '"></button>'; }).join('') +
+      '<span class="cfxw-sep"></span><button class="cfxw-undo" data-tip="撤销 · ⌘Z" aria-label="撤销">↺</button>';
     hud.querySelectorAll('[data-tool]').forEach(function (b) { b.addEventListener('click', function () { setTool(b.dataset.tool); }); });
     hud.querySelectorAll('.cfxw-color').forEach(function (b) { b.addEventListener('click', function () { setColor(b.dataset.color); }); });
     hud.querySelector('.cfxw-undo').addEventListener('click', undo);
@@ -815,14 +832,14 @@
     railList.innerHTML = groups.map(function (g) {
       var cards = g.marks.map(function (m) {
         if (m.type === 'image') {
-          return '<div class="cfxw-card cfxw-card-shot' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">截图</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" title="删除 ' + m.id + '">×</button></div>' +
+          return '<div class="cfxw-card cfxw-card-shot' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">截图</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button></div>' +
             '<img class="cfxw-shot" src="' + esc(m.screenshot || '') + '" alt="粘贴的截图" loading="lazy" />' +
             '<textarea class="cfxw-shot-note" rows="2" placeholder="给截图写一句说明（可选）">' + esc(m.body || '') + '</textarea>' +
             (m.path ? '<div class="cfxw-card-b muted" style="font-size:9px">已写入本地，可随消息交给 agent</div>' : '') +
             '</div>';
         }
         var ex = m.type === 'text' ? m.quote : (m.tool === 'note' ? '页面批注点' : '页面区域');
-        return '<div class="cfxw-card' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" title="删除 ' + m.id + '">×</button></div>' +
+        return '<div class="cfxw-card' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button></div>' +
           (ex ? '<div class="cfxw-card-q">' + esc(String(ex).slice(0, 64)) + '</div>' : '') +
           (m.body ? '<div class="cfxw-card-b">' + esc(m.body) + '</div>' : '<div class="cfxw-card-b muted">（未写意见，仅标记）</div>') + '</div>';
       }).join('');

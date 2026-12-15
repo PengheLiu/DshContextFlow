@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.12';
+    const BUILD = '0.6.13';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -286,6 +286,24 @@ window.__ModuleLoader__.load({
         toastEl.textContent = msg; toastEl.classList.add('show');
         clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
       }
+      /* ---- 自定义中文提示：悬停 / 聚焦图标时立即显示 ---- */
+      const tipEl = $('.cfx-tip');
+      let tipFor = null;
+      function showTip(el) {
+        if (!tipEl || !el || !el.dataset || !el.dataset.tip) return;
+        tipFor = el; tipEl.textContent = el.dataset.tip; tipEl.classList.add('show');
+        const r = el.getBoundingClientRect();
+        const tw = tipEl.offsetWidth || 60, th = tipEl.offsetHeight || 22;
+        let x = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left + r.width / 2 - tw / 2));
+        let y = r.top - th - 8; if (y < 8) y = r.bottom + 8;
+        tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px';
+      }
+      function hideTip() { tipFor = null; if (tipEl) tipEl.classList.remove('show'); }
+      root.addEventListener('mouseover', (e) => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t && root.contains(t)) showTip(t); });
+      root.addEventListener('mouseout', (e) => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t && (!e.relatedTarget || !t.contains(e.relatedTarget))) hideTip(); });
+      root.addEventListener('focusin', (e) => { const t = e.target.closest && e.target.closest('[data-tip]'); if (t) showTip(t); });
+      root.addEventListener('focusout', hideTip);
+      root.addEventListener('mousedown', hideTip, true);
 
       /* ---- persistence（版本绑定：标注只属于它所审阅的那个文件版本） ---- */
       function shortVersion(v) { return v ? String(v).slice(0, 8) : '未知'; }
@@ -647,16 +665,17 @@ window.__ModuleLoader__.load({
       function buildHud() {
         const tools = TOOLS.map((t) => {
           const sep = t.id === 'note' ? '<span class="cfx-sep"></span>' : '';
-          return sep + '<button class="cfx-tool" data-tool="' + t.id + '" title="' + t.label + ' (' + t.key + ')">' +
+          return sep + '<button class="cfx-tool" data-tool="' + t.id + '" data-tip="' + t.label + ' · ' + t.key + '" aria-label="' + t.label + '">' +
             '<svg viewBox="0 0 16 16">' + t.icon + '</svg><i>' + t.key + '</i></button>';
         }).join('');
-        const colors = Object.keys(COLORS).map((k) => '<button class="cfx-color" data-color="' + k + '" style="background:' + COLORS[k] + '" title="' + k + '"></button>').join('');
+        const COLOR_NAMES = { yellow: '标注黄', red: '印章红', blue: '审阅蓝', green: '校对绿' };
+        const colors = Object.keys(COLORS).map((k) => '<button class="cfx-color" data-color="' + k + '" data-tip="' + (COLOR_NAMES[k] || k) + '" aria-label="' + (COLOR_NAMES[k] || k) + '" style="background:' + COLORS[k] + '"></button>').join('');
         hudEl.innerHTML = '<div class="cfx-tools">' + tools + '</div><span class="cfx-sep"></span>' + colors +
           '<span class="cfx-sep"></span>' +
-          '<button class="cfx-icobtn" data-act="zoom-out" title="缩小 ⌘−">−</button>' +
-          '<button class="cfx-zoom-label" data-act="zoom-reset" title="恢复 100%">100%</button>' +
-          '<button class="cfx-icobtn" data-act="zoom-in" title="放大 ⌘+">＋</button>' +
-          '<span class="cfx-sep"></span><button class="cfx-icobtn" data-act="undo" title="撤销 ⌘Z">↺</button>';
+          '<button class="cfx-icobtn" data-act="zoom-out" data-tip="缩小 · ⌘−" aria-label="缩小">−</button>' +
+          '<button class="cfx-zoom-label" data-act="zoom-reset" data-tip="恢复 100%" aria-label="恢复 100%">100%</button>' +
+          '<button class="cfx-icobtn" data-act="zoom-in" data-tip="放大 · ⌘+" aria-label="放大">＋</button>' +
+          '<span class="cfx-sep"></span><button class="cfx-icobtn" data-act="undo" data-tip="撤销 · ⌘Z" aria-label="撤销">↺</button>';
         hudEl.querySelectorAll('[data-tool]').forEach((b) => b.addEventListener('click', () => setTool(b.dataset.tool)));
         hudEl.querySelectorAll('.cfx-color').forEach((b) => b.addEventListener('click', () => setColor(b.dataset.color)));
         hudEl.querySelector('[data-act="undo"]').addEventListener('click', undo);
@@ -889,10 +908,10 @@ window.__ModuleLoader__.load({
             } else if (m.tool === 'number') {
               shape = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
               shape.setAttribute('cx', gm.x * box.w); shape.setAttribute('cy', gm.y * box.h); shape.setAttribute('r', 12);
-              shape.setAttribute('fill', color); shape.setAttribute('fill-opacity', '.18'); shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.2);
+              shape.setAttribute('fill', '#FFFDF9'); shape.setAttribute('stroke', color); shape.setAttribute('stroke-width', 1.2); shape.setAttribute('vector-effect', 'non-scaling-stroke');
               const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
               t.setAttribute('x', gm.x * box.w); t.setAttribute('y', gm.y * box.h + 4); t.setAttribute('text-anchor', 'middle');
-              t.setAttribute('font-size', 11); t.setAttribute('font-weight', 700); t.setAttribute('fill', color); t.textContent = String(m.number || '');
+              t.setAttribute('font-size', 11); t.setAttribute('font-weight', 700); t.setAttribute('fill', '#1B1915'); t.textContent = String(m.number || '');
               g.appendChild(t);
             } else if (m.tool === 'text') {
               shape = document.createElementNS('http://www.w3.org/2000/svg', 'text');
@@ -1254,7 +1273,7 @@ window.__ModuleLoader__.load({
         const status = mark.status === 'sent' ? '<span class="cfx-stt">已发送</span>' : '';
         popEl.innerHTML =
           '<div class="cfx-pop-head"><span class="cfx-rid">' + mark.id + '</span><span class="cfx-type">' + typeLabel(mark) + '</span>' + status +
-          '<span style="flex:1"></span><button class="cfx-del" data-act="del">删除此条</button></div>' +
+          '<span style="flex:1"></span><button class="cfx-del" data-act="del" data-tip="删除这条标注" aria-label="删除">×</button></div>' +
           (isText ? '<div class="cfx-quote">「' + esc(mark.quote.slice(0, 90)) + '」</div>' : '') +
           (isText ? '<div class="cfx-seg" data-style><button data-style="highlight" class="' + (mark.tool === 'highlight' || mark.tool === 'note' ? 'on' : '') + '">高亮</button><button data-style="underline" class="' + (mark.tool === 'underline' ? 'on' : '') + '">下划线</button><button data-style="strike" class="' + (mark.tool === 'strike' ? 'on' : '') + '">删除线</button></div>' : '') +
           (!isText && mark.tool === 'text' ? '<div class="cfx-field-label">原文上显示的文字</div><input class="cfx-input" data-field="textValue" value="' + esc(mark.textValue || '') + '" placeholder="输入后原文上会实时显示"/>' : '') +
@@ -1371,7 +1390,7 @@ window.__ModuleLoader__.load({
             return '<div class="cfx-card cfx-card-shot' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '">' +
               '<div class="cfx-card-top"><span class="cfx-rid">' + m.id + '</span><span class="cfx-type">截图</span><span class="cfx-dot" style="background:' + COLORS[m.color] + '"></span><span style="flex:1"></span>' +
               '<span class="cfx-stt">' + (m.status === 'sent' ? '已发送' : '待发送') + '</span>' +
-              (state.historyView ? '' : '<button class="cfx-card-x" type="button" data-del="' + m.id + '" title="删除 ' + m.id + '">×</button>') + '</div>' +
+              (state.historyView ? '' : '<button class="cfx-card-x" type="button" data-del="' + m.id + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button>') + '</div>' +
               '<img class="cfx-shot" src="' + esc(m.screenshot || '') + '" alt="粘贴的截图" loading="lazy" />' +
               '<textarea class="cfx-shot-note" rows="2" placeholder="给截图写一句说明（可选）"' + (state.historyView ? ' readonly' : '') + '>' + esc(m.body || '') + '</textarea>' +
               (m.path ? '<div class="cfx-card-s cfx-shot-path" title="' + esc(m.path) + '">已写入本地，可随消息交给 agent</div>' : '') +
@@ -1381,7 +1400,7 @@ window.__ModuleLoader__.load({
           return '<div class="cfx-card' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '">' +
             '<div class="cfx-card-top"><span class="cfx-rid">' + m.id + '</span><span class="cfx-type">' + typeLabel(m) + '</span>' +
             '<span class="cfx-dot" style="background:' + COLORS[m.color] + '"></span><span style="flex:1"></span>' + (m.status === 'sent' ? '<span class="cfx-stt">已发送</span>' : '') +
-            (state.historyView ? '' : '<button class="cfx-card-x" type="button" data-del="' + m.id + '" title="删除 ' + m.id + '">×</button>') + '</div>' +
+            (state.historyView ? '' : '<button class="cfx-card-x" type="button" data-del="' + m.id + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button>') + '</div>' +
             (excerpt ? '<div class="cfx-card-q">' + esc(String(excerpt).slice(0, 70)) + '</div>' : '') +
             (m.body ? '<div class="cfx-card-b">' + esc(m.body) + '</div>' : '<div class="cfx-card-b muted">（未写意见，仅标记）</div>') +
             (m.suggestion ? '<div class="cfx-card-s">建议改为：' + esc(m.suggestion) + '</div>' : '') +
@@ -2013,6 +2032,13 @@ window.__ModuleLoader__.load({
 
 .cfx-card-x{border:0;background:transparent;color:var(--cfx-ink-3);font:14px/1 var(--cfx-font-ui);cursor:pointer;padding:0 2px 1px;line-height:1;border-radius:2px;margin-left:2px}
 .cfx-card-x:hover{color:#A84236;background:var(--cfx-sand-2)}
+
+.cfx-card-x{color:#C1442E;font-size:15px}
+.cfx-card-x:hover{color:#8F2F20;background:#F5E0D8}
+.cfx-del{color:#C1442E;font-size:16px;line-height:1;width:22px;height:22px;padding:0 2px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center}
+.cfx-del:hover{background:#F5E0D8;color:#8F2F20}
+.cfx-tip{position:fixed;z-index:4500;background:#1B1915;color:#FFFDF9;font:11px/1.4 var(--cfx-font-ui);padding:5px 8px;border-radius:4px;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s ease,transform .12s ease;white-space:nowrap;box-shadow:0 6px 18px -8px rgba(27,25,21,.55)}
+.cfx-tip.show{opacity:1;transform:none}
 `;
     function TEMPLATE(L2, name) {
       return '<style>' + CSS + '</style>' +
@@ -2030,7 +2056,7 @@ window.__ModuleLoader__.load({
         '<div class="cfx-rail-list"></div>' +
         '<div class="cfx-rail-foot"><button class="cfx-paste-btn" type="button">＋ 粘贴截图</button><button class="cfx-send" disabled>发送</button><div class="cfx-hintfoot">发送后回到当前对话 · 也可按 ⌘/Ctrl+V</div></div></aside></div>' +
         '<div class="cfx-hud"></div>' +
-        '<div class="cfx-selpop"></div><div class="cfx-pop"></div><div class="cfx-toast"></div>' +
+        '<div class="cfx-selpop"></div><div class="cfx-pop"></div><div class="cfx-toast"></div><div class="cfx-tip"></div>' +
         '</div>';
     }
 
