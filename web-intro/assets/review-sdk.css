@@ -199,3 +199,11 @@ html.cfxw-text-mode{cursor:text}
 #cfx-web-root .cfxw-del:hover{background:#F5E0D8;color:#8F2F20}
 #cfx-web-root .cfxw-tip{position:fixed;z-index:2147483500;background:#1B1915;color:#FFFDF9;font:11px/1.4 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:5px 8px;border-radius:4px;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s ease,transform .12s ease;white-space:nowrap;box-shadow:0 6px 18px -8px rgba(27,25,21,.55)}
 #cfx-web-root .cfxw-tip.show{opacity:1;transform:none}
+
+/* 0.6.16 批注卡片：与海报「R1 · 高亮 · 第 3 页」样式对齐 */
+#cfx-web-root .cfxw-card{border:1px solid #DCD3BF;border-radius:2px;background:#FFFFFF;padding:10px 12px;margin-bottom:8px}
+#cfx-web-root .cfxw-card:hover{background:#F3ECDE;border-color:#BFB199}
+#cfx-web-root .cfxw-card.on{background:#EDE4D2;border-color:#BFB199;box-shadow:inset 2px 0 0 #1B1915}
+#cfx-web-root .cfxw-card-head{font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:500;color:#C1442E;letter-spacing:.04em;line-height:1.5}
+#cfx-web-root .cfxw-card-top{gap:6px}
+#cfx-web-root .cfxw-pop-title{font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:500;color:#C1442E;letter-spacing:.04em}

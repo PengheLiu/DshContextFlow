@@ -296,6 +296,12 @@
     var map = { highlight: '高亮', underline: '下划线', strike: '删除线', note: '批注', rect: '矩形', ellipse: '椭圆', arrow: '箭头', line: '直线', pen: '画笔', number: '序号', text: '文字' };
     return map[m.tool] || '标注';
   }
+  function markHeadline(m) {
+    var s = m.id + ' · ' + typeLabel(m);
+    if (m.type === 'image') return s;
+    s += ' · ' + pageTitle(m.page || routeOf());
+    return s;
+  }
 
   function render() {
     var box = contentBox();
@@ -410,7 +416,7 @@
     state.pop = m;
     var isText = m.type === 'text';
     pop.innerHTML =
-      '<div class="cfxw-pop-head"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span style="flex:1"></span><button class="cfxw-del" data-tip="删除这条标注" aria-label="删除">×</button></div>' +
+      '<div class="cfxw-pop-head"><span class="cfxw-pop-title">' + esc(markHeadline(m)) + '</span><span style="flex:1"></span><button class="cfxw-del" data-tip="删除这条标注" aria-label="删除">×</button></div>' +
       (isText ? '<div class="cfxw-quote">「' + esc(String(m.quote || '').slice(0, 90)) + '」</div>' : '') +
       (m.tool === 'text' ? '<input class="cfxw-input" data-f="textValue" value="' + esc(m.textValue || '') + '" placeholder="原文上显示的文字"/>' : '') +
       '<textarea class="cfxw-ta" placeholder="' + (typeLabel(m) === '批注' && m.type === 'shape' ? '写批注内容，这条会随消息回到对话' : '写你的意见…（所有标注都会作为「需要修改」发送）') + '">' + esc(m.body || '') + '</textarea>' +
@@ -832,15 +838,13 @@
     railList.innerHTML = groups.map(function (g) {
       var cards = g.marks.map(function (m) {
         if (m.type === 'image') {
-          return '<div class="cfxw-card cfxw-card-shot' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">截图</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button></div>' +
+          return '<div class="cfxw-card cfxw-card-shot' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-card-head">' + esc(markHeadline(m)) + '</span><span style="flex:1"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button></div>' +
             '<img class="cfxw-shot" src="' + esc(m.screenshot || '') + '" alt="粘贴的截图" loading="lazy" />' +
             '<textarea class="cfxw-shot-note" rows="2" placeholder="给截图写一句说明（可选）">' + esc(m.body || '') + '</textarea>' +
             (m.path ? '<div class="cfxw-card-b muted" style="font-size:9px">已写入本地，可随消息交给 agent</div>' : '') +
             '</div>';
         }
-        var ex = m.type === 'text' ? m.quote : (m.tool === 'note' ? '页面批注点' : '页面区域');
-        return '<div class="cfxw-card' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-rid">' + m.id + '</span><span class="cfxw-type">' + typeLabel(m) + '</span><span class="cfxw-dot" style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button></div>' +
-          (ex ? '<div class="cfxw-card-q">' + esc(String(ex).slice(0, 64)) + '</div>' : '') +
+        return '<div class="cfxw-card' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-card-head">' + esc(markHeadline(m)) + '</span><span style="flex:1"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button></div>' +
           (m.body ? '<div class="cfxw-card-b">' + esc(m.body) + '</div>' : '<div class="cfxw-card-b muted">（未写意见，仅标记）</div>') + '</div>';
       }).join('');
       return '<div class="cfxw-group"><div class="cfxw-group-head"><span>' + esc(g.page.title) + '</span><em>' + g.marks.length + ' 条</em></div>' + cards + '</div>';

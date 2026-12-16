@@ -207,7 +207,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.15';
+    const BUILD = '0.6.17';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -1274,7 +1274,7 @@ window.__ModuleLoader__.load({
         const isText = mark.type === 'text';
         const status = mark.status === 'sent' ? '<span class="cfx-stt">已发送</span>' : '';
         popEl.innerHTML =
-          '<div class="cfx-pop-head"><span class="cfx-rid">' + mark.id + '</span><span class="cfx-type">' + typeLabel(mark) + '</span>' + status +
+          '<div class="cfx-pop-head"><span class="cfx-pop-title">' + esc(markHeadline(mark)) + '</span>' + status +
           '<span style="flex:1"></span><button class="cfx-del" data-act="del" data-tip="删除这条标注" aria-label="删除">×</button></div>' +
           (isText ? '<div class="cfx-quote">「' + esc(mark.quote.slice(0, 90)) + '」</div>' : '') +
           (isText ? '<div class="cfx-seg" data-style><button data-style="highlight" class="' + (mark.tool === 'highlight' || mark.tool === 'note' ? 'on' : '') + '">高亮</button><button data-style="underline" class="' + (mark.tool === 'underline' ? 'on' : '') + '">下划线</button><button data-style="strike" class="' + (mark.tool === 'strike' ? 'on' : '') + '">删除线</button></div>' : '') +
@@ -1374,6 +1374,16 @@ window.__ModuleLoader__.load({
         if (m.type === 'text') return { highlight: '高亮', underline: '下划线', strike: '删除线', note: '批注' }[m.tool] || '文本';
         return { rect: '矩形', ellipse: '椭圆', arrow: '箭头', line: '直线', pen: '画笔', number: '序号', text: '文字', note: '批注' }[m.tool] || '图形';
       }
+      function markHeadline(m) {
+        let s = m.id + ' · ' + typeLabel(m);
+        if (m.type === 'image') return s;
+        if (m.type === 'text') {
+          s += paged() ? ' · ' + pageLabel(m) : ' · 约第 ' + lineOfQuote(m.quote) + ' 行';
+        } else {
+          s += ' · ' + areaSuffix(m);
+        }
+        return s;
+      }
 
       /* ---- 索引栏 ---- */
       function renderRail() {
@@ -1390,7 +1400,7 @@ window.__ModuleLoader__.load({
         railListEl.innerHTML = list.map((m) => {
           if (m.type === 'image') {
             return '<div class="cfx-card cfx-card-shot' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '">' +
-              '<div class="cfx-card-top"><span class="cfx-rid">' + m.id + '</span><span class="cfx-type">截图</span><span class="cfx-dot" style="background:' + COLORS[m.color] + '"></span><span style="flex:1"></span>' +
+              '<div class="cfx-card-top"><span class="cfx-card-head">' + esc(markHeadline(m)) + '</span><span style="flex:1"></span>' +
               '<span class="cfx-stt">' + (m.status === 'sent' ? '已发送' : '待发送') + '</span>' +
               (state.historyView ? '' : '<button class="cfx-card-x" type="button" data-del="' + m.id + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button>') + '</div>' +
               '<img class="cfx-shot" src="' + esc(m.screenshot || '') + '" alt="粘贴的截图" loading="lazy" />' +
@@ -1398,12 +1408,9 @@ window.__ModuleLoader__.load({
               (m.path ? '<div class="cfx-card-s cfx-shot-path" title="' + esc(m.path) + '">已写入本地，可随消息交给 agent</div>' : '') +
               '</div>';
           }
-          const excerpt = m.type === 'text' ? (paged() ? pageLabel(m) + ' · ' + m.quote : m.quote) : (m.tool === 'text' ? m.textValue : (m.tool === 'note' ? areaSuffix(m) + ' · 批注框' : areaSuffix(m) + ' · ' + typeLabel(m)));
           return '<div class="cfx-card' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '">' +
-            '<div class="cfx-card-top"><span class="cfx-rid">' + m.id + '</span><span class="cfx-type">' + typeLabel(m) + '</span>' +
-            '<span class="cfx-dot" style="background:' + COLORS[m.color] + '"></span><span style="flex:1"></span>' + (m.status === 'sent' ? '<span class="cfx-stt">已发送</span>' : '') +
+            '<div class="cfx-card-top"><span class="cfx-card-head">' + esc(markHeadline(m)) + '</span><span style="flex:1"></span>' + (m.status === 'sent' ? '<span class="cfx-stt">已发送</span>' : '') +
             (state.historyView ? '' : '<button class="cfx-card-x" type="button" data-del="' + m.id + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button>') + '</div>' +
-            (excerpt ? '<div class="cfx-card-q">' + esc(String(excerpt).slice(0, 70)) + '</div>' : '') +
             (m.body ? '<div class="cfx-card-b">' + esc(m.body) + '</div>' : '<div class="cfx-card-b muted">（未写意见，仅标记）</div>') +
             (m.suggestion ? '<div class="cfx-card-s">建议改为：' + esc(m.suggestion) + '</div>' : '') +
             '</div>';
@@ -2041,6 +2048,14 @@ window.__ModuleLoader__.load({
 .cfx-del:hover{background:#F5E0D8;color:#8F2F20}
 .cfx-tip{position:fixed;z-index:4500;background:#1B1915;color:#FFFDF9;font:11px/1.4 var(--cfx-font-ui);padding:5px 8px;border-radius:4px;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s ease,transform .12s ease;white-space:nowrap;box-shadow:0 6px 18px -8px rgba(27,25,21,.55)}
 .cfx-tip.show{opacity:1;transform:none}
+
+.cfx-card{border:1px solid #DCD3BF;border-radius:2px;background:#FFFFFF;padding:10px 12px;margin-bottom:8px;gap:6px}
+.cfx-card:hover{background:var(--cfx-sand);border-color:var(--cfx-line-3)}
+.cfx-card.on{background:var(--cfx-sand-2);border-color:var(--cfx-line-3);box-shadow:inset 2px 0 0 var(--cfx-ink)}
+.cfx-card-head{font-family:var(--cfx-font-mono);font-size:10px;font-weight:500;color:#C1442E;letter-spacing:.04em;line-height:1.5}
+.cfx-card-top{gap:6px}
+.cfx-card-x{color:#C1442E}
+.cfx-pop-title{font-family:var(--cfx-font-mono);font-size:10px;font-weight:500;color:#C1442E;letter-spacing:.04em}
 `;
     function TEMPLATE(L2, name) {
       return '<style>' + CSS + '</style>' +

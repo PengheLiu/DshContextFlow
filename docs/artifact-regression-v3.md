@@ -1,7 +1,7 @@
 # 回流 · Context Flow — 全格式 UI 回归（V3）
 
 - 日期：2026-12-12
-- Client / Host：`0.6.15`
+- Client / Host：`0.6.17`
 - Web SDK：同步 `0.6.4` 交互，并修复子路径路由（GitHub Pages `/DshContextFlow/`）
 - 回归方式：真实 Client `mountWorkspace` + 浏览器 harness；Host 页图与 token 使用 mock，逐类型执行同一套断言；Web SDK 直接加载站点实测
 
@@ -102,6 +102,13 @@
 
 - 圆形序号半径 10px（直径 20px），与批注气泡约 20px 宽对齐；
 - 两类编号统一：`font-size 10px`、`font-weight 600`、`#4A4338`；
+- 文件端与 Web SDK 同步。
+
+## 批注卡片样式（0.6.17）
+
+- 右栏批注条目改为白底卡片：`#FFFFFF` + `#DCD3BF` 1px 发丝边 + 10/12px 内边距；
+- 卡片标题行统一为红色等宽 `R1 · 高亮 · 第 3 页`，正文在下方；
+- 气泡标题行也使用同一行红色标题；删除仍为右上角红色 `×`；
 - 文件端与 Web SDK 同步。
 
 ## 说明
