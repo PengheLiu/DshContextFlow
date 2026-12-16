@@ -25,6 +25,7 @@
     { route: BASE_PATH + 'roadmap.html', title: '路线图' }
   ];
   var COLORS = { yellow: '#C9A227', red: '#C66A5C', blue: '#6F91BA', green: '#7E9F83' };
+  var COLOR_NAMES = { yellow: '标注黄', red: '印章红', blue: '审阅蓝', green: '校对绿' };
   var TOOLS = [
     { id: 'select', label: '选择', key: 'V', icon: '<path d="M3 2l9 9-4 .6 1.8 3.4-1.7.9L6.3 12.5 3 15z"/>' },
     { id: 'highlight', label: '高亮', key: 'H', icon: '<rect x="2.5" y="9" width="9" height="3.4" rx="1" fill="currentColor"/><path d="M12 3.2l1.4 1.4-5.6 5.6-1.6.4.4-1.6z" fill="currentColor"/>' },
@@ -301,6 +302,26 @@
     if (m.type === 'image') return s;
     s += ' · ' + pageTitle(m.page || routeOf());
     return s;
+  }
+  function headParts(m) {
+    var h = markHeadline(m), i = h.indexOf(' · ');
+    return i < 0 ? { id: h, rest: '' } : { id: h.slice(0, i), rest: h.slice(i) };
+  }
+  function markGlyph(m) {
+    if (m.type === 'image') return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1.2" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="5.8" cy="6.4" r="1.25" fill="currentColor"/><path d="M3.6 11.6l3-3 2 2 1.8-1.8 2 2.8" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var t = TOOLS.filter(function (x) { return x.id === m.tool && x.id !== 'select'; })[0];
+    if (!t) t = TOOLS.filter(function (x) { return x.id === 'note'; })[0];
+    return '<svg viewBox="0 0 16 16" aria-hidden="true">' + (t ? t.icon : '') + '</svg>';
+  }
+  function cardHead(m) {
+    var hp = headParts(m);
+    return '<div class="cfxw-card-top"><span class="cfxw-card-glyph" style="color:' + (COLORS[m.color] || COLORS.yellow) + '">' + markGlyph(m) + '</span>' +
+      '<span class="cfxw-card-head"><b>' + esc(hp.id) + '</b><span>' + esc(hp.rest) + '</span></span><span style="flex:1"></span>' +
+      '<button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button></div>';
+  }
+  function cardFoot(m) {
+    return '<div class="cfxw-card-foot"><span class="cfxw-card-color"><i style="background:' + (COLORS[m.color] || COLORS.yellow) + '"></i>' + (COLOR_NAMES[m.color] || '') + '</span>' +
+      '<span class="cfxw-stt">' + (m.status === 'sent' ? '已发送' : '待发送') + '</span></div>';
   }
 
   function render() {
@@ -661,7 +682,6 @@
     }
   }
   function buildHud() {
-    var COLOR_NAMES = { yellow: '标注黄', red: '印章红', blue: '审阅蓝', green: '校对绿' };
     hud.innerHTML = '<div class="cfxw-tools">' + TOOLS.map(function (t) {
       return '<button data-tool="' + t.id + '" data-tip="' + t.label + ' · ' + t.key + '" aria-label="' + t.label + '"><svg viewBox="0 0 16 16">' + t.icon + '</svg><i>' + t.key + '</i></button>';
     }).join('') + '</div><span class="cfxw-sep"></span>' +
@@ -839,15 +859,18 @@
     }
     railList.innerHTML = groups.map(function (g) {
       var cards = g.marks.map(function (m) {
+        var spine = 'style="--cfxw-card-color:' + (COLORS[m.color] || COLORS.yellow) + '"';
         if (m.type === 'image') {
-          return '<div class="cfxw-card cfxw-card-shot' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-card-head">' + esc(markHeadline(m)) + '</span><span style="flex:1"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button></div>' +
+          return '<div class="cfxw-card cfxw-card-shot' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '" ' + spine + '>' + cardHead(m) +
             '<img class="cfxw-shot" src="' + esc(m.screenshot || '') + '" alt="粘贴的截图" loading="lazy" />' +
             '<textarea class="cfxw-shot-note" rows="2" placeholder="给截图写一句说明（可选）">' + esc(m.body || '') + '</textarea>' +
             (m.path ? '<div class="cfxw-card-b muted" style="font-size:9px">已写入本地，可随消息交给 agent</div>' : '') +
-            '</div>';
+            cardFoot(m) + '</div>';
         }
-        return '<div class="cfxw-card' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '"><div class="cfxw-card-top"><span class="cfxw-card-head">' + esc(markHeadline(m)) + '</span><span style="flex:1"></span><button class="cfxw-card-x" type="button" data-del="' + m.id + '" data-page="' + esc(m.page || '') + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button></div>' +
-          (m.body ? '<div class="cfxw-card-b">' + esc(m.body) + '</div>' : '<div class="cfxw-card-b muted">（未写意见，仅标记）</div>') + '</div>';
+        var quote = m.type === 'text' && m.quote ? '<div class="cfxw-card-q"><span class="cfxw-card-q-tag">引用</span><span class="cfxw-card-q-text">' + esc(String(m.quote).slice(0, 90)) + '</span></div>' : '';
+        return '<div class="cfxw-card' + (m.page !== routeOf() ? ' other' : '') + '" data-id="' + m.id + '" data-page="' + esc(m.page || '') + '" ' + spine + '>' + cardHead(m) + quote +
+          (m.body ? '<div class="cfxw-card-b">' + esc(m.body) + '</div>' : '<div class="cfxw-card-b muted">（未写意见，仅标记）</div>') +
+          (m.suggestion ? '<div class="cfxw-card-s"><b>建议改为</b>' + esc(m.suggestion) + '</div>' : '') + cardFoot(m) + '</div>';
       }).join('');
       return '<div class="cfxw-group"><div class="cfxw-group-head"><span>' + esc(g.page.title) + '</span><em>' + g.marks.length + ' 条</em></div>' + cards + '</div>';
     }).join('');

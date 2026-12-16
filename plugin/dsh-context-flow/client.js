@@ -28,6 +28,7 @@ window.__ModuleLoader__.load({
     /* ================= 小工具 ================= */
     const COLORS = { yellow: '#C9A227', red: '#C66A5C', blue: '#6F91BA', green: '#7E9F83' };
     const COLOR_RGBA = { yellow: 'rgba(201,162,39,.34)', red: 'rgba(198,106,92,.15)', blue: 'rgba(111,145,186,.15)', green: 'rgba(126,159,131,.15)' };
+    const COLOR_LABELS = { yellow: '标注黄', red: '印章红', blue: '审阅蓝', green: '校对绿' };
     const TOOLS = [
       { id: 'select', key: 'V', label: '选择', icon: '<path d="M3 2l9 9-4 .6 1.8 3.4-1.7.9L6.3 12.5 3 15z" fill="currentColor"/>' },
       { id: 'highlight', key: 'H', label: '高亮', icon: '<rect x="2.5" y="9" width="9" height="3.4" rx="1" fill="currentColor"/><path d="M12 3.2l1.4 1.4-5.6 5.6-1.6.4.4-1.6z" fill="currentColor"/>' },
@@ -207,7 +208,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ================= 文案 ================= */
-    const BUILD = '0.6.18';
+    const BUILD = '0.6.19';
     const L = {
       brand: '回流 · Context Flow',
       subtitle: '把审阅意见变成上下文，回送到当前对话',
@@ -668,8 +669,7 @@ window.__ModuleLoader__.load({
           return sep + '<button class="cfx-tool" data-tool="' + t.id + '" data-tip="' + t.label + ' · ' + t.key + '" aria-label="' + t.label + '">' +
             '<svg viewBox="0 0 16 16">' + t.icon + '</svg><i>' + t.key + '</i></button>';
         }).join('');
-        const COLOR_NAMES = { yellow: '标注黄', red: '印章红', blue: '审阅蓝', green: '校对绿' };
-        const colors = Object.keys(COLORS).map((k) => '<button class="cfx-color" data-color="' + k + '" data-tip="' + (COLOR_NAMES[k] || k) + '" aria-label="' + (COLOR_NAMES[k] || k) + '" style="background:' + COLORS[k] + '"></button>').join('');
+        const colors = Object.keys(COLORS).map((k) => '<button class="cfx-color" data-color="' + k + '" data-tip="' + (COLOR_LABELS[k] || k) + '" aria-label="' + (COLOR_LABELS[k] || k) + '" style="background:' + COLORS[k] + '"></button>').join('');
         hudEl.innerHTML = '<div class="cfx-tools">' + tools + '</div><span class="cfx-sep"></span>' + colors +
           '<span class="cfx-sep"></span>' +
           '<button class="cfx-icobtn" data-act="zoom-out" data-tip="缩小 · ⌘−" aria-label="缩小">−</button>' +
@@ -1386,6 +1386,30 @@ window.__ModuleLoader__.load({
         }
         return s;
       }
+      function headParts(m) {
+        const h = markHeadline(m);
+        const i = h.indexOf(' · ');
+        return i < 0 ? { id: h, rest: '' } : { id: h.slice(0, i), rest: h.slice(i) };
+      }
+      function markGlyph(m) {
+        if (m.type === 'image') return '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3" width="11.6" height="10" rx="1.2" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="5.8" cy="6.4" r="1.25" fill="currentColor"/><path d="M3.6 11.6l3-3 2 2 1.8-1.8 2 2.8" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        const id = m.type === 'text' ? m.tool : m.tool;
+        const t = TOOLS.find((x) => x.id === id && id !== 'select');
+        return '<svg viewBox="0 0 16 16" aria-hidden="true">' + (t ? t.icon : TOOLS.find((x) => x.id === 'note').icon) + '</svg>';
+      }
+      function cardHead(m, showDelete) {
+        const hp = headParts(m);
+        return '<div class="cfx-card-top">' +
+          '<span class="cfx-card-glyph" style="color:' + COLORS[m.color] + '">' + markGlyph(m) + '</span>' +
+          '<span class="cfx-card-head"><b>' + esc(hp.id) + '</b><span>' + esc(hp.rest) + '</span></span>' +
+          '<span style="flex:1"></span>' +
+          (showDelete ? '<button class="cfx-card-x" type="button" data-del="' + m.id + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button>' : '') +
+          '</div>';
+      }
+      function cardFoot(m) {
+        return '<div class="cfx-card-foot"><span class="cfx-card-color"><i style="background:' + COLORS[m.color] + '"></i>' + (COLOR_LABELS[m.color] || '') + '</span>' +
+          '<span class="cfx-stt">' + (m.status === 'sent' ? '已发送' : '待发送') + '</span></div>';
+      }
 
       /* ---- 索引栏 ---- */
       function renderRail() {
@@ -1401,20 +1425,21 @@ window.__ModuleLoader__.load({
         }
         railListEl.innerHTML = list.map((m) => {
           if (m.type === 'image') {
-            return '<div class="cfx-card cfx-card-shot' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '">' +
-              '<div class="cfx-card-top"><span class="cfx-card-head">' + esc(markHeadline(m)) + '</span><span style="flex:1"></span>' +
-              '<span class="cfx-stt">' + (m.status === 'sent' ? '已发送' : '待发送') + '</span>' +
-              (state.historyView ? '' : '<button class="cfx-card-x" type="button" data-del="' + m.id + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button>') + '</div>' +
+            return '<div class="cfx-card cfx-card-shot' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '" style="--cfx-card-color:' + COLORS[m.color] + '">' +
+              cardHead(m, !state.historyView) +
               '<img class="cfx-shot" src="' + esc(m.screenshot || '') + '" alt="粘贴的截图" loading="lazy" />' +
               '<textarea class="cfx-shot-note" rows="2" placeholder="给截图写一句说明（可选）"' + (state.historyView ? ' readonly' : '') + '>' + esc(m.body || '') + '</textarea>' +
               (m.path ? '<div class="cfx-card-s cfx-shot-path" title="' + esc(m.path) + '">已写入本地，可随消息交给 agent</div>' : '') +
+              cardFoot(m) +
               '</div>';
           }
-          return '<div class="cfx-card' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '">' +
-            '<div class="cfx-card-top"><span class="cfx-card-head">' + esc(markHeadline(m)) + '</span><span style="flex:1"></span>' + (m.status === 'sent' ? '<span class="cfx-stt">已发送</span>' : '') +
-            (state.historyView ? '' : '<button class="cfx-card-x" type="button" data-del="' + m.id + '" data-tip="删除 ' + m.id + '" aria-label="删除 ' + m.id + '">×</button>') + '</div>' +
+          const quote = m.type === 'text' && m.quote ? '<div class="cfx-card-q"><span class="cfx-card-q-tag">引用</span><span class="cfx-card-q-text">' + esc(String(m.quote).slice(0, 90)) + '</span></div>' : '';
+          return '<div class="cfx-card' + (m.status === 'sent' ? ' dim' : '') + '" data-id="' + m.id + '" style="--cfx-card-color:' + COLORS[m.color] + '">' +
+            cardHead(m, !state.historyView) +
+            quote +
             (m.body ? '<div class="cfx-card-b">' + esc(m.body) + '</div>' : '<div class="cfx-card-b muted">（未写意见，仅标记）</div>') +
-            (m.suggestion ? '<div class="cfx-card-s">建议改为：' + esc(m.suggestion) + '</div>' : '') +
+            (m.suggestion ? '<div class="cfx-card-s"><b>建议改为</b>' + esc(m.suggestion) + '</div>' : '') +
+            cardFoot(m) +
             '</div>';
         }).join('');
         railListEl.insertAdjacentHTML('beforeend', '<div class="cfx-rail-hint">拖动标注可移动 · Delete 删除 · ⌘/Ctrl+V 粘贴截图</div>');
@@ -1852,20 +1877,32 @@ window.__ModuleLoader__.load({
 .cfx-rail-count{color:var(--cfx-ink-3);font-family:var(--cfx-font-mono);font-size:10px;margin-left:auto}
 .cfx-rail-list{flex:1;overflow:auto;padding:12px 12px 16px;display:flex;flex-direction:column;gap:8px}
 .cfx-empty{color:var(--cfx-ink-3);font-size:12px;text-align:center;padding:32px 16px;line-height:1.9}
-.cfx-card{border:1px solid var(--cfx-rule);background:#FFFFFF;border-radius:2px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
-.cfx-card:hover{background:#FCF8F0;border-color:var(--cfx-line-3)}
-.cfx-card.on{background:var(--cfx-sand-2);border-color:var(--cfx-line-3);box-shadow:inset 2px 0 0 var(--cfx-ink)}
-.cfx-card.dim{opacity:.85}
-.cfx-card-top{display:flex;align-items:center;gap:6px;font-size:10px}
-.cfx-card-head{font-family:var(--cfx-font-mono);font-size:10px;font-weight:500;color:var(--cfx-red);letter-spacing:.04em;line-height:1.5}
+.cfx-card{--cfx-card-color:var(--cfx-red);position:relative;border:1px solid var(--cfx-rule);border-left:3px solid var(--cfx-card-color);background:#FFFFFF;border-radius:2px;padding:11px 12px 10px 13px;display:flex;flex-direction:column;gap:7px;cursor:pointer}
+.cfx-card:hover{background:#FCF8F0;border-color:var(--cfx-line-3);border-left-color:var(--cfx-card-color);transform:translateY(-1px);box-shadow:0 8px 18px -16px rgba(43,35,24,.45)}
+@media (prefers-reduced-motion:reduce){.cfx-card:hover{transform:none}}
+.cfx-card.on{background:var(--cfx-sand-2);border-color:var(--cfx-line-3);border-left-color:var(--cfx-card-color);box-shadow:0 1px 2px rgba(43,35,24,.05)}
+.cfx-card.dim{opacity:.86}
+.cfx-card-top{display:flex;align-items:center;gap:7px;font-size:10px;min-height:18px}
+.cfx-card-glyph{width:16px;height:16px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.cfx-card-glyph svg{width:14px;height:14px;display:block}
+.cfx-card-head{display:flex;align-items:baseline;gap:4px;min-width:0;font-family:var(--cfx-font-mono);font-size:10px;line-height:1.5;color:var(--cfx-ink-3);letter-spacing:.02em}
+.cfx-card-head b{color:var(--cfx-red);font-weight:600;flex:none}
+.cfx-card-head span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cfx-rid{color:var(--cfx-ink-3);font-size:10px;font-family:var(--cfx-font-mono)}
 .cfx-type{background:none;border:0;border-radius:0;padding:0;color:var(--cfx-ink-3);font-size:10px}
 .cfx-dot{width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1px rgba(27,25,21,.1)}
 .cfx-stt{font-family:var(--cfx-font-mono);font-size:9.5px;color:var(--cfx-ink-3)}
-.cfx-card-b{color:var(--cfx-ink);font-size:12.5px;line-height:1.7;white-space:pre-wrap}
+.cfx-card-b{color:var(--cfx-ink);font-size:13px;line-height:1.72;white-space:pre-wrap}
 .cfx-card-b.muted{color:var(--cfx-ink-3)}
-.cfx-card-s{color:var(--cfx-green);font-size:11px;line-height:1.6}
-.cfx-card-q{border-left:2px solid var(--cfx-line-2);padding:1px 8px;color:#5A5245;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cfx-card-s{color:var(--cfx-green);font-size:11.5px;line-height:1.65}
+.cfx-card-s b{display:block;font-family:var(--cfx-font-mono);font-size:8.5px;font-weight:500;letter-spacing:.08em;color:var(--cfx-ink-3);margin-bottom:2px}
+.cfx-card-q{display:flex;gap:8px;border-left:2px solid var(--cfx-line-2);background:#FAF6EE;padding:6px 9px;border-radius:0 2px 2px 0;font-family:var(--cfx-font-display);font-size:12px;line-height:1.7;color:var(--cfx-ink-2)}
+.cfx-card-q-tag{font-family:var(--cfx-font-mono);font-size:8px;letter-spacing:.08em;color:var(--cfx-ink-3);flex:none;padding-top:3px}
+.cfx-card-q-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cfx-card-foot{display:flex;align-items:center;gap:8px;border-top:1px solid var(--cfx-line);padding-top:7px;margin-top:1px;font-family:var(--cfx-font-mono);font-size:9px;color:var(--cfx-ink-3)}
+.cfx-card-color{display:inline-flex;align-items:center;gap:5px}
+.cfx-card-color i{width:6px;height:6px;border-radius:50%;display:block}
+.cfx-card-foot .cfx-stt{margin-left:auto}
 .cfx-card-x{border:0;background:transparent;color:var(--cfx-red);font:15px/1 var(--cfx-font-ui);cursor:pointer;padding:1px 3px 2px;border-radius:2px;margin-left:2px}
 .cfx-card-x:hover{color:var(--cfx-red-deep);background:var(--cfx-red-tint)}
 .cfx-card-shot{position:relative}
