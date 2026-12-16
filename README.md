@@ -80,7 +80,7 @@ dsh plugin --profile desktop add dsh-context-flow
 
 ```sh
 # Release tarball
-dsh plugin --profile desktop add ./dsh-context-flow-0.6.17.tgz
+dsh plugin --profile desktop add ./dsh-context-flow-0.6.18.tgz
 
 # 固定 commit（无需 npm）
 dsh plugin --profile desktop add "git+https://github.com/PengheLiu/DshContextFlow.git#29c0f12c36e67e4bb4d9ca32e18f5b434bbb9de1&path:plugin/dsh-context-flow"
@@ -123,7 +123,7 @@ R3 · 批注 · 第 2 页区域（批注框）
 
 还有：截图粘贴到右栏（⌘/Ctrl+V 或右栏「＋ 粘贴截图」；自动压缩、落盘并随消息交给 agent）、右栏每个条目红色 × 一键删除、图标悬停中文提示、序号圆与批注气泡同套纸白底 / 细边 / 数字、逐字符文字层（选中几个字只高亮几个字）、版本绑定 + 历史只读、空批注 / 空图形自动取消、50%–250% 缩放、撤销与标注索引、原生 Office 渲染（officeKit）。
 
-界面遵循「纸面审阅」设计语言：纸 / 墨 / 朱砂、宋体标题 + Plex 正文、12 栏网格、0–3px 圆角；交互使用 520/17 弹簧物理反馈，不用线性动画与装饰性光效。
+界面遵循 **Proofroom / 纸面审阅** 设计语言：一套 token 派生官网、文件审阅和 Web SDK——纸 `#F6F1E6`、墨 `#1B1915`、朱砂 `#C1442E`；宋体标题 + IBM Plex Sans 正文 + Plex Mono 证据；圆角 0–3px、1px 发丝线、阴影只给纸张和浮层；交互使用 520/17 弹簧物理反馈（按下陷、松开回弹、从锚点生长、可打断），不用线性动画、渐变、毛玻璃或光晕。设计图谱与 AI 约束见 [设计语言](https://pengheliu.github.io/DshContextFlow/design.html)。
 
 > 颜色边界：朱砂 `#C1442E` 是 UI 强调色（品牌印 / 主操作 / 删除）；批注另有黄 `#C9A227`、红 `#C66A5C`、蓝 `#6F91BA`、绿 `#7E9F83` 四支墨，默认黄，由用户选择。插件界面用系统无衬线，交付物保持自身字体与颜色。
 

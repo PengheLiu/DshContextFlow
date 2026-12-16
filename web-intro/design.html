@@ -16,7 +16,7 @@
 <header class="nav"><div class="wrap nav-in">
   <a class="logo" href="/"><span class="logo-mark">回</span>回流<small>CONTEXT FLOW</small></a>
   <nav class="nav-links"><a href="features.html">机制</a><a href="/#formats">格式</a><a class="on" href="design.html">设计</a><a href="roadmap.html">路线图</a></nav>
-  <div class="nav-actions"><a class="nav-gh" href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub ↗</a><span class="ver">v0.6.17</span><a class="btn btn-sm btn-primary" href="/#install">安装</a></div>
+  <div class="nav-actions"><a class="nav-gh" href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub ↗</a><span class="ver">v0.6.18</span><a class="btn btn-sm btn-primary" href="/#install">安装</a></div>
 </div></header>
 
 <main>
@@ -31,7 +31,7 @@
 <section class="design-sec"><div class="wrap">
   <div class="sec-head"><div class="sec-num">01 / 颜色</div><h2 class="sec-title">一种纸，一种墨，一次朱砂。</h2><p class="sec-note">颜色不是装饰。<br>它负责组织注意力。</p></div>
   <div class="design-cols">
-    <div class="design-col"><h3>Palette</h3><p>整页至少 85% 是纸色；墨负责阅读；朱砂是唯一的 UI 强调色，只给品牌印、主操作、删除等动作。</p><div class="design-swatches"><div class="swatch"><i style="background:#F6F1E6"></i><b>#F6F1E6</b>纸 / PAPER</div><div class="swatch"><i style="background:#1B1915"></i><b>#1B1915</b>墨 / INK</div><div class="swatch"><i style="background:#C1442E"></i><b>#C1442E</b>朱砂 / ACCENT</div><div class="swatch"><i style="background:#FFE27A"></i><b>#FFE27A</b>标注 / MARK</div></div></div>
+    <div class="design-col"><h3>Palette</h3><p>整页至少 85% 是纸色；墨负责阅读；朱砂是唯一的 UI 强调色，只给品牌印、主操作、删除等动作。</p><div class="design-swatches"><div class="swatch"><i style="background:#F6F1E6"></i><b>#F6F1E6</b>纸 / PAPER</div><div class="swatch"><i style="background:#1B1915"></i><b>#1B1915</b>墨 / INK</div><div class="swatch"><i style="background:#C1442E"></i><b>#C1442E</b>朱砂 / ACCENT</div><div class="swatch"><i style="background:#C9A227"></i><b>#C9A227</b>标注黄 / MARK</div></div></div>
     <div class="design-col"><h3>Rules</h3><p>不使用渐变、毛玻璃、光晕；阴影只属于“纸”和“浮层”；所有分隔用 1px 发丝线，而不是色块。</p><div class="spec-rules" style="margin-top:0"><span><b>覆盖</b> 纸 ≥ 85%</span><span><b>墨</b> ≤ 10%</span><span><b>朱砂</b> ≤ 3%</span><span><b>渐变</b> 0</span><span><b>毛玻璃</b> 0</span><span><b>发光阴影</b> 0</span></div></div>
   </div>
   <div class="note-box"><b>两种红，别混：</b>朱砂 <code>#C1442E</code> 是 UI 强调色（品牌印、主操作、删除）；标注红 <code>#C66A5C</code> 只是四支批注墨之一，默认笔是标注黄 <code>#C9A227</code>。四色笔由用户选择，不参与界面装饰；交付物里的文字和图片保持原色。</div>
@@ -77,19 +77,43 @@
   </div>
 </div></section>
 
+<section class="design-sec"><div class="wrap">
+  <div class="sec-head"><div class="sec-num">06 / 图谱</div><h2 class="sec-title">一套原语，长成所有界面。</h2><p class="sec-note">设计语言不是组件清单，<br>是一张可以派生的图谱。</p></div>
+  <div class="atlas-rules">
+    <div><b>01 / 物理动效</b><p>界面里的东西有质量：按下去会陷，松开会回弹，气泡从锚点长出来；动画允许被打断和接管，而不是播放一段固定影片。</p></div>
+    <div><b>02 / 设计图谱</b><p>先定一组不可再少的原语——纸、墨、朱砂、字、角、线、影、动；所有界面都从这组原语派生，而不是每个页面各自发挥。</p></div>
+  </div>
+  <table class="atlas-table">
+    <thead><tr><th>原语</th><th>官网 / 设计页</th><th>文件审阅（7 类交付物）</th><th>Web 审阅 SDK</th></tr></thead>
+    <tbody>
+      <tr><td>纸</td><td>纸底 <code>#F6F1E6</code>；纸卡 <code>#FFFCF6</code></td><td>暖纸工作台 <code>#F6F1E6</code>；文档纯白 <code>#FFFFFF</code>；右栏 <code>#F9F5EC</code>；批注卡白底</td><td>同文件端；右栏与批注卡白底</td></tr>
+      <tr><td>墨</td><td>主墨 <code>#1B1915</code>；正文 <code>#37322A</code>；弱化 <code>#6C6353</code></td><td>同左；交付物自身文字颜色不改</td><td>同左</td></tr>
+      <tr><td>红</td><td>朱砂 <code>#C1442E</code> 只给品牌印、主操作、删除</td><td>朱砂用于品牌印、删除 `×`、卡片元信息；批注红是独立墨色 <code>#C66A5C</code></td><td>同文件端</td></tr>
+      <tr><td>字</td><td>标题 Noto Serif SC；正文 IBM Plex Sans；数据 IBM Plex Mono</td><td>界面标题与卡片元信息用宋体 / Mono；交付物保持原字体</td><td>同文件端</td></tr>
+      <tr><td>角</td><td>0–3px；只有颜色点是圆</td><td>卡片 2px、工具栏 / 气泡 3px、输入框 2px、按钮 2px</td><td>同文件端</td></tr>
+      <tr><td>线</td><td>1px 发丝线；图标 1.5px 线</td><td>框选只描边 1.4–1.5px；批注 / 序号 1.2px 非缩放描边</td><td>同文件端</td></tr>
+      <tr><td>影</td><td>只有纸张与浮层可以浮起</td><td>文档页轻浮；HUD / 气泡用同一套 float / pop 阴影</td><td>同文件端</td></tr>
+      <tr><td>动</td><td>520/17 弹簧；按下去陷、松开回弹；可打断</td><td>工具 .86、按钮 .97、卡片 .995；气泡从锚点生长；reduced-motion 直达终态</td><td>同文件端</td></tr>
+      <tr><td>组件</td><td>按钮 / 工具栏 / 批注卡 / 消息卡</td><td>12 工具、选区条、批注卡、气泡、提示、入口</td><td>同一批组件，逐项对齐</td></tr>
+    </tbody>
+  </table>
+  <div class="atlas-note">当前实现：文件端与 Web SDK 共用同一组 token 和组件规则；官网组件样本与真实产品保持一致。交付物内容（PDF / Office / 图片 / HTML）保持原始字体、颜色与版式，不被界面主题重排。</div>
+</div></section>
+
 <section class="design-sec" style="border-bottom:1px solid var(--rule)"><div class="wrap">
-  <div class="sec-head"><div class="sec-num">06 / 指令</div><h2 class="sec-title">把这套语言交给 AI。</h2><p class="sec-note">可复制的设计约束。<br>不是形容词，是值。</p></div>
-  <div class="prompt-box"><div class="prompt-head"><span>PROOFROOM / AI PROMPT</span><button type="button" data-copy="Proofroom 设计语言：纸底 #F6F1E6，墨 #1B1915，唯一强调朱砂 #C1442E，标注黄 #FFE27A；中文标题 Noto Serif SC，正文 IBM Plex Sans，数据 IBM Plex Mono；12 栏网格 / 24 gutter，圆角 0–3px，只有纸张可以浮起，一屏朱砂不超过 8 处；动效使用 520/17 弹簧，先陷后回弹，弹出过冲 2%，时长 120–620ms；禁止渐变、毛玻璃、光晕。">复制指令</button></div><code>Proofroom 设计语言：纸底 #F6F1E6，墨 #1B1915，唯一强调朱砂 #C1442E，标注黄 #FFE27A；
-中文标题 Noto Serif SC，正文 IBM Plex Sans，数据 IBM Plex Mono；
-12 栏网格 / 24 gutter，圆角 0–3px，只有纸张可以浮起，一屏朱砂不超过 8 处；
-动效使用 520/17 弹簧，先陷后回弹，弹出过冲 2%，时长 120–620ms；
+  <div class="sec-head"><div class="sec-num">07 / 指令</div><h2 class="sec-title">把这套语言交给 AI。</h2><p class="sec-note">可复制的设计约束。<br>不是形容词，是值。</p></div>
+  <div class="prompt-box"><div class="prompt-head"><span>PROOFROOM / AI PROMPT</span><button type="button" data-copy="Proofroom 设计语言：纸 #F6F1E6，文档纯白 #FFFFFF，墨 #1B1915，正文 #37322A，唯一 UI 强调朱砂 #C1442E；批注四支墨：黄 #C9A227（默认）/ 红 #C66A5C / 蓝 #6F91BA / 绿 #7E9F83；标题 Noto Serif SC，界面 IBM Plex Sans，证据 IBM Plex Mono，交付物保持自身字体；圆角 0–3px，1px 发丝线，阴影只给纸张和浮层，一屏朱砂不超过 8 处；动效使用 520/17 弹簧，按下 .86/.97，弹出从锚点生长，可打断；禁止渐变、毛玻璃、光晕。">复制指令</button></div><code>Proofroom 设计语言：纸 #F6F1E6，文档纯白 #FFFFFF，墨 #1B1915，正文 #37322A，唯一 UI 强调朱砂 #C1442E；
+批注四支墨：黄 #C9A227（默认）/ 红 #C66A5C / 蓝 #6F91BA / 绿 #7E9F83；
+标题 Noto Serif SC，界面 IBM Plex Sans，证据 IBM Plex Mono，交付物保持自身字体；
+圆角 0–3px，1px 发丝线，阴影只给纸张和浮层，一屏朱砂不超过 8 处；
+动效使用 520/17 弹簧，按下 .86/.97，弹出从锚点生长，可打断；
 禁止渐变、毛玻璃、光晕。</code></div>
 </div></section>
 
 <div class="wrap design-footer"><span>回流 · PROOFROOM / 第 01 版 · 2026</span><span><a href="/" style="border-bottom:1px solid var(--rule-strong)">回到产品 →</a></span></div>
 </main>
 
-<footer><div class="wrap"><div class="foot"><div class="foot-brand"><a class="logo" href="/"><span class="logo-mark">回</span>回流<small>CONTEXT FLOW</small></a><p>指着改，不用描述着改。为需要反复检查 agent 交付物的人设计。</p></div><div><h4>产品</h4><a href="/">概览</a><a href="features.html">机制</a><a href="design.html">设计语言</a><a href="roadmap.html">路线图</a></div><div><h4>资源</h4><a href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.npmjs.com/package/dsh-context-flow" target="_blank" rel="noreferrer">npm</a><a href="https://github.com/PengheLiu/DshContextFlow#readme" target="_blank" rel="noreferrer">README</a></div></div><div class="foot-bottom"><span>© 2026 回流 Context Flow · v0.6.17 · MIT · 本地优先</span><span>第 01 版 · 手写 HTML / CSS 排版</span></div></div></footer>
+<footer><div class="wrap"><div class="foot"><div class="foot-brand"><a class="logo" href="/"><span class="logo-mark">回</span>回流<small>CONTEXT FLOW</small></a><p>指着改，不用描述着改。为需要反复检查 agent 交付物的人设计。</p></div><div><h4>产品</h4><a href="/">概览</a><a href="features.html">机制</a><a href="design.html">设计语言</a><a href="roadmap.html">路线图</a></div><div><h4>资源</h4><a href="https://github.com/PengheLiu/DshContextFlow" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.npmjs.com/package/dsh-context-flow" target="_blank" rel="noreferrer">npm</a><a href="https://github.com/PengheLiu/DshContextFlow#readme" target="_blank" rel="noreferrer">README</a></div></div><div class="foot-bottom"><span>© 2026 回流 Context Flow · v0.6.18 · MIT · 本地优先</span><span>第 01 版 · 手写 HTML / CSS 排版</span></div></div></footer>
 
 <script>
 (function(){

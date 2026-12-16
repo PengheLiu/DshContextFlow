@@ -480,6 +480,8 @@
       left = Math.max(12, Math.min(innerWidth - w - 12, left));
       top = Math.max(12, Math.min(innerHeight - h - 12, top));
       pop.style.left = left + 'px'; pop.style.top = top + 'px';
+      var ax = a.left + (a.width || 0) / 2, ay = a.top + (a.height || 0) / 2;
+      pop.style.transformOrigin = Math.max(0, Math.min(100, ((ax - left) / w) * 100)) + '% ' + Math.max(0, Math.min(100, ((ay - top) / h) * 100)) + '%';
     }
     place(); requestAnimationFrame(place);
   }
