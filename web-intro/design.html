@@ -31,9 +31,10 @@
 <section class="design-sec"><div class="wrap">
   <div class="sec-head"><div class="sec-num">01 / 颜色</div><h2 class="sec-title">一种纸，一种墨，一次朱砂。</h2><p class="sec-note">颜色不是装饰。<br>它负责组织注意力。</p></div>
   <div class="design-cols">
-    <div class="design-col"><h3>Palette</h3><p>整页至少 85% 是纸色；墨负责阅读；朱砂在每一屏最多出现 8 次，只给“指出来”的动作。</p><div class="design-swatches"><div class="swatch"><i style="background:#F6F1E6"></i><b>#F6F1E6</b>纸 / PAPER</div><div class="swatch"><i style="background:#1B1915"></i><b>#1B1915</b>墨 / INK</div><div class="swatch"><i style="background:#C1442E"></i><b>#C1442E</b>朱砂 / ACCENT</div><div class="swatch"><i style="background:#FFE27A"></i><b>#FFE27A</b>标注 / MARK</div></div></div>
+    <div class="design-col"><h3>Palette</h3><p>整页至少 85% 是纸色；墨负责阅读；朱砂是唯一的 UI 强调色，只给品牌印、主操作、删除等动作。</p><div class="design-swatches"><div class="swatch"><i style="background:#F6F1E6"></i><b>#F6F1E6</b>纸 / PAPER</div><div class="swatch"><i style="background:#1B1915"></i><b>#1B1915</b>墨 / INK</div><div class="swatch"><i style="background:#C1442E"></i><b>#C1442E</b>朱砂 / ACCENT</div><div class="swatch"><i style="background:#FFE27A"></i><b>#FFE27A</b>标注 / MARK</div></div></div>
     <div class="design-col"><h3>Rules</h3><p>不使用渐变、毛玻璃、光晕；阴影只属于“纸”和“浮层”；所有分隔用 1px 发丝线，而不是色块。</p><div class="spec-rules" style="margin-top:0"><span><b>覆盖</b> 纸 ≥ 85%</span><span><b>墨</b> ≤ 10%</span><span><b>朱砂</b> ≤ 3%</span><span><b>渐变</b> 0</span><span><b>毛玻璃</b> 0</span><span><b>发光阴影</b> 0</span></div></div>
   </div>
+  <div class="note-box"><b>两种红，别混：</b>朱砂 <code>#C1442E</code> 是 UI 强调色（品牌印、主操作、删除）；标注红 <code>#C66A5C</code> 只是四支批注墨之一，默认笔是标注黄 <code>#C9A227</code>。四色笔由用户选择，不参与界面装饰；交付物里的文字和图片保持原色。</div>
 </div></section>
 
 <section class="design-sec"><div class="wrap">
@@ -42,13 +43,14 @@
     <div class="design-col"><h3>Type specimen</h3><div class="type-stack"><div><span class="big">Aa 指</span><small>NOTO SERIF SC / 标题</small></div><div><span class="sans">审阅意见，回到对话。</span><small>IBM PLEX SANS / 正文</small></div><div><span class="mono">R1 · 高亮 · 第 3 页 · 62%</span><small>IBM PLEX MONO / 数据</small></div></div></div>
     <div class="design-col"><h3>Typesetting</h3><p>中文标题每行 ≤ 12 字，正文 17/1.9，数字等宽；中文正文不加字距，标点用「」和——。</p><div class="spec-rules" style="margin-top:0"><span><b>标题</b> 600 / 1.16</span><span><b>正文</b> 17 / 32px</span><span><b>图注</b> 10.5 / 22px</span><span><b>数字</b> tabular</span><span><b>字距</b> 中文 0</span><span><b>行宽</b> ≤ 36 字</span></div></div>
   </div>
+  <div class="note-box"><b>字体边界：</b>网站标题用宋体、正文 Plex；插件界面用系统无衬线；PDF / Word / PPT / Excel / HTML 交付物保持自身字体，不重排。</div>
 </div></section>
 
 <section class="design-sec"><div class="wrap">
   <div class="sec-head"><div class="sec-num">03 / 网格</div><h2 class="sec-title">先有栏，再有版面。</h2><p class="sec-note">12 栏，24 gutter。<br>内容从第 2 栏开始。</p></div>
   <div class="design-cols">
     <div class="design-col"><h3>12 columns</h3><div class="grid-diagram"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>正文占 6 栏，图版 5 栏可向右出血，边注 3 栏。页边距 clamp(20px, 5vw, 72px)——宁可内容窄，不要页边窄。</p></div>
-    <div class="design-col"><h3>Surface</h3><p>圆角 0–3px；纸面用 2px；只有纸张和浮层有阴影；文档画布永远是纯白，不染色、不反色。</p><div class="spec-rules" style="margin-top:0"><span><b>圆角</b> 0–3px</span><span><b>分隔</b> 1px 发丝线</span><span><b>纸张</b> 只轻浮</span><span><b>文档</b> #FFFFFF</span><span><b>排版</b> 8px 基线</span><span><b>图标</b> 1.5px 线</span></div></div>
+    <div class="design-col"><h3>Surface</h3><p>圆角 0–3px；纸面用 2px；只有纸张和浮层有阴影；文档画布永远是纯白，不染色、不反色。圈选只有边线；批注气泡约 20px、偏移到点击点右上，尽量不遮字。</p><div class="spec-rules" style="margin-top:0"><span><b>圆角</b> 0–3px</span><span><b>分隔</b> 1px 发丝线</span><span><b>纸张</b> 只轻浮</span><span><b>文档</b> #FFFFFF</span><span><b>排版</b> 8px 基线</span><span><b>图标</b> 1.5px 线</span></div></div>
   </div>
 </div></section>
 
@@ -59,6 +61,7 @@
     <div class="motion-b"><div class="mlabel">02 / NOTE POP</div><div class="mstage"><button class="demo-tool" data-note>生成批注</button><div class="demo-note" id="demoNote"><small>R1 · 高亮 · 第 3 页</small>单位应为万元；与第 6 页合计不一致。</div></div><p>从指针处弹出，先越过 2% 再落定；不旋转，不弹跳过头。</p></div>
     <div class="motion-b"><div class="mlabel">03 / SEND</div><div class="mstage"><button class="demo-send" data-send>发送 3 条</button><span class="demo-chip">已回到对话</span></div><p>按下 0.97，释放后回弹；发送成功后只留一个绿色确认，不做彩带。</p></div>
   </div>
+  <div class="note-box" style="margin-top:0;margin-bottom:18px"><b>“没有特效”的准确意思：</b>没有渐变、毛玻璃、发光；纸纹、纸张阴影和弹簧回弹保留。</div>
   <div class="spec-rules" style="margin-top:18px"><span><b>SPRING</b> stiffness 520 / damping 17</span><span><b>DURATION</b> 120–620ms</span><span><b>OVERSHOOT</b> ≤ 2%</span><span><b>INTERRUPT</b> 允许打断并接管速度</span><span><b>REDUCED</b> 直接终态</span></div>
 </div></section>
 
